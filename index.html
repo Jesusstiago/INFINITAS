@@ -537,8 +537,8 @@ Promise.all([fetch('banco.json').then(async r=>{if(!r.ok)throw 0;const t=await r
 <script>{
 let guia=null;const $=i=>document.getElementById(i),tc=document.querySelector('meta[name=theme-color]'),m=document.querySelector('main');
 new MutationObserver(()=>{tc.content=!$('hall').hidden?'#0c0c0e':m.style.getPropertyValue('--c')||'#17171a'}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','hidden']});
-if('serviceWorker'in navigator){const w=navigator.serviceWorker,had=!!w.controller;let nueva=false;const pon=()=>{if(nueva&&!$('hall').hidden&&!guia)location.reload()};
-w.addEventListener('message',e=>{if(e.data==='nueva')e.ports[0].postMessage('sí')});w.addEventListener('controllerchange',()=>{if(had){nueva=true;pon()}});w.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){r.update().catch(()=>{});pon()}})).catch(()=>{})}
+if('serviceWorker'in navigator){const w=navigator.serviceWorker,had=!!w.controller;let nueva=false;const pon=vuelve=>{if(nueva&&(vuelve?!duel&&!rev:!$('hall').hidden&&!guia))location.reload()};
+w.addEventListener('message',e=>{if(e.data==='nueva')e.ports[0].postMessage('sí')});w.addEventListener('controllerchange',()=>{if(had){nueva=true;pon()}});w.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){r.update().catch(()=>{});pon(true)}})).catch(()=>{})}
 navigator.storage?.persist?.().catch(()=>{});
 let ask=null;const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
 if(app)$('inst').hidden=$('pon').hidden=true;
