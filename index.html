@@ -360,7 +360,7 @@ function turn(){const t=$('turn');t.hidden=!!duel||!!rev||!cur;const k=Math.min(
 // pantalla de final, común al bloque y al duelo
 function scene(kick,title,hits){cur=null;mark();$('top').parentNode.style.setProperty('--c','#17171a');$('wm').innerHTML='';$('pic').innerHTML='';$('cats').innerHTML=`<b>${kick}</b>`;$('rep').hidden=$('after').hidden=$('mute').hidden=$('turn').hidden=true;$('q').className='';$('q').textContent=title;
   const m=$('img'),n=hits.filter(Boolean).length;m.hidden=false;m.className='marks';m.innerHTML=hits.map(h=>`<i class="${h?'y':''}"></i>`).join('');m.setAttribute('role','img');m.setAttribute('aria-label',`${n} aciertos de ${hits.length}`)}
-function blockEnd(){
+function blockEnd(){cuenta('bloque acabado: '+Object.entries(porMateria).map(e=>e.join(' ')).join(', '));porMateria={};
   const hits=[...S.p].map(c=>c==='1'),n=hits.filter(Boolean).length,was=now(),[h,q]=S.r[was]||[0,0];S.r={...S.r,[was]:[h+n,q+BLOCK]};S.b++;S.p='';keep();rank();const at=now(),up=LV.length&&at>was;
   scene('Bloque terminado',n===BLOCK?`¡Pleno! ${n} de ${BLOCK}`:`Has acertado ${n} de ${BLOCK}`,hits);
   const more=btn('Otro bloque',show),stop=btn('Lo dejo por hoy',home);more.className='solid';$('opts').className=up?'up':'';
@@ -401,7 +401,7 @@ async function startDuel(d){if(d.old)return say2('Ese código es de otra versió
 const newDuel=()=>startDuel({seed:Array.from({length:4},()=>rnd([...AZ])).join(''),rival:null});
 
 function duelEnd(){
-  const {seed,rival,hits}=duel,n=hits.filter(Boolean).length,code=encode(seed,n),link=window.INFINITAS_WEB?location.href.split('#')[0]+'#duelo='+code:LINK;duel=null;scene('Duelo',rival===null?`Has acertado ${n} de 10`:n>rival?`Has ganado: ${n} a ${rival}`:n<rival?`Has perdido: ${n} a ${rival}`:`Empate a ${n}`,hits);$('opts').className='';
+  cuenta('duelo acabado');const {seed,rival,hits}=duel,n=hits.filter(Boolean).length,code=encode(seed,n),link=window.INFINITAS_WEB?location.href.split('#')[0]+'#duelo='+code:LINK;duel=null;scene('Duelo',rival===null?`Has acertado ${n} de 10`:n>rival?`Has ganado: ${n} a ${rival}`:n<rival?`Has perdido: ${n} a ${rival}`:`Empate a ${n}`,hits);$('opts').className='';
   const text=(rival===null?`Te reto en Infinitas. Mismas diez preguntas para los dos, a ver si me superas. Código del duelo: ${code}`:`Duelo en Infinitas: yo ${n}, tú ${rival}. ¿Revancha?`)+'\n'+(rival===null?link:link.split('#')[0]);
   const send=btn(rival===null?'Enviar el reto':'Enviar el resultado',async()=>{
     try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e.name==='AbortError')return}
@@ -433,7 +433,7 @@ function done(){
   $('opts').replaceChildren(a,b);score();fit()}
 function stat(i){const s=S.st[cur.k]=[...(S.st[cur.k]||[0,0,0])];s[i]++;ses[i]++}
 function answer(b){
-  if(answered)return;answered=true;const hit=b.textContent===cur.ok;$('undo').hidden=true;
+  if(answered)return;answered=true;if(!duel){const m=cur.k.split('|')[0];porMateria[m]=(porMateria[m]||0)+1}const hit=b.textContent===cur.ok;$('undo').hidden=true;
   for(const x of $('opts').children){x.disabled=true;x.className=x.textContent===cur.ok?'ok':x===b?'bad':'rest'}
   $('say').textContent=hit?'Correcto':'Incorrecto. La respuesta es: '+cur.ok;$('why').hidden=!tell(cur);$('goo').href=goo(cur.g);$('after').hidden=false;wait(false);$('mute').hidden=true;
   stat(0);if(hit)stat(1);if(duel){duel.hits.push(hit);duel.i++;note()}else if(rev){rev.hits.push(hit);rev.i++}else{S.p+=hit?1:0;write('C',null);turn()}
@@ -528,7 +528,11 @@ function books(k,play){const s=subs[k];$('bPlay').hidden=!play;$('bPlay').onclic
   $('dBooks').showModal();$('dBooks').scrollTop=0}
 $('bBooks').onclick=()=>books(cur.k);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-const enter=()=>{$('hall').hidden=true;document.querySelector('main').inert=false};document.querySelector('main').inert=true;
+// Contador anónimo, solo en la web publicada: sin cookies ni identificadores. Los avisos van a un formulario privado de Google
+const CONTADOR='https://docs.google.com/forms/d/e/1FAIpQLSevo2JMx86GfUM77Fo2D9keyyga2kWu_eMxurQHcxRg0gsqxg/formResponse';let porMateria={};
+function cuenta(t){if(location.hostname!=='jesusstiago.github.io'||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+  try{fetch(CONTADOR,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:new URLSearchParams({'entry.952368975':t})}).catch(()=>{})}catch{}}
+const enter=()=>{cuenta(S.n?'abre, ya había jugado':'abre, primera vez');$('hall').hidden=true;document.querySelector('main').inert=false};document.querySelector('main').inert=true;
 // la primera vez se puede empezar por lo que a uno le gusta
 const fav=new Set();$('favs').innerHTML=T.map(t=>`<button data-f="${t.id}" aria-pressed="false" style="--k:${COL[t.id]}">${esc(t.name.replace(/:.*/,''))}</button>`).join('');
 $('favs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f,on=!fav.has(f);on?fav.add(f):fav.delete(f);b.ariaPressed=String(on);$('favGo').disabled=!fav.size};
