@@ -77,6 +77,7 @@ main{--f:1;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-directio
 #next{min-height:max(46px,calc(58px*var(--f)))}#mute{font-size:15px}#undo{margin:0}
 #score{padding:calc(6px*var(--f)) 0 0;min-height:0;align-items:center}main.uno #score span{display:flex;gap:5px;justify-content:center;align-items:baseline}main.uno #score b{font-size:17px}
 main.sin #cat svg,main.xs #score{display:none}main.xs #img:not(.marks),main.xs #img.sky{height:82px}main.xs #img :is(svg,img){height:78px}main.xs #img p{font-size:44px}main.xs #cat{padding-top:0}#opts.up>.big{width:calc(min(230px,52vw)*var(--f))}
+.links{align-items:baseline}#mk{position:relative;align-self:stretch;height:0;z-index:1}#save{position:absolute;right:-4px;top:4px;width:48px;height:48px;padding:10px;background:none;color:#fff;border-radius:50%}#save svg{display:block;width:28px;height:28px;fill:none}#save[aria-pressed=true] svg{fill:currentColor;animation:pop .22s ease-out}#save[hidden]{display:none}#save:focus-visible{outline-color:#fff}@keyframes pop{50%{transform:scale(1.22)}}@media(prefers-reduced-motion:reduce){#save svg{animation:none!important}}
 /* explicación emergente y fotos */
 #wy{flex:1 0 100%;display:flex;justify-content:center;margin-bottom:calc(4px*var(--f))}#wy:has([hidden]){display:none}main.xs #wy{flex:none;margin:0}main.xs .links{gap:0 13px;flex-wrap:nowrap}main.xs .links :is(a,button){font-size:14.5px!important}main.xs #after #why{border:0;padding:0;text-decoration:underline;text-underline-offset:4px}#after #why{padding:0 24px;min-height:max(42px,calc(48px*var(--f)));border:2px solid currentColor;border-radius:30px;font-size:max(16px,calc(18.5px*var(--f)));font-weight:700;line-height:1.1}#why[hidden]{display:none}
 dialog h2:focus{outline:0}
@@ -105,13 +106,14 @@ dialog h2:focus{outline:0}
 <main>
 <div id="top"><div id="wm" aria-hidden="true"></div>
 <header><h1>Infinitas</h1><button id="bDuel">Duelo</button><button id="bTopics">Temas</button><button id="bStats">Progreso</button></header>
+<div id="mk"><button id="save" aria-pressed="false" aria-label="Guardar esta pregunta" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-5-7 5V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
 <div id="cat"><svg id="pic" viewBox="0 0 100 100" aria-hidden="true"></svg><span id="cats"></span></div>
 <p id="rep" hidden>Repetida: a ver si te acuerdas</p>
 <h2 id="q">Cargando preguntas…</h2>
 <div id="img" hidden></div><div id="turn"><span></span><div aria-hidden="true"></div></div></div>
 <div id="opts"></div>
 <div id="foot"><div id="after" hidden><p id="say" class="vh" aria-live="polite"></p>
-<div class="links"><span id="wy"><button id="why">Explícamelo</button></span><a id="goo" target="_blank" rel="noopener">Google</a><button id="bBooks" class="txt">Libros</button><button id="save" class="txt">Guardar</button></div>
+<div class="links"><span id="wy"><button id="why">Explícamelo</button></span><a id="goo" target="_blank" rel="noopener">Saber más</a><button id="bBooks" class="txt">Libros</button></div>
 <button id="next" class="solid">Siguiente</button></div>
 <button id="mute" class="txt dim" hidden></button>
 <div id="undo" hidden role="status"><span></span><button class="txt">Deshacer</button></div></div>
@@ -163,7 +165,7 @@ dialog h3.t{font-size:20px;margin:26px 0 8px}
 <section id="inst"><h3 class="t">Instalar en el móvil</h3><button id="instB" class="solid" hidden>Instalar Infinitas</button><p id="instT"><a href="instalar.html">Ver cómo se hace, paso a paso</a>. Después funciona también sin conexión.</p></section>
 <p style="margin-top:22px"><a href="privacidad.html">Privacidad</a></p>
 <button id="reset" class="txt dim" style="margin-top:24px;font-size:15px">Borrar todo mi progreso</button></div></dialog>
-<dialog id="dWhy" aria-labelledby="t7"><button data-close id="xWhy" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><div><h2 id="t7" tabindex="-1" autofocus></h2><div id="tell"></div><a id="goo2" target="_blank" rel="noopener">Buscar en Google</a></div></dialog>
+<dialog id="dWhy" aria-labelledby="t7"><button data-close id="xWhy" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><div><h2 id="t7" tabindex="-1" autofocus></h2><div id="tell"></div><a id="goo2" target="_blank" rel="noopener">Saber más</a></div></dialog>
 <dialog id="dBooks" aria-labelledby="t3"><div class="bar"><h2 id="t3" tabindex="-1" autofocus></h2><button data-close class="solid">Volver</button></div><div><p class="dim" id="bNote">Para saber mucho más. Las portadas son dibujos nuestros, no las originales.</p><div id="books" style="margin-top:12px"></div></div></dialog>
 
 <script>
@@ -319,11 +321,11 @@ const left=()=>{const q=LV[now()+1]?.[0],n=STEP-S.b%STEP;return q?`${n===1?'Te f
 function rank(){if(!LV.length)return;const i=now();for(const id of ['rank2']){$(id).hidden=false;$(id).innerHTML=`${medal(i)}<span><b>${esc(LV[i][0])}</b><span>${esc(left())}${rate(i)?`. Llevas un ${rate(i)} de acierto`:''}</span></span>`}}
 function badges(){if(!LV.length)return;const i=now();$('lvp').textContent=`Llevas ${S.b} ${S.b===1?'bloque':'bloques'} de ${BLOCK} preguntas. ${left()}. El porcentaje es tu acierto mientras eras cada personaje.`;
   $('lv').innerHTML=LV.map((l,k)=>`<button data-i="${k}" class="${k===i?'now':k>i?'aun':''}">${medal(k,k<=i)}<span>${esc(l[0])}${k<=i&&rate(k)?`<b>${rate(k)}</b>`:''}${k>i?'<span class="vh">, sin conseguir</span>':''}</span></button>`).join('');$('dRank').showModal();$('dRank').scrollTop=0;if(i>8)$('lv').children[i].scrollIntoView({block:'center'})}
-function who(i){const [n,y,r,,t,,w]=LV[i],has=i<=now(),d=i*STEP-S.b;$('t6').textContent=i?`Nivel ${i}`:'El comienzo';$('who').innerHTML=`${medal(i,has)}<h3>${esc(n)}</h3><p class="dim">${esc(r)}${i&&i<LV.length-1?', '+esc(y):''}</p>${has&&rate(i)?`<p class="tasa"><b>${rate(i)}</b> de acierto ${i===now()?'hasta ahora':'mientras lo eras'}</p>`:''}${has?`<p>${esc(t)}</p><p><b>En el dibujo.</b> ${esc(w)}</p>${i?`<div class="links" style="margin-top:14px"><a target="_blank" rel="noopener" href="${esc(goo(n+' '+r))}">Saber más en Google</a></div>`:''}`:`<p style="text-align:center">Te ${d===1?'falta 1 bloque':`faltan ${d} bloques`} para conseguir esta insignia. Entonces podrás leer su historia.</p>`}`;$('dWho').showModal();$('dWho').scrollTop=0}
+function who(i){const [n,y,r,,t,,w]=LV[i],has=i<=now(),d=i*STEP-S.b;$('t6').textContent=i?`Nivel ${i}`:'El comienzo';$('who').innerHTML=`${medal(i,has)}<h3>${esc(n)}</h3><p class="dim">${esc(r)}${i&&i<LV.length-1?', '+esc(y):''}</p>${has&&rate(i)?`<p class="tasa"><b>${rate(i)}</b> de acierto ${i===now()?'hasta ahora':'mientras lo eras'}</p>`:''}${has?`<p>${esc(t)}</p><p><b>En el dibujo.</b> ${esc(w)}</p>${i?`<div class="links" style="margin-top:14px"><a target="_blank" rel="noopener" href="${esc(goo(n+' '+r))}">Saber más</a></div>`:''}`:`<p style="text-align:center">Te ${d===1?'falta 1 bloque':`faltan ${d} bloques`} para conseguir esta insignia. Entonces podrás leer su historia.</p>`}`;$('dWho').showModal();$('dWho').scrollTop=0}
 $('rank2').onclick=badges;$('lv').onclick=e=>{const b=e.target.closest('button');if(b)who(+b.dataset.i)};
 function turn(){const t=$('turn');t.hidden=!!duel||!cur;const k=S.p.length+(answered?0:1);t.firstChild.textContent=`Pregunta ${Math.min(k,BLOCK)} de ${BLOCK}`;t.lastChild.innerHTML=Array.from({length:BLOCK},(_,i)=>`<i class="${S.p[i]==='1'?'y':S.p[i]?'n':''}"></i>`).join('')}
 // pantalla de final, común al bloque y al duelo
-function scene(kick,title,hits){cur=null;$('top').parentNode.style.setProperty('--c','#17171a');$('wm').innerHTML='';$('pic').innerHTML='';$('cats').innerHTML=`<b>${kick}</b>`;$('rep').hidden=$('after').hidden=$('mute').hidden=$('turn').hidden=true;$('q').className='';$('q').textContent=title;
+function scene(kick,title,hits){cur=null;mark();$('top').parentNode.style.setProperty('--c','#17171a');$('wm').innerHTML='';$('pic').innerHTML='';$('cats').innerHTML=`<b>${kick}</b>`;$('rep').hidden=$('after').hidden=$('mute').hidden=$('turn').hidden=true;$('q').className='';$('q').textContent=title;
   const m=$('img'),n=hits.filter(Boolean).length;m.hidden=false;m.className='marks';m.innerHTML=hits.map(h=>`<i class="${h?'y':''}"></i>`).join('');m.setAttribute('role','img');m.setAttribute('aria-label',`${n} aciertos de ${hits.length}`)}
 function blockEnd(){
   const hits=[...S.p].map(c=>c==='1'),n=hits.filter(Boolean).length,was=now(),[h,q]=S.r[was]||[0,0];S.r={...S.r,[was]:[h+n,q+BLOCK]};S.b++;S.p='';keep();rank();const at=now(),up=LV.length&&at>was;
@@ -368,7 +370,7 @@ function show(){
   if(!duel&&S.p.length>=BLOCK)return blockEnd();$('opts').className='';
   cur=duel?duel.qs[duel.i]:pick();$('img').removeAttribute('role');$('img').removeAttribute('aria-label');answered=looked=false;
   if(!cur){turn();return done()}turn();const [g,n]=cur.k.split('|');
-  $('top').parentNode.style.setProperty('--c',COL[g]);$('wm').innerHTML=svg(by[g]);$('q').className=cur.q.length>85?'long':'';$('pic').innerHTML=by[g].art;$('cats').innerHTML=`<b>${esc(by[g].name)}</b><br><span class="dim">${esc(n)}</span>`;$('rep').hidden=!cur.rep&&!duel;$('rep').textContent=duel?`Duelo: ${duel.i+1} de 10`:'Repetida: a ver si te acuerdas';$('q').textContent=cur.q;picture();
+  $('top').parentNode.style.setProperty('--c',COL[g]);$('wm').innerHTML=svg(by[g]);$('q').className=cur.q.length>85?'long':'';$('pic').innerHTML=by[g].art;$('cats').innerHTML=`<b>${esc(by[g].name)}</b><br><span class="dim">${esc(n)}</span>`;$('rep').hidden=!cur.rep&&!duel;$('rep').textContent=duel?`Duelo: ${duel.i+1} de 10`:'Repetida: a ver si te acuerdas';$('q').textContent=cur.q;picture();mark();
   $('opts').replaceChildren(...(cur.o||shuffle([cur.ok,...cur.no()])).map(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>answer(b);return b}));
   $('after').hidden=true;$('mute').hidden=false;$('mute').textContent=duel?'Dejar el duelo':'No me interesa: '+n;score();fit()}
 function done(){
@@ -380,7 +382,7 @@ function stat(i){const s=S.st[cur.k]=[...(S.st[cur.k]||[0,0,0])];s[i]++;ses[i]++
 function answer(b){
   if(answered)return;answered=true;const hit=b.textContent===cur.ok;$('undo').hidden=true;
   for(const x of $('opts').children){x.disabled=true;x.className=x.textContent===cur.ok?'ok':x===b?'bad':'rest'}
-  $('say').textContent=hit?'Correcto':'Incorrecto. La respuesta es: '+cur.ok;$('why').hidden=!tell(cur);$('goo').href=goo(cur.g);$('after').hidden=false;$('mute').hidden=true;mark();
+  $('say').textContent=hit?'Correcto':'Incorrecto. La respuesta es: '+cur.ok;$('why').hidden=!tell(cur);$('goo').href=goo(cur.g);$('after').hidden=false;$('mute').hidden=true;
   stat(0);if(hit)stat(1);if(duel){duel.hits.push(hit);duel.i++}else{S.p+=hit?1:0;turn()}
   if(!cur.id||S.seen.includes(cur.id)&&!cur.rep);else if(cur.rep)S.again[cur.id]=0;else{S.seen.push(cur.id);if(!hit&&S.again[cur.id]===undefined)S.again[cur.id]=Date.now()}keep();score();
   $('next').focus({preventScroll:true})}
@@ -392,14 +394,16 @@ function fit(){const m=document.querySelector('main'),F=$('foot'),A=$('after'),M
   m.classList.toggle('of',!ok)}
 let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,60)});document.fonts?.ready.then(()=>fit());
 function score(){const [n,h,l]=ses;$('sN').textContent=n;$('sH').textContent=h;$('sL').textContent=l}
-function mark(){const on=saved.some(g=>g.q===cur.q);$('save').textContent=on?'Guardada':'Guardar';$('save').disabled=on}
+const kept=()=>cur&&saved.find(g=>g.q===cur.q&&(!g.ok||g.ok===cur.ok));
+function mark(){$('save').hidden=!cur;$('save').ariaPressed=String(!!kept())}
+const drop=g=>{saved=saved.filter(x=>x!==g);write('G',saved);if(ready)col.doc(g.id).delete().catch(()=>{})};
 $('next').onclick=show;
 const look=()=>{if(!looked){looked=true;stat(2);keep();score()}};$('goo').onclick=look;
 $('mute').onclick=()=>{if(duel){duel=null;show();return}const k=cur.k;if(!S.off.includes(k))S.off.push(k);
   if(!active().length){S.off=S.off.filter(x=>x!==k);$('undo').firstChild.textContent='Es el único tema que te queda.';$('undo').lastChild.hidden=true;$('undo').hidden=false;return}
   lastMute=k;keep();$('undo').firstChild.textContent='Quitado: '+k.split('|')[1];$('undo').lastChild.hidden=false;show();$('undo').hidden=false};
 $('undo').lastChild.onclick=()=>{S.off=S.off.filter(k=>k!==lastMute);keep();$('undo').hidden=true};
-$('save').onclick=async()=>{const g={id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),t:cur.k.split('|')[0],q:cur.q,ok:cur.ok,why:cur.say,g:cur.g};
+$('save').onclick=async()=>{const old=kept();if(old){drop(old);mark();return}const g={id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),t:cur.k.split('|')[0],q:cur.q,ok:cur.ok,why:cur.say,g:cur.g};
   const row={...g,local:1};saved.unshift(row);write('G',saved);mark();if(ready)try{await col.doc(g.id).set(g);delete row.local;write('G',saved)}catch{}};
 
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -447,10 +451,10 @@ function stats(){
   $('verdict').textContent=R.length<2?'Responde unas cuantas más y verás dónde eres un crack y dónde flojeas.':r(top)===r(low)?'De momento vas igual en todo.':`Tu punto fuerte: ${top.t.name}. Donde más flojeas: ${low.t.name}.`;
   $('map').innerHTML=G.map(({t,s})=>`<button data-g="${t.id}" class="${tone(s[0],s[1])}" aria-expanded="${open===t.id}"><span>${t.name}</span><b>${pct(s[0],s[1])}</b></button>`).join('');
   $('detail').innerHTML=open?`<h3 class="t">${by[open].name}</h3><p class="dim" style="font-size:15px;margin-bottom:8px">Toca uno para ver qué leer.</p>`+BANK.filter(s=>s.g===open).map((s,i,l)=>{const [a,b]=S.st[key(s)]||[0,0];return (s.c!==l[i-1]?.c?`<h4 class="dim" style="font-size:15px;font-weight:500;margin:16px 0 4px">${esc(s.c)}</h4>`:'')+`<button class="row" data-k="${esc(key(s))}"><span><b>${esc(s.n)}</b><em class="dim" style="font-style:normal;flex:none">${a?`${+b} de ${+a}`:'sin jugar'}</em></span><i style="--w:${a?b/a*100:0}%"></i></button>`}).join(''):'<p class="dim" style="margin-top:12px">Toca un tema para ver sus subtemas y libros.</p>';
-  $('list').innerHTML=saved.length?'':'<p class="dim">Pulsa «Guardar» en una respuesta y la tendrás aquí.</p>';
-  $('list').append(...saved.map(g=>{const a=document.createElement('article');a.className='item';a.innerHTML='<h3></h3><p></p><div class="links"><a target="_blank" rel="noopener">Buscar en Google</a><button class="txt">Quitar</button></div>';
+  $('list').innerHTML=saved.length?'':'<p class="dim">Toca el marcador de arriba a la derecha en una pregunta y la tendrás aquí.</p>';
+  $('list').append(...saved.map(g=>{const a=document.createElement('article');a.className='item';a.innerHTML='<h3></h3><p></p><div class="links"><a target="_blank" rel="noopener">Saber más</a><button class="txt">Quitar</button></div>';
     a.children[0].textContent=g.q;a.children[1].textContent=g.why;a.querySelector('a').href=goo(g.g||g.q);
-    a.querySelector('button').onclick=()=>{saved=saved.filter(x=>x!==g);write('G',saved);if(ready)col.doc(g.id).delete().catch(()=>{});stats()};return a}))}
+    a.querySelector('button').onclick=()=>{drop(g);mark();stats()};return a}))}
 $('map').onclick=e=>{const b=e.target.closest('button');if(!b)return;open=open===b.dataset.g?null:b.dataset.g;stats();if(open)$('detail').scrollIntoView({block:'start',behavior:'smooth'})};
 $('detail').onclick=e=>{const b=e.target.closest('[data-k]');if(b)books(b.dataset.k)};
 const goStats=()=>{if(!BANK.length)return;open=null;$('reset').textContent='Borrar todo mi progreso';stats();$('dStats').showModal();$('dStats').scrollTop=0};
