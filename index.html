@@ -58,7 +58,7 @@ header button{padding:8px 10px;font-size:16px}
 #rank,#rank2{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:16px;background:var(--soft);padding:9px 14px;margin-top:16px;line-height:1.25}#rank .md,#rank2 .md{width:46px}#rank b,#rank2 b{display:block;font-size:17px}#rank span span,#rank2 span span{font-size:15px;color:var(--dim)}
 #opts.up>.big{width:min(230px,52vw);margin:4px auto 0;padding:0;background:none;border-radius:24px}#opts.up h3{font-size:27px;line-height:1.15;text-align:center}
 #lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;margin-top:20px}@media(min-width:560px){#lv{grid-template-columns:repeat(5,minmax(0,1fr))}}
-#lv button{padding:0 2px;border-radius:12px;font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:6px;overflow-wrap:break-word;hyphens:auto}#lv .md{width:min(96px,100%)}#lv .aun{color:var(--dim)}.md.no svg>g{opacity:.45;filter:saturate(.8)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#lv .now{font-weight:700}
+#lv button{padding:0 2px;border-radius:12px;font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:6px;overflow-wrap:break-word;hyphens:auto}#lv .md{width:min(96px,100%)}#lv .aun{color:var(--dim)}.md.no svg>g{opacity:.45;filter:saturate(.8)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#lv .now{font-weight:700}#lv b{display:block;font-size:15px;font-weight:700;margin-top:2px}#who .tasa{text-align:center}#who .tasa b{font-size:26px}
 #who{text-align:center}#who .md{width:min(230px,56vw);margin:6px auto 14px}#who h3{font-size:30px;line-height:1.1}#who p{font-size:19px;line-height:1.5;margin-top:14px;text-align:left}#who .dim{font-size:16px;text-align:center;margin-top:4px}
 @media(max-width:350px){header button{padding-inline:7px}}
 #img.marks{display:flex;justify-content:center;align-items:center;gap:clamp(3px,1vw,5px);height:auto;margin-top:18px!important}#img.marks i{flex:0 1 24px;aspect-ratio:1;border-radius:50%;border:2px solid #fff}#img.marks .y{background:#fff}
@@ -208,7 +208,7 @@ const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch{r
 const write=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}};
 // again: falladas {id: cuándo}; vuelven una sola vez, pasados DAYS días, y quedan a 0
 // off: subtemas quitados · st: {tema|subtema:[hechas, aciertos, consultadas]} · seen: preguntas ya vistas
-const fresh=()=>({v:3,n:0,off:[],st:{},seen:[],again:{},l:0,w:[]}),DAYS=3;
+const fresh=()=>({v:3,n:0,off:[],st:{},seen:[],again:{},r:{}}),DAYS=3;
 let BANK=[],subs={},S=read('S',null),saved=read('G',[]),cur=null,answered=false,looked=false,lastMute=null,open=null;
 let GL={},PH={},ses=[0,0,0],IMG={},col=null,ready=false,writing=false,dirty=false;
 const key=s=>s.g+'|'+s.n;
@@ -250,7 +250,7 @@ function make(t){
   return {q:`${t.n}: ¿cuál de estas parejas es correcta?`,ok:pair(row[0],row[1]),no:()=>bad,say:put(s.say,row[0],row[1]),g:put(s.t,row[0],row[1]),k:key(t),e:{x:row[0],a:row[1],fact:row[2],n:s.n}}}
 
 function upgrade(o){const n=upgrade0(o),mv=k=>BANK.some(s=>s.g==='cine'&&k==='musica|'+s.n)?k.replace('musica','cine'):k;n.off=n.off.map(mv);for(const k of Object.keys(n.st)){const z=mv(k);if(z!==k){n.st[z]=n.st[k];delete n.st[k]}}if(typeof n.b!=='number'){n.b=Math.floor(Object.values(n.st).reduce((a,s)=>a+(+s[0]||0),0)/21);n.p=''}
-  if(o&&typeof o.l!=='number'){const h=Object.values(n.st).reduce((a,s)=>[a[0]+(+s[0]||0),a[1]+(+s[1]||0)],[0,0]);n.l=Math.min(55,Math.floor(n.b/5));n.w=Array(n.b%5).fill(Math.round(21*(h[0]?h[1]/h[0]:.5)))}return n}
+  if(o&&!o.r){const w=(o.w||[]).slice(-(n.b%5||5)).slice(0,n.b%5),k=Math.min(55,Math.floor(n.b/5));n.r=w.length?{[k]:[w.reduce((a,b)=>a+b,0),21*w.length]}:{};delete n.l;delete n.w}return n}
 function upgrade0(o){ // partidas de la primera versión
   if(!o)return fresh();if(o.v===3)return {...fresh(),...o};
   if(o.v===2){const n={...fresh(),...o,v:3,off:[],st:{}},was=new Set(o.off),old=s=>[...s.old,...(s.p.some(p=>p.n===s.n)?[key(s)]:[])],dead=g=>{const l=BANK.filter(s=>s.g===g).flatMap(old);return l.length&&l.every(k=>was.has(k))};
@@ -310,27 +310,26 @@ function picture(){const b=$('img'),i=cur.img;b.hidden=!i&&!cur.foto;b.className
   if(d[0]==='P'){b.innerHTML=`<svg viewBox="-2 -2 104 104" role="img" aria-label="Silueta de un país"><path fill="var(--ink)" d="${esc(d.slice(1))}"/></svg>`;return}
   b.className='sky';const L=d.slice(1).split('|'),P=[...new Set(L.flatMap(l=>l.split('L')))];
   b.innerHTML=`<svg viewBox="-4 -4 108 108" role="img" aria-label="Dibujo de una constelación">${L.map(l=>`<path d="M${esc(l)}" fill="none" stroke="#7f8bd0" stroke-width="1"/>`).join('')}${P.map(q=>{const [x,y]=q.split(' ');return `<circle cx="${+x}" cy="${+y}" r="2.1" fill="#fff"/>`}).join('')}</svg>`}
-// Bloques de 21 preguntas. S.p: aciertos del bloque en curso · S.b: bloques hechos · S.l: nivel · S.w: aciertos de los últimos bloques del nivel
-// Se sube con cinco bloques y un acierto mínimo en los cinco últimos, que crece con el nivel
+// Bloques de 21 preguntas. S.p: aciertos del bloque en curso · S.b: bloques hechos · S.r: {personaje:[aciertos, preguntas]} mientras lo eras
+// Cada cinco bloques, un personaje nuevo, se acierte lo que se acierte
 const BLOCK=21,STEP=5;
-let LV=[];const now=()=>Math.min(LV.length-1,S.l),need=i=>40+5*Math.floor(i/9),pc=w=>Math.round(100*w.reduce((a,b)=>a+b,0)/(w.length*BLOCK)),pass=()=>S.w.length>=STEP&&100*S.w.reduce((a,b)=>a+b,0)>=need(S.l)*STEP*BLOCK;
+let LV=[];const now=()=>Math.min(LV.length-1,Math.floor(S.b/STEP)),rate=i=>{const [h,q]=S.r[i]||[0,0],p=i===now()?S.p:'',n=q+p.length;return n?Math.round(100*(h+[...p].filter(c=>c==='1').length)/n)+' %':''};
 const medal=(i,on=true)=>`<span class="md${on?'':' no'}"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="188" fill="${on?LV[i][5]:'var(--soft)'}"/><g clip-path="url(#mc)"><path d="M0 0H400V400H0Z" fill="${LV[i][5]}"/>${LV[i][3]}</g></svg></span>`;
-const left=()=>{const i=now(),n=STEP-S.w.length,q=LV[i+1]?.[0],m=need(i);if(!q)return 'Has llegado al último nivel';
-  return n>0?`Para ser ${q}: ${n===1?'1 bloque':n+' bloques'} más y un ${m} % de acierto${S.w.length?`. Llevas un ${pc(S.w)} %`:''}`:`Para ser ${q} te falta acierto: ${m} % en los últimos 5 bloques. Llevas un ${pc(S.w)} %`};
-function rank(){if(!LV.length)return;const i=now();for(const id of ['rank2']){$(id).hidden=false;$(id).innerHTML=`${medal(i)}<span><b>${esc(LV[i][0])}</b><span>${esc(left())}</span></span>`}}
-function badges(){if(!LV.length)return;const i=now();$('lvp').textContent=`Llevas ${S.b} ${S.b===1?'bloque':'bloques'} de ${BLOCK} preguntas. ${left()}. Toca una insignia para verla en grande.`;
-  $('lv').innerHTML=LV.map((l,k)=>`<button data-i="${k}" class="${k===i?'now':k>i?'aun':''}">${medal(k,k<=i)}${esc(l[0])}${k>i?'<span class="vh">, sin conseguir</span>':''}</button>`).join('');$('dRank').showModal();$('dRank').scrollTop=0;if(i>8)$('lv').children[i].scrollIntoView({block:'center'})}
-function who(i){const [n,y,r,,t,,w]=LV[i],has=i<=now();$('t6').textContent=i?`Nivel ${i}`:'El comienzo';$('who').innerHTML=`${medal(i,has)}<h3>${esc(n)}</h3><p class="dim">${esc(r)}${i&&i<LV.length-1?', '+esc(y):''}</p>${has?`<p>${esc(t)}</p><p><b>En el dibujo.</b> ${esc(w)}</p>${i?`<div class="links" style="margin-top:14px"><a target="_blank" rel="noopener" href="${esc(goo(n+' '+r))}">Saber más en Google</a></div>`:''}`:`<p style="text-align:center">Se consigue ${i===now()+1?'':`después de ser ${esc(LV[i-1][0])}, `}con 5 bloques y un ${need(i-1)} % de acierto. Entonces podrás leer su historia.</p>`}`;$('dWho').showModal();$('dWho').scrollTop=0}
+const left=()=>{const q=LV[now()+1]?.[0],n=STEP-S.b%STEP;return q?`${n===1?'Te falta 1 bloque':`Te faltan ${n} bloques`} para ser ${q}`:'Has llegado al último personaje'};
+function rank(){if(!LV.length)return;const i=now();for(const id of ['rank2']){$(id).hidden=false;$(id).innerHTML=`${medal(i)}<span><b>${esc(LV[i][0])}</b><span>${esc(left())}${rate(i)?`. Llevas un ${rate(i)} de acierto`:''}</span></span>`}}
+function badges(){if(!LV.length)return;const i=now();$('lvp').textContent=`Llevas ${S.b} ${S.b===1?'bloque':'bloques'} de ${BLOCK} preguntas. ${left()}. El porcentaje es tu acierto mientras eras cada personaje.`;
+  $('lv').innerHTML=LV.map((l,k)=>`<button data-i="${k}" class="${k===i?'now':k>i?'aun':''}">${medal(k,k<=i)}<span>${esc(l[0])}${k<=i&&rate(k)?`<b>${rate(k)}</b>`:''}${k>i?'<span class="vh">, sin conseguir</span>':''}</span></button>`).join('');$('dRank').showModal();$('dRank').scrollTop=0;if(i>8)$('lv').children[i].scrollIntoView({block:'center'})}
+function who(i){const [n,y,r,,t,,w]=LV[i],has=i<=now(),d=i*STEP-S.b;$('t6').textContent=i?`Nivel ${i}`:'El comienzo';$('who').innerHTML=`${medal(i,has)}<h3>${esc(n)}</h3><p class="dim">${esc(r)}${i&&i<LV.length-1?', '+esc(y):''}</p>${has&&rate(i)?`<p class="tasa"><b>${rate(i)}</b> de acierto ${i===now()?'hasta ahora':'mientras lo eras'}</p>`:''}${has?`<p>${esc(t)}</p><p><b>En el dibujo.</b> ${esc(w)}</p>${i?`<div class="links" style="margin-top:14px"><a target="_blank" rel="noopener" href="${esc(goo(n+' '+r))}">Saber más en Google</a></div>`:''}`:`<p style="text-align:center">Te ${d===1?'falta 1 bloque':`faltan ${d} bloques`} para conseguir esta insignia. Entonces podrás leer su historia.</p>`}`;$('dWho').showModal();$('dWho').scrollTop=0}
 $('rank2').onclick=badges;$('lv').onclick=e=>{const b=e.target.closest('button');if(b)who(+b.dataset.i)};
 function turn(){const t=$('turn');t.hidden=!!duel||!cur;const k=S.p.length+(answered?0:1);t.firstChild.textContent=`Pregunta ${Math.min(k,BLOCK)} de ${BLOCK}`;t.lastChild.innerHTML=Array.from({length:BLOCK},(_,i)=>`<i class="${S.p[i]==='1'?'y':S.p[i]?'n':''}"></i>`).join('')}
 // pantalla de final, común al bloque y al duelo
 function scene(kick,title,hits){cur=null;$('top').parentNode.style.setProperty('--c','#17171a');$('wm').innerHTML='';$('pic').innerHTML='';$('cats').innerHTML=`<b>${kick}</b>`;$('rep').hidden=$('after').hidden=$('mute').hidden=$('turn').hidden=true;$('q').className='';$('q').textContent=title;
   const m=$('img'),n=hits.filter(Boolean).length;m.hidden=false;m.className='marks';m.innerHTML=hits.map(h=>`<i class="${h?'y':''}"></i>`).join('');m.setAttribute('role','img');m.setAttribute('aria-label',`${n} aciertos de ${hits.length}`)}
 function blockEnd(){
-  const hits=[...S.p].map(c=>c==='1'),n=hits.filter(Boolean).length,up=LV.length&&(S.w=[...S.w,n].slice(-STEP),S.l<LV.length-1&&pass());S.b++;S.p='';if(up){S.l++;S.w=[]}keep();rank();const at=now();
+  const hits=[...S.p].map(c=>c==='1'),n=hits.filter(Boolean).length,was=now(),[h,q]=S.r[was]||[0,0];S.r={...S.r,[was]:[h+n,q+BLOCK]};S.b++;S.p='';keep();rank();const at=now(),up=LV.length&&at>was;
   scene('Bloque terminado',n===BLOCK?`¡Pleno! ${n} de ${BLOCK}`:`Has acertado ${n} de ${BLOCK}`,hits);
   const more=btn('Otro bloque',show),stop=btn('Lo dejo por hoy',home);more.className='solid';$('opts').className=up?'up':'';
-  const p=document.createElement('p');p.textContent=up?'Toca la insignia para conocer su historia.':LV.length?left()+'.':'¿Seguimos o lo dejamos por hoy?';
+  const p=document.createElement('p');p.textContent=up?`Como ${LV[was][0]} has acertado un ${rate(was)}. Toca la insignia para conocer su historia.`:LV.length?`${left()}. Como ${LV[at][0]} llevas un ${rate(at)} de acierto.`:'¿Seguimos o lo dejamos por hoy?';
   if(up){const h=document.createElement('h3'),b=btn('',()=>who(at));h.textContent=at===1?`Ya no eres campesino: ahora eres ${LV[1][0]}`:at===LV.length-1?'Has llegado al final: eres la máquina':`Ahora eres ${LV[at][0]}`;b.className='big';b.innerHTML=medal(at);b.setAttribute('aria-label',`Leer sobre ${LV[at][0]}`);$('opts').replaceChildren(b,h,p,more,stop)}
   else $('opts').replaceChildren(p,more,stop);
   score();fit()}
@@ -456,7 +455,7 @@ $('map').onclick=e=>{const b=e.target.closest('button');if(!b)return;open=open==
 $('detail').onclick=e=>{const b=e.target.closest('[data-k]');if(b)books(b.dataset.k)};
 const goStats=()=>{if(!BANK.length)return;open=null;$('reset').textContent='Borrar todo mi progreso';stats();$('dStats').showModal();$('dStats').scrollTop=0};
 $('bStats').onclick=$('score').onclick=goStats;
-$('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Toca otra vez para borrarlo';setTimeout(()=>{delete b.dataset.sure;b.textContent='Borrar todo mi progreso'},4000);return}S.st={};S.seen=[];S.again={};S.b=0;S.p='';S.l=0;S.w=[];rank();ses=[0,0,0];keep();score();stats()};
+$('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Toca otra vez para borrarlo';setTimeout(()=>{delete b.dataset.sure;b.textContent='Borrar todo mi progreso'},4000);return}S.st={};S.seen=[];S.again={};S.b=0;S.p='';S.r={};rank();ses=[0,0,0];keep();score();stats()};
 const INKS=[['#ffd23f','#17131f'],['#1f3bff','#fff'],['#ff5a3c','#17131f'],['#0b6b4f','#fff'],['#f6b8d1','#17131f'],['#17131f','#ffd23f'],['#8fd3ff','#17131f'],['#7a1f3d','#fff']];
 function books(k){const s=subs[k];$('t3').textContent=s.n;let c=parseInt(hash(s.b[0][1]),36)%INKS.length;
   $('books').innerHTML=s.b.map(([a,t,why],i)=>{const [bg,fg]=INKS[(c+i*3)%INKS.length];return `<article class="book"><div class="cover" style="background:${bg};color:${fg};--p1:${fg};--p2:${bg}" aria-hidden="true"><b style="font-size:${t.length>44?12:t.length>26?14:17}px">${esc(t)}</b>${svg(by[s.g])}<small>${esc(a)}</small></div><div><h3>${esc(t)}</h3><p>${esc(a)}</p><p class="dim">${esc(why)}.</p><a target="_blank" rel="noopener" href="${esc(goo('libro '+t+' '+a))}">Ver el libro</a></div></article>`}).join('');
