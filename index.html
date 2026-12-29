@@ -55,7 +55,7 @@ header button{padding:8px 10px;font-size:16px}
 #top:has(#img:not([hidden])) :is(#wm,#cat svg){display:none}
 #top{padding-bottom:46px}#turn{position:absolute;left:0;right:0;bottom:13px;font-size:14px;line-height:1.2}#turn div{position:absolute;left:0;right:0;bottom:-13px;height:7px;display:flex;gap:2px}#turn i{flex:1;background:#ffffff38}#turn .y{background:#fff}#turn .n{background:#ffffff80}
 .md{display:block;flex:none}.md svg{display:block;width:100%;height:auto}
-#rank,#rank2{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:16px;background:var(--soft);padding:9px 14px;margin-top:16px;line-height:1.25}#rank .md,#rank2 .md{width:46px}#rank b,#rank2 b{display:block;font-size:17px}#rank span span,#rank2 span span{font-size:15px;color:var(--dim)}
+#rank,#rank2,#bSaved{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:16px;background:var(--soft);padding:9px 14px;margin-top:16px;line-height:1.25}#rank .md,#rank2 .md{width:46px}#bSaved>svg{width:46px;height:34px;flex:none}#rank b,#rank2 b,#bSaved b{display:block;font-size:17px}#rank span span,#rank2 span span,#bSaved span span{font-size:15px;color:var(--dim)}
 #opts.up>.big{width:min(230px,52vw);margin:4px auto 0;padding:0;background:none;border-radius:24px}#opts.up h3{font-size:27px;line-height:1.15;text-align:center}
 #lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;margin-top:20px}@media(min-width:560px){#lv{grid-template-columns:repeat(5,minmax(0,1fr))}}
 #lv button{padding:0 2px;border-radius:12px;font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:6px;overflow-wrap:break-word;hyphens:auto}#lv .md{width:min(96px,100%)}#lv .aun{color:var(--dim)}.md.no svg>g{opacity:.45;filter:saturate(.8)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#lv .now{font-weight:700}#lv b{display:block;font-size:15px;font-weight:700;margin-top:2px}#who .tasa{text-align:center}#who .tasa b{font-size:26px}
@@ -169,10 +169,11 @@ dialog h3.t{font-size:20px;margin:26px 0 8px}
 <dialog id="dStats" aria-labelledby="t2"><div class="bar"><h2 id="t2" tabindex="-1" autofocus>Tu progreso</h2><button data-close class="solid">Volver</button></div><div>
 <div id="nums"></div><div id="map"></div><div id="detail"></div>
 <h3 class="t">Insignias</h3><button id="rank2" style="margin:0"></button>
-<h3 class="t">Guardadas</h3><div id="list"></div>
+<button id="bSaved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg><span><b>Guardadas</b><span id="nSaved"></span></span></button>
 <section id="inst"><h3 class="t">Instalar en el móvil</h3><button id="instB" class="solid" hidden>Instalar Infinitas</button><p id="instT"><a href="instalar.html">Ver cómo se hace, paso a paso</a>. Después funciona también sin conexión.</p></section>
 <p style="margin-top:22px"><a href="privacidad.html">Privacidad</a></p>
 <button id="reset" class="txt dim" style="margin-top:24px;font-size:15px">Borrar todo mi progreso</button></div></dialog>
+<dialog id="dSaved" aria-labelledby="t10"><div class="bar"><h2 id="t10" tabindex="-1" autofocus>Guardadas</h2><button data-close class="solid">Volver</button></div><div><div id="list"></div></div></dialog>
 <dialog id="dWhy" aria-labelledby="t7"><button data-close id="xWhy" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><div><h2 id="t7" tabindex="-1" autofocus></h2><div id="tell"></div><a id="goo2" target="_blank" rel="noopener">Saber más</a></div></dialog>
 <dialog id="dBooks" aria-labelledby="t3"><div class="bar"><h2 id="t3" tabindex="-1" autofocus></h2><button data-close class="solid">Volver</button></div><div><p class="dim" id="bNote">Para saber mucho más. Las portadas son dibujos nuestros, no las originales.</p><div id="books" style="margin-top:12px"></div></div></dialog>
 
@@ -465,6 +466,7 @@ function stats(){
   rank();$('nums').innerHTML=n?`<b>${pct(n,h)}</b><strong>de aciertos</strong><p>${n===1?'1 pregunta':n+' preguntas'}, ${h===1?'1 acierto':h+' aciertos'} y ${l===1?'1 consultada':l+' consultadas'}</p>`:'<strong>Aún no has jugado</strong><p>Responde preguntas y aquí verás cómo vas en cada materia.</p>';
   $('map').innerHTML=T.map(t=>{const [a,b]=sum(k=>k.startsWith(t.id+'|')),c=t.name.replace(/:.*/,'');return `<button data-g="${t.id}"${a?'':' class="nj"'} aria-expanded="${open===t.id}" aria-label="${c}: ${a?`${pct(a,b)} de aciertos, ${b} de ${a}`:'sin jugar'}"><span class="pc" style="--k:${COL[t.id]}">${svg(t)}${a?`<b>${pct(a,b)}</b><small>${b} de ${a}</small>`:'<small>Sin jugar</small>'}</span><span class="nm">${c}</span></button>`}).join('');
   $('detail').innerHTML=open?`<h3 class="t">${by[open].name}</h3><p class="dim" style="font-size:15px;margin-bottom:8px">Toca uno para ver qué leer.</p>`+BANK.filter(s=>s.g===open).map((s,i,l)=>{const [a,b]=S.st[key(s)]||[0,0];return (s.c!==l[i-1]?.c?`<h4 class="dim" style="font-size:15px;font-weight:500;margin:16px 0 4px">${esc(s.c)}</h4>`:'')+`<button class="row" data-k="${esc(key(s))}"><span><b>${esc(s.n)}</b><em class="dim" style="font-style:normal;flex:none">${a?`${+b} de ${+a}`:'sin jugar'}</em></span><i style="--w:${a?b/a*100:0}%"></i></button>`}).join(''):'<p class="dim" style="margin-top:12px">Toca un tema para ver sus subtemas y libros.</p>';
+  $('nSaved').textContent=saved.length?saved.length===1?'1 pregunta':saved.length+' preguntas':'Ninguna todavía';
   $('list').innerHTML=saved.length?'':'<p class="dim">Toca el marcador de arriba a la derecha en una pregunta y la tendrás aquí.</p>';
   $('list').append(...saved.map(g=>{const a=document.createElement('article');a.className='item';a.innerHTML='<h3></h3><p></p><div class="links"><a target="_blank" rel="noopener">Saber más</a><button class="txt">Quitar</button></div>';
     a.children[0].textContent=g.q;a.children[1].textContent=g.why;a.querySelector('a').href=goo(g.g||g.q);
@@ -472,6 +474,7 @@ function stats(){
 $('map').onclick=e=>{const b=e.target.closest('button');if(!b)return;open=open===b.dataset.g?null:b.dataset.g;stats();if(open)$('detail').scrollIntoView({block:'start',behavior:'smooth'})};
 $('detail').onclick=e=>{const b=e.target.closest('[data-k]');if(b)books(b.dataset.k)};
 const goStats=()=>{if(!BANK.length)return;open=null;$('reset').textContent='Borrar todo mi progreso';stats();$('dStats').showModal();$('dStats').scrollTop=0};
+$('bSaved').onclick=()=>{$('dSaved').showModal();$('dSaved').scrollTop=0};
 $('bStats').onclick=$('score').onclick=goStats;
 $('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Toca otra vez para borrarlo';setTimeout(()=>{delete b.dataset.sure;b.textContent='Borrar todo mi progreso'},4000);return}S.st={};S.seen=[];S.again={};S.b=0;S.p='';S.r={};rank();ses=[0,0,0];keep();score();stats()};
 const INKS=[['#ffd23f','#17131f'],['#1f3bff','#fff'],['#ff5a3c','#17131f'],['#0b6b4f','#fff'],['#f6b8d1','#17131f'],['#17131f','#ffd23f'],['#8fd3ff','#17131f'],['#7a1f3d','#fff']];
