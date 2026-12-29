@@ -73,7 +73,7 @@ header button{padding:8px 10px;font-size:16px}
 #hall h1{position:absolute;left:50%;top:44%;width:350px;margin:0;transform:translate(-50%,-50%) scale(var(--z))}#hall h1 svg{display:block;width:100%;height:auto;overflow:visible}
 #hall{--z:1}@media(max-width:380px){#hall{--z:.93}}@media(max-width:350px){#hall{--z:.84}}@media(max-height:560px){#hall{--z:.8}}
 @media(min-width:521px),(min-height:1001px){#hall picture img{width:1500px;height:1500px}}@media(min-width:800px) and (min-height:800px){#hall{--z:1.35}}
-#hall div{position:absolute;left:0;right:0;bottom:0;display:grid;gap:12px;justify-items:center;text-align:center;padding:60px 22px max(22px,env(safe-area-inset-bottom));background:linear-gradient(#0a0a0b00,#0a0a0b 46%)}
+#hall div{position:absolute;left:0;right:0;bottom:-3px;display:grid;gap:12px;justify-items:center;text-align:center;padding:60px 22px max(22px,env(safe-area-inset-bottom));background:linear-gradient(#0a0a0b00,#0a0a0b 46%)}
 #go{width:min(100%,420px);min-height:60px;border-radius:30px;font-size:21px;font-weight:700;background:#fff;color:#0a0a0b}#go:focus-visible{outline-color:#fff}
 #hall p{font-size:15px;line-height:1.35;color:#d0d0d5}
 </style>
@@ -140,7 +140,7 @@ dialog h3.t{font-size:20px;margin:26px 0 8px}
 <dialog id="dStats" aria-labelledby="t2"><div class="bar"><h2 id="t2">Tu progreso</h2><button data-close class="solid">Volver</button></div><div>
 <button id="rank2" style="margin:0 0 16px"></button><div id="nums"></div><p id="verdict"></p><div id="map"></div><div id="detail"></div>
 <h3 class="t">Guardadas</h3><div id="list"></div>
-<section id="inst"><h3 class="t">Instalar en el móvil</h3><button id="instB" class="solid" hidden>Instalar Infinitas</button><p id="instT">En iPhone, abre esta página en Safari, toca Compartir y luego «Añadir a pantalla de inicio». En Android, abre el menú de Chrome y toca «Instalar aplicación». Después funciona también sin conexión.</p></section>
+<section id="inst"><h3 class="t">Instalar en el móvil</h3><button id="instB" class="solid" hidden>Instalar Infinitas</button><p id="instT"><a href="instalar.html">Ver cómo se hace, paso a paso</a>. Después funciona también sin conexión.</p></section>
 <p style="margin-top:22px"><a href="privacidad.html">Privacidad</a></p>
 <button id="reset" class="txt dim" style="margin-top:24px;font-size:15px">Borrar todo mi progreso</button></div></dialog>
 <dialog id="dBooks" aria-labelledby="t3"><div class="bar"><h2 id="t3"></h2><button data-close class="solid">Volver</button></div><div><p class="dim" id="bNote">Para saber mucho más. Las portadas son dibujos nuestros, no las originales.</p><div id="books" style="margin-top:12px"></div></div></dialog>
