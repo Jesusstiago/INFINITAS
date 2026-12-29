@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><title>c</title><p id=e>cargando</p><pre id=o></pre><script>
 const q=new URLSearchParams(location.search),a=+q.get('a'),n=+q.get('n'),W=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const L=(await(await fetch('lista.json?'+Date.now())).json()).slice(a,a+n);let ok=0,out=[],i=0;
-const one=async([k,t,R])=>{let x=null;for(let z=0;z<6;z++){try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=extracts&explaintext=1&titles='+encodeURIComponent(t));if(r.ok){x=(await r.json()).query.pages[0];break}}catch{}await W(2500*(z+1))}
+const one=async([k,t,R])=>{let x=null;for(let z=0;z<6;z++){try{const r=await fetch('https://'+(/^es:/.test(t)?'es':'en')+'.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=extracts&explaintext=1&titles='+encodeURIComponent(t.replace(/^es:/,'')));if(r.ok){x=(await r.json()).query.pages[0];break}}catch{}await W(2500*(z+1))}
  if(!x||x.missing||!x.extract){out.push(k+' | '+t+' | SIN ARTICULO');return}
  const s=(x.title+' . '+x.extract).replace(/\s+/g,' '),f=R.filter(r=>!new RegExp(r,'i').test(s));if(f.length)out.push(k+' | '+x.title+' | '+f.join('  ~  ')+' | '+s.length);else ok++};
 await Promise.all([0,1,2].map(async()=>{while(i<L.length){const x=L[i++];await one(x);document.getElementById('e').textContent=i+'/'+L.length;await W(250)}}));
