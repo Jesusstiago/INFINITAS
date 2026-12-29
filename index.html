@@ -65,7 +65,18 @@ header button{padding:8px 10px;font-size:16px}
 #opts p{text-align:center;text-wrap:balance}#opts .code{font-size:38px;font-weight:700;letter-spacing:.12em;line-height:1.2;user-select:all;-webkit-user-select:all}#opts textarea{font:inherit;color:inherit;background:var(--soft);border:0;border-radius:14px;padding:12px;width:100%}
 #dDuel p{margin-bottom:14px}#opts .solid{background:var(--ink);color:var(--bg)}
 #dDuel div:not(.bar)>.solid{width:100%;min-height:58px;border-radius:30px;font-size:19px}#dDuel h3{font-size:20px;margin:30px 0 8px}#code{width:100%;min-height:58px;border:0;border-radius:30px;background:var(--soft);text-align:center;font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}#code::placeholder{letter-spacing:0;font-size:17px;font-weight:500;text-transform:none;color:var(--dim)}
-@media(max-height:620px){#wm{display:none}#cat svg{width:34px}}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}dialog{overscroll-behavior:contain}
+main{--f:1;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding-bottom:max(8px,env(safe-area-inset-bottom))}main>*{flex:none}main.of{overflow-y:auto}
+#top{flex:1 0 auto;min-height:0;padding-bottom:calc(20px + 24px*var(--f))}
+#cat{padding-top:calc(12px*var(--f));gap:calc(7px*var(--f))}#cat svg{width:calc(46px*var(--f))}
+#q{font-size:calc(clamp(26px,7.4vw,42px)*var(--f));margin-top:calc(14px*var(--f))}#q.long{font-size:calc(clamp(23px,6.2vw,34px)*var(--f))}
+#top #img{margin-top:calc(12px*var(--f))}#img:not(.marks){height:calc(168px*var(--f))}#img img{height:calc(150px*var(--f))}#img svg{height:calc(164px*var(--f))}#img.sky{height:calc(200px*var(--f))}#img.sky svg{height:calc(184px*var(--f))}#img p{font-size:calc(64px*var(--f))}
+#opts{gap:calc(8px*var(--f));margin-top:calc(16px*var(--f))}#opts button{min-height:max(40px,calc(58px*var(--f)));padding-block:calc(9px*var(--f));font-size:max(15.5px,calc(19px*var(--f)));line-height:1.18}#opts>.big{min-height:0}#opts .ok{font-weight:500;-webkit-text-stroke:.6px currentColor}
+#foot{display:flex;flex-direction:column;justify-content:center;margin-top:calc(8px*var(--f))}
+#after{margin:0}#why{font-size:max(15.5px,calc(18.5px*var(--f)));line-height:1.28}.links{margin:0 0 calc(4px*var(--f))}.links a,.links button{min-height:max(38px,calc(44px*var(--f)));padding-block:calc(8px*var(--f))}
+#next{min-height:max(46px,calc(58px*var(--f)))}#mute{font-size:15px}#undo{margin:0}
+#score{padding:calc(6px*var(--f)) 0 0;min-height:0;align-items:center}main.uno #score span{display:flex;gap:5px;justify-content:center;align-items:baseline}main.uno #score b{font-size:17px}
+main.sin #cat svg,main.xs #score{display:none}main.xs #img:not(.marks),main.xs #img.sky{height:82px}main.xs #img :is(svg,img){height:78px}main.xs #img p{font-size:44px}main.xs #cat{padding-top:0}#opts.up>.big{width:calc(min(230px,52vw)*var(--f))}
 </style>
 <style>
 #hall{position:fixed;inset:0;z-index:5;background:#0a0a0b;color:#fff;color-scheme:dark;overflow:hidden}
@@ -87,15 +98,13 @@ header button{padding:8px 10px;font-size:16px}
 <p id="rep" hidden>Repetida: a ver si te acuerdas</p>
 <h2 id="q">Cargando preguntas…</h2>
 <div id="img" hidden></div><div id="turn"><span></span><div aria-hidden="true"></div></div></div>
-<div id="undo" hidden role="status"><span></span><button class="txt">Deshacer</button></div>
 <div id="opts"></div>
-<div id="after" hidden><p id="why" aria-live="polite"></p>
+<div id="foot"><div id="after" hidden><p id="why" aria-live="polite"></p>
 <div class="links"><a id="goo" target="_blank" rel="noopener">Saber más en Google</a><button id="bBooks" class="txt">Libros</button><button id="save" class="txt">Guardar</button></div>
 <button id="next" class="solid">Siguiente</button></div>
-<button id="mute" class="txt dim" style="font-size:15px;margin-top:8px" hidden></button>
-<button id="rank" hidden></button>
-<p id="sess" class="dim" style="font-size:15px;margin-top:20px;border-top:1px solid var(--soft);padding-top:12px">Esta sesión (stats completas en Progreso)</p>
-<button id="score" aria-describedby="bStats"><span><b id="sN">0</b>preguntas</span><span><b id="sH">0</b>aciertos</span><span><b id="sL">0</b>consultadas</span></button>
+<button id="mute" class="txt dim" hidden></button>
+<div id="undo" hidden role="status"><span></span><button class="txt">Deshacer</button></div></div>
+<button id="score" aria-label="Esta sesión"><span><b id="sN">0</b>preguntas</span><span><b id="sH">0</b>aciertos</span><span><b id="sL">0</b>consultadas</span></button>
 </main>
 <style>
 dialog{border:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;background:var(--bg);color:var(--ink)}
@@ -274,11 +283,11 @@ let LV=[];const lvl=b=>Math.min(LV.length-1,Math.floor(b/STEP));
 const wave=Array.from({length:72},(_,i)=>{const a=i*Math.PI/36,q=i%3?48.5:46;return (i?'L':'M')+(50+q*Math.sin(a)).toFixed(1)+' '+(50-q*Math.cos(a)).toFixed(1)}).join('')+'Z';
 const medal=(i,on=true)=>{const l=LV[i],c=INK2[l[5]],g=i===LV.length-1?'#ffd54a':'#fff';return `<span class="md"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${wave}" fill="${on?c:'var(--soft)'}"/>${on?`<circle cx="50" cy="50" r="40.5" fill="none" stroke="${g}" stroke-width="1.6"/><g transform="translate(23 23) scale(.1055)" color="${g}">${l[3]}</g>`:`<text x="50" y="59" text-anchor="middle" font-size="26" font-weight="700" fill="var(--dim)">${i}</text>`}</svg></span>`};
 const left=()=>{const i=lvl(S.b),n=STEP-S.b%STEP;return i>=LV.length-1?'Has llegado al último nivel':`${n===1?'Te falta 1 bloque':`Te faltan ${n} bloques`} para ser ${LV[i+1][0]}`};
-function rank(){if(!LV.length)return;const i=lvl(S.b);for(const id of ['rank','rank2']){$(id).hidden=false;$(id).innerHTML=`${medal(i)}<span><b>${esc(LV[i][0])}</b><span>${esc(left())}</span></span>`}}
+function rank(){if(!LV.length)return;const i=lvl(S.b);for(const id of ['rank2']){$(id).hidden=false;$(id).innerHTML=`${medal(i)}<span><b>${esc(LV[i][0])}</b><span>${esc(left())}</span></span>`}}
 function badges(){if(!LV.length)return;const i=lvl(S.b);$('lvp').textContent=`Llevas ${S.b} ${S.b===1?'bloque':'bloques'} de ${BLOCK} preguntas. ${left()}. Toca una insignia para leer su historia.`;
   $('lv').innerHTML=LV.map((l,k)=>`<button data-i="${k}"${k>i?' disabled':''} class="${k===i?'now':''}">${medal(k,k<=i)}${esc(k===LV.length-1&&k>i?'¿…?':l[0])}</button>`).join('');$('dRank').showModal();$('dRank').scrollTop=0;if(i>8)$('lv').children[i].scrollIntoView({block:'center'})}
 function who(i){const [n,y,r,,t]=LV[i];$('t6').textContent=i?`Nivel ${i}`:'El comienzo';$('who').innerHTML=`${medal(i)}<h3>${esc(n)}</h3><p class="dim">${esc(r)}${i&&i<LV.length-1?', '+esc(y):''}</p><p>${esc(t)}</p>${i?`<div class="links" style="margin-top:14px"><a target="_blank" rel="noopener" href="${esc(goo(n+' '+r))}">Saber más en Google</a></div>`:''}`;$('dWho').showModal();$('dWho').scrollTop=0}
-$('rank').onclick=$('rank2').onclick=badges;$('lv').onclick=e=>{const b=e.target.closest('button');if(b)who(+b.dataset.i)};
+$('rank2').onclick=badges;$('lv').onclick=e=>{const b=e.target.closest('button');if(b)who(+b.dataset.i)};
 function turn(){const t=$('turn');t.hidden=!!duel||!cur;const k=S.p.length+(answered?0:1);t.firstChild.textContent=`Pregunta ${Math.min(k,BLOCK)} de ${BLOCK}`;t.lastChild.innerHTML=Array.from({length:BLOCK},(_,i)=>`<i class="${S.p[i]==='1'?'y':S.p[i]?'n':''}"></i>`).join('')}
 // pantalla de final, común al bloque y al duelo
 function scene(kick,title,hits){cur=null;$('top').parentNode.style.setProperty('--c','#17171a');$('wm').innerHTML='';$('pic').innerHTML='';$('cats').innerHTML=`<b>${kick}</b>`;$('rep').hidden=$('after').hidden=$('mute').hidden=$('turn').hidden=true;$('q').className='';$('q').textContent=title;
@@ -290,7 +299,7 @@ function blockEnd(){
   const p=document.createElement('p');p.textContent=up?'Toca la insignia para conocer su historia.':'¿Seguimos o lo dejamos por hoy?';
   if(up){const h=document.createElement('h3'),b=btn('',()=>who(now));h.textContent=now===1?`Ya no eres campesino: ahora eres ${LV[1][0]}`:now===LV.length-1?'Has llegado al final: eres la máquina':`Ahora eres ${LV[now][0]}`;b.className='big';b.innerHTML=medal(now);b.setAttribute('aria-label',`Leer sobre ${LV[now][0]}`);$('opts').replaceChildren(b,h,p,more,stop)}
   else $('opts').replaceChildren(p,more,stop);
-  score();scrollTo(0,0)}
+  score();fit()}
 function home(){$('hall').hidden=false;document.querySelector('main').inert=true;ses=[0,0,0];score();show();$('go').focus({preventScroll:true})}
 
 // Duelo: el código lleva la semilla de las diez preguntas y, disimulado, el resultado de quien reta
@@ -316,7 +325,7 @@ function duelEnd(){
     try{await navigator.clipboard.writeText(text);send.textContent='Copiado: pégalo en un mensaje'}catch{const t=document.createElement('textarea');t.rows=5;t.readOnly=true;t.value=text;t.setAttribute('aria-label','Mensaje para copiar');send.replaceWith(t);t.focus();t.select()}});
   send.className='solid';const end=[send,btn(rival===null?'Otro duelo':'Pedir la revancha',newDuel),btn('Seguir jugando',show)];
   if(rival===null){const a=document.createElement('p'),c=document.createElement('p');a.textContent='El código de tu reto. Tu resultado no se ve hasta que tu rival termina.';c.className='code';c.textContent=code;end.unshift(c,a)}
-  $('opts').replaceChildren(...end);score();scrollTo(0,0)}
+  $('opts').replaceChildren(...end);score();fit()}
 $('bDuel').onclick=()=>{if(!BANK.length)return;$('duelMsg').textContent='';$('dDuel').showModal();$('dDuel').scrollTop=0};
 $('duelNew').onclick=newDuel;
 $('duelIn').onclick=()=>{const d=decode($('code').value);if(d)startDuel(d);else $('duelMsg').textContent='Ese código no es correcto. Son seis letras.'};
@@ -328,21 +337,27 @@ function show(){
   if(!cur){turn();return done()}turn();const [g,n]=cur.k.split('|');
   $('top').parentNode.style.setProperty('--c',COL[g]);$('wm').innerHTML=svg(by[g]);$('q').className=cur.q.length>85?'long':'';$('pic').innerHTML=by[g].art;$('cats').innerHTML=`<b>${esc(by[g].name)}</b><br><span class="dim">${esc(n)}</span>`;$('rep').hidden=!cur.rep&&!duel;$('rep').textContent=duel?`Duelo: ${duel.i+1} de 10`:'Repetida: a ver si te acuerdas';$('q').textContent=cur.q;picture();
   $('opts').replaceChildren(...(cur.o||shuffle([cur.ok,...cur.no()])).map(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>answer(b);return b}));
-  $('after').hidden=true;$('mute').hidden=false;$('mute').textContent=duel?'Dejar el duelo':'No me interesa: '+n;score();scrollTo(0,0)}
+  $('after').hidden=true;$('mute').hidden=false;$('mute').textContent=duel?'Dejar el duelo':'No me interesa: '+n;score();fit()}
 function done(){
   $('pic').innerHTML='';$('cats').textContent='';$('rep').hidden=true;$('after').hidden=true;$('img').hidden=true;$('mute').hidden=true;$('q').textContent='Has hecho todas las preguntas de estos temas.';
   const a=document.createElement('button'),b=document.createElement('button');a.textContent='Elegir más temas';a.onclick=()=>$('bTopics').click();
   b.textContent='Empezar otra vuelta';b.onclick=()=>{const ids=new Set(active().flatMap(s=>s.qs.map(q=>q.id)));S.seen=S.seen.filter(i=>!ids.has(i));for(const i of ids)delete S.again[i];keep();show()};
-  $('opts').replaceChildren(a,b);score()}
+  $('opts').replaceChildren(a,b);score();fit()}
 function stat(i){const s=S.st[cur.k]=[...(S.st[cur.k]||[0,0,0])];s[i]++;ses[i]++}
 function answer(b){
   if(answered)return;answered=true;const hit=b.textContent===cur.ok;$('undo').hidden=true;
   for(const x of $('opts').children){x.disabled=true;x.className=x.textContent===cur.ok?'ok':x===b?'bad':'rest'}
-  $('why').textContent=cur.say;$('goo').href=goo(cur.g);$('after').hidden=false;mark();
+  $('why').textContent=cur.say;$('goo').href=goo(cur.g);$('after').hidden=false;$('mute').hidden=true;mark();
   stat(0);if(hit)stat(1);if(duel){duel.hits.push(hit);duel.i++}else{S.p+=hit?1:0;turn()}
   if(!cur.id||S.seen.includes(cur.id)&&!cur.rep);else if(cur.rep)S.again[cur.id]=0;else{S.seen.push(cur.id);if(!hit&&S.again[cur.id]===undefined)S.again[cur.id]=Date.now()}keep();score();
-  $('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}
+  $('next').focus({preventScroll:true})}
 const sum=f=>Object.entries(S.st).filter(([k])=>f(k)).reduce((a,[,s])=>a.map((v,i)=>v+(+s[i]||0)),[0,0,0]);
+function fit(){const m=document.querySelector('main'),F=$('foot'),A=$('after'),M=$('mute'),q=!!cur&&!answered&&!M.hidden,u=$('undo').hidden;
+  m.classList.remove('of');if(q){$('why').textContent=cur.say;A.hidden=false;M.hidden=$('undo').hidden=true}
+  let ok=false;for(const xs of [false,true])for(let f=xs?.8:1;f>=.6&&!ok;f-=.05){m.style.setProperty('--f',f.toFixed(2));m.classList.toggle('uno',f<.88);m.classList.toggle('sin',xs||f<.83);m.classList.toggle('xs',xs);F.style.minHeight='';F.style.minHeight=F.offsetHeight+'px';ok=m.scrollHeight<=m.clientHeight}
+  if(q){$('why').textContent='';A.hidden=true;M.hidden=false;$('undo').hidden=u}
+  m.classList.toggle('of',!ok)}
+let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,60)});document.fonts?.ready.then(()=>fit());
 function score(){const [n,h,l]=ses;$('sN').textContent=n;$('sH').textContent=h;$('sL').textContent=l}
 function mark(){const on=saved.some(g=>g.q===cur.q);$('save').textContent=on?'Guardada':'Guardar';$('save').disabled=on}
 $('next').onclick=show;
@@ -415,7 +430,7 @@ function books(k){const s=subs[k];$('t3').textContent=s.n;let c=parseInt(hash(s.
 $('bBooks').onclick=()=>books(cur.k);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 const enter=()=>{$('hall').hidden=true;document.querySelector('main').inert=false};document.querySelector('main').inert=true;
-$('go').onclick=()=>{enter();scrollTo(0,0)};
+$('go').onclick=()=>{enter();fit()};
 addEventListener('keydown',e=>{if(!$('hall').hidden||document.querySelector('dialog[open]')||!cur||answered)return;$('opts').children[+e.key-1]?.click()});
 
 fetch('banco.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
