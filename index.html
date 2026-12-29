@@ -86,7 +86,11 @@ dialog h2:focus{outline:0}
 #xWhy{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:44px;height:44px;border-radius:50%;padding:10px;background:var(--soft);display:grid;place-items:center;z-index:1}#xWhy svg{width:24px;height:24px}
 #tell .dim{font-size:16px;line-height:1.35;margin-top:8px}#tell p{font-size:20px;line-height:1.42;margin-top:14px}#tell h3{font-size:21px;line-height:1.15;margin-top:22px}#tell h3+p{margin-top:5px}#tell img{display:block;width:100%;max-height:44vh;object-fit:cover;border-radius:16px;margin-top:16px}#tell small{display:block;font-size:12.5px;line-height:1.3;color:var(--dim);margin-top:6px}#tell small a{color:inherit}
 #tell dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:16px 0 0;font-size:18px}#tell dd{margin:0;font-weight:700;text-align:right}
-#goo2{display:inline-block;margin-top:20px;padding:10px 0;font-size:17px}
+#dWhy>#tTop{background:var(--c);color:#fff;padding:20px 22px 22px}#tKick{font-size:15px;font-weight:700;padding-right:50px;margin-bottom:22px}#dWhy #t7{padding-right:0;font-size:32px;text-wrap:balance}#tLead{font-size:17px;line-height:1.35;margin-top:10px}
+#dWhy>div:last-child{padding:4px 22px 16px}#dWhy>#xWhy{background:#0000002e;color:#fff}#xWhy:focus-visible{outline-color:#fff}
+#tell section{background:var(--soft);border-radius:18px;padding:16px 18px 18px;margin-top:20px}#tell section h3{margin:0}#tell section p{font-size:18px}
+#okWhy{display:block;width:100%;min-height:54px;margin-top:24px;border-radius:30px;background:var(--c);color:#fff;font-size:18px;font-weight:700}
+#goo2{display:block;width:max-content;margin:6px auto 0;padding:10px 0;font-size:17px}
 #img.foto{height:calc(196px*var(--f));margin-bottom:0}#img.foto img{height:calc(196px*var(--f));width:auto;max-width:100%;object-fit:cover;border-radius:16px}main.xs #img.foto,main.xs #img.foto img{height:84px}
 </style>
 <style>
@@ -174,7 +178,7 @@ dialog h3.t{font-size:20px;margin:26px 0 8px}
 <p style="margin-top:22px"><a href="privacidad.html">Privacidad</a></p>
 <button id="reset" class="txt dim" style="margin-top:24px;font-size:15px">Borrar todo mi progreso</button></div></dialog>
 <dialog id="dSaved" aria-labelledby="t10"><div class="bar"><h2 id="t10" tabindex="-1" autofocus>Guardadas</h2><button data-close class="solid">Volver</button></div><div><div id="list"></div></div></dialog>
-<dialog id="dWhy" aria-labelledby="t7"><button data-close id="xWhy" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><div><h2 id="t7" tabindex="-1" autofocus></h2><div id="tell"></div><a id="goo2" target="_blank" rel="noopener">Saber más</a></div></dialog>
+<dialog id="dWhy" aria-labelledby="t7"><button data-close id="xWhy" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><div id="tTop"><p id="tKick"></p><h2 id="t7" tabindex="-1" autofocus></h2><p id="tLead"></p></div><div><div id="tell"></div><button data-close id="okWhy">Entendido</button><a id="goo2" target="_blank" rel="noopener">Saber más</a></div></dialog>
 <dialog id="dFav" aria-labelledby="t9"><div class="bar"><h2 id="t9" tabindex="-1" autofocus>¿Qué te gusta?</h2></div><div><p>Elige unas cuantas materias para empezar, o juega con todas. Lo cambias cuando quieras en Temas.</p><div id="favs"></div><button id="favGo" class="solid" disabled>Jugar con estas</button><button id="favAll">Jugar con todas</button></div></dialog>
 <dialog id="dBooks" aria-labelledby="t3"><div class="bar"><h2 id="t3" tabindex="-1" autofocus></h2><button data-close class="solid">Volver</button></div><div><button id="bPlay" class="solid" style="width:100%;min-height:54px;border-radius:30px;margin-bottom:22px">Jugar solo a esto</button><p class="dim" id="bNote">Para saber mucho más. Las portadas son dibujos nuestros, no las originales.</p><div id="books" style="margin-top:12px"></div></div></dialog>
 
@@ -314,18 +318,21 @@ function pick(){
 // Lo que se puede contar de una respuesta: [título, texto] de cada concepto, foto y datos
 const norm=t=>String(t).toLowerCase().trim().replace(/^(el|la|los|las|un|una|lo) /,'').replace(/[«».]/g,'').trim();
 const shot=(p,alt)=>{const m=new Image(p[1],p[2]);m.alt=alt;m.src=`fotos/${p[0]}.webp`;return m};
+// un dato sobra si la mitad de sus palabras ya salen en la explicación
+const roots=t=>new Set((norm(t).match(/[a-zà-ÿ]{4,}/g)||[]).map(w=>w.slice(0,4)));
+const said=(f,b)=>{const A=[...roots(f)],B=roots(b.map(x=>x[1]).join(' '));return A.length>0&&A.filter(w=>B.has(w)).length*2>=A.length};
 function tell(q){const g=(n,t)=>GL[n+'>'+norm(t)]||GL[norm(t)],o={b:[],lead:''},e=q.e;
   if(q.data){o.t='Los datos';o.data=q.data;o.unit=q.unit;return o}
-  if(e){for(const t of e.inv?[e.x,e.a]:[e.a,e.x]){const w=g(e.n,t);if(w)o.b.push([cap(String(t)),w])}
-    if(e.fact&&e.n!=='Palabras sin traducción')o.b.push([cap(e.x),e.fact]);o.foto=PH[norm(e.x)];if(o.foto&&!o.b.some(b=>b[0]===cap(e.x)))o.b.unshift([cap(e.x),'']);o.lead=q.say.replace(' '+e.fact,'')}
+  if(e){for(const t of e.inv?[e.x,e.a]:[e.a,e.x]){const w=g(e.n,t);if(w)o.b.push([cap(String(e.n==='Ríos'?e.a:t)),w])}
+    if(e.fact&&e.n!=='Palabras sin traducción'&&!said(e.fact,o.b))o.b.push([cap(e.x),e.fact]);o.foto=PH[norm(e.x)];if(o.foto&&!o.b.some(b=>b[0]===cap(e.x)))o.b.unshift([cap(e.x),'']);o.lead=q.say.replace(' '+e.fact,'')}
   else if(q.v){o.b.push([q.v,q.say]);const w=GL['País>'+norm(q.v)];if(w)o.b.push([q.v,w])}
-  else if(q.n){const w=g(q.n,q.ok);if(q.say.length-q.ok.length>18)o.b.push([q.ok,q.say]);if(w)o.b.push([q.ok,w])}
+  else if(q.n){const w=g(q.n,q.ok);if(q.say.length-q.ok.length>18)o.b.push([q.ok,/^[,:] /.test(q.say.slice(q.ok.length))&&q.say.startsWith(q.ok)?cap(q.say.slice(q.ok.length+2)):q.say]);if(w)o.b.push([q.ok,w])}
   if(!o.b.some(b=>b[1])&&/^geografia|Informática/.test(q.k))for(const t of e?[e.a,e.x]:[q.ok]){const w=GL['País>'+norm(t)];if(w){o.b.push([cap(String(t)),w]);break}}
   return o.b.length?(o.t=o.b[0][0],o):null}
 $('why').onclick=()=>{const o=tell(cur),d=$('tell'),el=(t,x,c)=>{const n=document.createElement(t);n.textContent=x;if(c)n.className=c;d.append(n);return n};if(!o)return;d.replaceChildren();$('t7').textContent=o.t;
-  if(o.lead)el('p',o.lead,'dim');
+  const g=cur.k?.split('|')[0];$('dWhy').style.setProperty('--c',COL[g]||'#17171a');$('tKick').textContent=by[g]?.name||'';$('tLead').textContent=o.lead;$('tLead').hidden=!o.lead;
   if(o.foto){d.append(shot(o.foto,'Foto: '+cur.e.x));const c=el('small','Foto: '+o.foto[3]+'. ');const a=document.createElement('a');a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(o.foto[4]);a.target='_blank';a.rel='noopener';a.textContent='Ver original';c.append(a)}
-  let was=o.t;for(const [t,x] of o.b){if(t!==was)el('h3',t);was=t;if(x)el('p',x)}
+  let was=o.t,box=d;for(const [t,x] of o.b){if(t!==was){box=document.createElement('section');d.append(box);box.append(Object.assign(document.createElement('h3'),{textContent:t}))}was=t;if(x)box.append(Object.assign(document.createElement('p'),{textContent:x}))}
   if(o.data){if(o.unit)el('p',cap(o.unit),'dim');const l=el('dl','');for(const [a,v] of o.data){const x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=v;l.append(x,y)}}
   $('goo2').href=$('goo').href;look();$('dWhy').showModal();$('dWhy').scrollTop=0};
 $('dWhy').onclick=e=>{if(e.target===$('dWhy'))$('dWhy').close()};$('goo2').onclick=()=>look();
