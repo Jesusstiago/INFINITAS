@@ -72,7 +72,7 @@ main{--f:1;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-directio
 #q{font-size:calc(clamp(26px,7.4vw,42px)*var(--f));margin-top:calc(14px*var(--f))}#q.long{font-size:calc(clamp(23px,6.2vw,34px)*var(--f))}
 #top #img{margin-top:calc(12px*var(--f))}#img:not(.marks){height:calc(168px*var(--f))}#img img{height:calc(150px*var(--f))}#img svg{height:calc(164px*var(--f))}#img.sky{height:calc(200px*var(--f))}#img.sky svg{height:calc(184px*var(--f))}#img p{font-size:calc(64px*var(--f))}
 #opts{gap:calc(8px*var(--f));margin-top:calc(16px*var(--f))}#opts button{min-height:max(40px,calc(58px*var(--f)));padding-block:calc(9px*var(--f));font-size:max(15.5px,calc(19px*var(--f)));line-height:1.18}#opts>.big{min-height:0}#opts .ok{font-weight:500;-webkit-text-stroke:.6px currentColor}
-#foot{display:flex;flex-direction:column;justify-content:center;margin-top:calc(8px*var(--f))}
+#next:disabled{opacity:.3;cursor:default}#foot>#mute{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#foot:has(#undo:not([hidden]))>#mute{display:none}#foot>#undo{margin-bottom:calc(4px*var(--f))}#foot{display:flex;flex-direction:column;justify-content:flex-end;margin-top:calc(8px*var(--f))}
 #after{margin:0}.links{margin:0 0 calc(4px*var(--f))}.links a,.links button{min-height:max(38px,calc(44px*var(--f)));padding-block:calc(8px*var(--f))}
 #next{min-height:max(46px,calc(58px*var(--f)))}#mute{font-size:15px}#undo{margin:0}
 #score{padding:calc(6px*var(--f)) 0 0;min-height:0;align-items:center}main.uno #score span{display:flex;gap:5px;justify-content:center;align-items:baseline}main.uno #score b{font-size:17px}
@@ -112,11 +112,10 @@ dialog h2:focus{outline:0}
 <h2 id="q">Cargando preguntas…</h2>
 <div id="img" hidden></div><div id="turn"><span></span><div aria-hidden="true"></div></div></div>
 <div id="opts"></div>
-<div id="foot"><div id="after" hidden><p id="say" class="vh" aria-live="polite"></p>
+<div id="foot"><button id="mute" class="txt dim" hidden></button>
+<div id="undo" hidden role="status"><span></span><button class="txt">Deshacer</button></div><div id="after" hidden><p id="say" class="vh" aria-live="polite"></p>
 <div class="links"><span id="wy"><button id="why">Explícamelo</button></span><a id="goo" target="_blank" rel="noopener">Saber más</a><button id="bBooks" class="txt">Libros</button></div>
-<button id="next" class="solid">Siguiente</button></div>
-<button id="mute" class="txt dim" hidden></button>
-<div id="undo" hidden role="status"><span></span><button class="txt">Deshacer</button></div></div>
+<button id="next" class="solid">Siguiente</button></div></div>
 <button id="score"><span><b id="sN">0</b>preguntas</span><span><b id="sH">0</b>aciertos</span><span><b id="sL">0</b>consultadas</span></button>
 </main>
 <style>
@@ -162,9 +161,7 @@ dialog h3.t{font-size:20px;margin:26px 0 8px}
 <h3><label for="code">¿Te han retado?</label></h3><input id="code" maxlength="9" placeholder="Escribe el código" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="duelIn" class="solid">Aceptar el reto</button><p id="duelMsg" role="alert" style="margin-top:12px;text-align:center"></p></div></dialog>
 <dialog id="dStats" aria-labelledby="t2"><div class="bar"><h2 id="t2" tabindex="-1" autofocus>Tu progreso</h2><button data-close class="solid">Volver</button></div><div>
 <button id="rank2" style="margin:0 0 16px"></button><div id="nums"></div><p id="verdict"></p><div id="map"></div><div id="detail"></div>
-<section id="fails" hidden><h3 class="t">Tus fallos</h3><button id="bFails" class="solid"></button><p class="dim" style="margin-top:10px">Las preguntas que has fallado y aún no has acertado. No cuentan para el bloque.</p></section><h3 class="t">Guardadas</h3><div id="list"></div>
-<h3 class="t">Qué son las consultadas</h3><p>Las preguntas en las que has tocado «Explícamelo» o «Saber más».</p>
-<section id="copia"><h3 class="t">Copia de tu progreso</h3><p>Sirve para cambiar de móvil o de navegador sin empezar de cero.</p><div class="links" style="justify-content:flex-start"><button id="bOut" class="txt">Guardar una copia</button><button id="bIn" class="txt">Recuperar una copia</button></div><input id="fIn" type="file" accept=".json,application/json" hidden><p id="cMsg" role="status"></p><button id="cYes" class="solid" style="margin-top:10px" hidden>Sustituir mi progreso</button></section>
+<h3 class="t">Guardadas</h3><div id="list"></div>
 <section id="inst"><h3 class="t">Instalar en el móvil</h3><button id="instB" class="solid" hidden>Instalar Infinitas</button><p id="instT"><a href="instalar.html">Ver cómo se hace, paso a paso</a>. Después funciona también sin conexión.</p></section>
 <p style="margin-top:22px"><a href="privacidad.html">Privacidad</a></p>
 <button id="reset" class="txt dim" style="margin-top:24px;font-size:15px">Borrar todo mi progreso</button></div></dialog>
@@ -404,7 +401,7 @@ function show(){calm=Date.now()+450;
   if(!cur){turn();return done()}turn();const [g,n]=cur.k.split('|');
   $('top').parentNode.style.setProperty('--c',COL[g]);$('wm').innerHTML=svg(by[g]);$('q').className=cur.q.length>85?'long':'';$('pic').innerHTML=by[g].art;$('cats').innerHTML=`<b>${esc(by[g].name)}</b><br><span class="dim">${esc(n)}</span>`;$('rep').hidden=!cur.rep&&!duel&&!rev;$('rep').textContent=duel?`Duelo: ${duel.i+1} de 10`:rev?`Repaso: ${rev.i+1} de ${rev.qs.length}`:'Repetida: a ver si te acuerdas';$('q').textContent=cur.q;picture();mark();
   $('opts').replaceChildren(...cur.o.map(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>answer(b);return b}));
-  $('after').hidden=true;$('mute').hidden=false;$('mute').textContent=duel?'Dejar el duelo':rev?'Dejar el repaso':'No me interesa: '+n;score();fit()}
+  $('after').hidden=false;$('say').textContent='';wait(true);$('mute').hidden=false;$('mute').textContent=duel?'Dejar el duelo':rev?'Dejar el repaso':'No me interesa: '+n;score();fit()}
 function done(){
   $('pic').innerHTML='';$('cats').textContent='';$('rep').hidden=true;$('after').hidden=true;$('img').hidden=true;$('mute').hidden=true;$('q').textContent='Has hecho todas las preguntas de estos temas.';
   const a=document.createElement('button'),b=document.createElement('button');a.textContent='Elegir más temas';a.onclick=()=>$('bTopics').click();
@@ -414,18 +411,19 @@ function stat(i){const s=S.st[cur.k]=[...(S.st[cur.k]||[0,0,0])];s[i]++;ses[i]++
 function answer(b){
   if(answered)return;answered=true;const hit=b.textContent===cur.ok;$('undo').hidden=true;
   for(const x of $('opts').children){x.disabled=true;x.className=x.textContent===cur.ok?'ok':x===b?'bad':'rest'}
-  $('say').textContent=hit?'Correcto':'Incorrecto. La respuesta es: '+cur.ok;$('why').hidden=!tell(cur);$('goo').href=goo(cur.g);$('after').hidden=false;$('mute').hidden=true;
+  $('say').textContent=hit?'Correcto':'Incorrecto. La respuesta es: '+cur.ok;$('why').hidden=!tell(cur);$('goo').href=goo(cur.g);$('after').hidden=false;wait(false);$('mute').hidden=true;
   stat(0);if(hit)stat(1);if(duel){duel.hits.push(hit);duel.i++;note()}else if(rev){rev.hits.push(hit);rev.i++}else{S.p+=hit?1:0;write('C',null);turn()}
   if(rev&&!duel){if(hit)S.again[cur.id]=0}else if(!cur.id||S.seen.includes(cur.id)&&!cur.rep);else if(cur.rep)S.again[cur.id]=hit?0:NEVER;else{S.seen.push(cur.id);if(!hit&&S.again[cur.id]===undefined)S.again[cur.id]=Date.now()}keep();score();
   $('next').focus({preventScroll:true})}
 const sum=f=>Object.entries(S.st).filter(([k])=>f(k)).reduce((a,[,s])=>a.map((v,i)=>v+(+s[i]||0)),[0,0,0]);
 function fit(){const m=document.querySelector('main'),F=$('foot'),A=$('after'),M=$('mute'),q=!!cur&&!answered&&!M.hidden,u=$('undo').hidden;
-  m.classList.remove('of');if(q){$('why').hidden=!tell(cur);A.hidden=false;M.hidden=$('undo').hidden=true}
+  m.classList.remove('of');if(q){$('why').hidden=!tell(cur);wait(false);M.hidden=$('undo').hidden=true}
   let ok=false;for(const xs of [false,true])for(let f=xs?.8:1;f>=.6&&!ok;f-=.05){m.style.setProperty('--f',f.toFixed(2));m.classList.toggle('uno',f<.88);m.classList.toggle('sin',xs||f<.83);m.classList.toggle('xs',xs);F.style.minHeight='';F.style.minHeight=F.offsetHeight+'px';ok=m.scrollHeight<=m.clientHeight}
-  if(q){A.hidden=true;M.hidden=false;$('undo').hidden=u}
+  if(q){wait(true);M.hidden=false;$('undo').hidden=u}
   m.classList.toggle('of',!ok)}
 let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,60)});document.fonts?.ready.then(()=>fit());
 function score(){const [n,h,l]=ses;$('sN').textContent=n;$('sH').textContent=h;$('sL').textContent=l}
+const wait=on=>{$('next').disabled=on;document.querySelector('#after .links').hidden=on};
 const kept=()=>cur&&saved.find(g=>g.q===cur.q&&(!g.ok||g.ok===cur.ok));
 function mark(){$('save').hidden=!cur;$('save').ariaPressed=String(!!kept())}
 const drop=g=>{saved=saved.filter(x=>x!==g);write('G',saved);if(ready)col.doc(g.id).delete().catch(()=>{})};
@@ -486,26 +484,11 @@ function stats(){
   $('list').innerHTML=saved.length?'':'<p class="dim">Toca el marcador de arriba a la derecha en una pregunta y la tendrás aquí.</p>';
   $('list').append(...saved.map(g=>{const a=document.createElement('article');a.className='item';a.innerHTML='<h3></h3><p hidden></p><div class="links" style="justify-content:flex-start"><button class="txt">Ver respuesta</button><a target="_blank" rel="noopener">Saber más</a><button class="txt">Quitar</button></div>';
     a.children[0].textContent=g.q;a.children[1].textContent=g.why;a.querySelector('a').href=goo(g.g||g.q);
-    const [ver,quita]=a.querySelectorAll('button');ver.onclick=()=>{a.children[1].hidden=false;ver.hidden=true};quita.onclick=()=>{drop(g);mark();stats()};return a}));
-  const k=failed().length;$('fails').hidden=!k;$('bFails').textContent=k===1?'Repasar mi fallo':`Repasar mis ${k} fallos`}
-$('bFails').onclick=review;
+    const [ver,quita]=a.querySelectorAll('button');ver.onclick=()=>{a.children[1].hidden=false;ver.hidden=true};quita.onclick=()=>{drop(g);mark();stats()};return a}))}
 $('map').onclick=e=>{const b=e.target.closest('button');if(!b)return;open=open===b.dataset.g?null:b.dataset.g;stats();if(open)$('detail').scrollIntoView({block:'start',behavior:'smooth'})};
 $('detail').onclick=e=>{const b=e.target.closest('[data-k]');if(b)books(b.dataset.k,true)};
-const goStats=()=>{if(!BANK.length)return;open=null;$('reset').textContent='Borrar todo mi progreso';$('cMsg').textContent='';$('cYes').hidden=true;stats();$('dStats').showModal();$('dStats').scrollTop=0};
+const goStats=()=>{if(!BANK.length)return;open=null;$('reset').textContent='Borrar todo mi progreso';stats();$('dStats').showModal();$('dStats').scrollTop=0};
 $('bStats').onclick=$('score').onclick=goStats;
-// Copia del progreso en un archivo. En Claude no hace falta: allí va con la cuenta
-$('copia').hidden=!window.INFINITAS_WEB;let copy=null;
-$('bOut').onclick=async()=>{const name='infinitas-copia.json',f=new File([JSON.stringify({infinitas:1,at:Date.now(),S,G:saved})],name,{type:'application/json'});
-  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);$('cMsg').textContent='Copia guardada en tus descargas: '+name};
-$('bIn').onclick=()=>$('fIn').click();
-$('fIn').onchange=async()=>{const f=$('fIn').files[0];$('fIn').value='';if(!f)return;copy=null;$('cYes').hidden=true;
-  try{const j=JSON.parse(await f.text()),s=j.S,ob=x=>x&&typeof x==='object'&&!Array.isArray(x),str=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'):[];if(j.infinitas!==1||!ob(s)||s.v!==3||!ob(s.st))throw 0;
-    const nums=(o,n)=>Object.fromEntries(Object.entries(ob(o)?o:{}).filter(([,v])=>Array.isArray(v)).map(([k,v])=>[k,Array.from({length:n},(_,i)=>Math.max(0,+v[i]||0))]));
-    copy={S:{...fresh(),n:+s.n||0,off:str(s.off).filter(k=>subs[k]),st:nums(s.st,3),seen:str(s.seen),again:Object.fromEntries(Object.entries(ob(s.again)?s.again:{}).map(([k,v])=>[k,+v||0])),r:nums(s.r,2),b:Math.max(0,Math.floor(+s.b||0)),p:/^[01]{0,21}$/.test(s.p)?s.p:''},G:(Array.isArray(j.G)?j.G:[]).filter(g=>ob(g)&&[g.id,g.q,g.why].every(x=>typeof x==='string'))};
-    const n=Object.values(copy.S.st).reduce((a,x)=>a+x[0],0);$('cMsg').textContent=`Copia del ${new Date(+j.at||0).toLocaleDateString('es')} con ${n===1?'1 pregunta respondida':n+' preguntas respondidas'}. Si sigues, sustituye el progreso y las guardadas de este dispositivo.`;$('cYes').hidden=false}
-  catch{$('cMsg').textContent='Ese archivo no es una copia de Infinitas.'}};
-$('cYes').onclick=()=>{if(!copy)return;S=copy.S;if(!active().length)S.off=[];saved=copy.G;copy=null;write('G',saved);write('C',null);duel=rev=null;keep();rank();show();stats();$('cYes').hidden=true;$('cMsg').textContent='Listo: ya tienes tu progreso aquí.'};
 $('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Toca otra vez para borrarlo';setTimeout(()=>{delete b.dataset.sure;b.textContent='Borrar todo mi progreso'},4000);return}S.st={};S.seen=[];S.again={};S.b=0;S.p='';S.r={};S.off=[];write('C',null);rev=null;rank();ses=[0,0,0];keep();turn();score();stats()};
 const INKS=[['#ffd23f','#17131f'],['#1f3bff','#fff'],['#ff5a3c','#17131f'],['#0b6b4f','#fff'],['#f6b8d1','#17131f'],['#17131f','#ffd23f'],['#8fd3ff','#17131f'],['#7a1f3d','#fff']];
 function books(k,play){const s=subs[k];$('bPlay').hidden=!play;$('bPlay').onclick=()=>{S.off=BANK.map(key).filter(x=>x!==k);duel=rev=null;$('undo').hidden=true;keep();for(const d of ['dBooks','dStats'])$(d).close();show()};$('t3').textContent=s.n;let c=parseInt(hash(s.b[0][1]),36)%INKS.length;
