@@ -72,7 +72,7 @@ main{--f:1;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-directio
 #q{font-size:calc(clamp(26px,7.4vw,42px)*var(--f));margin-top:calc(14px*var(--f))}#q.long{font-size:calc(clamp(23px,6.2vw,34px)*var(--f))}
 #top #img{margin-top:calc(12px*var(--f))}#img:not(.marks){height:calc(168px*var(--f))}#img img{height:calc(150px*var(--f))}#img svg{height:calc(164px*var(--f))}#img.sky{height:calc(200px*var(--f))}#img.sky svg{height:calc(184px*var(--f))}#img p{font-size:calc(64px*var(--f))}
 #opts{gap:calc(8px*var(--f));margin-top:calc(16px*var(--f))}#opts button{min-height:max(40px,calc(58px*var(--f)));padding-block:calc(9px*var(--f));font-size:max(15.5px,calc(19px*var(--f)));line-height:1.18}#opts>.big{min-height:0}#opts .ok{font-weight:500;-webkit-text-stroke:.6px currentColor}
-#next:disabled{opacity:.3;cursor:default}#foot>#mute{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#foot:has(#undo:not([hidden]))>#mute{display:none}#foot>#mute,#undo .txt{min-height:max(34px,calc(42px*var(--f)));padding-block:4px}#undo .txt{flex:none;min-height:max(32px,calc(38px*var(--f)))}#undo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#foot>#undo{padding-block:0;margin-bottom:4px}#foot{display:flex;flex-direction:column;justify-content:flex-end;margin-top:calc(8px*var(--f))}
+@media(min-width:560px) and (max-height:500px){main:has(#after:not([hidden])) #opts{grid-template-columns:1fr 1fr}}#next:disabled{opacity:.3;cursor:default}#foot>#mute{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#foot:has(#undo:not([hidden]))>#mute{display:none}#foot>#mute,#undo .txt{min-height:max(34px,calc(42px*var(--f)));padding-block:4px}#undo .txt{flex:none;min-height:max(32px,calc(38px*var(--f)))}#undo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#foot>#undo{padding-block:0;margin-bottom:4px}#foot{display:flex;flex-direction:column;justify-content:flex-end;margin-top:calc(8px*var(--f))}
 #after{margin:0}.links{margin:0 0 calc(4px*var(--f))}.links a,.links button{min-height:max(38px,calc(44px*var(--f)));padding-block:calc(8px*var(--f))}
 #next{min-height:max(46px,calc(58px*var(--f)))}#mute{font-size:15px}#undo{margin:0}
 #score{padding:calc(6px*var(--f)) 0 0;min-height:0;align-items:center}main.uno #score span{display:flex;gap:5px;justify-content:center;align-items:baseline}main.uno #score b{font-size:17px}
@@ -221,7 +221,7 @@ const write=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}};
 // again: falladas {id: cuándo}; vuelven una sola vez, pasados DAYS días, y quedan a 0
 // off: subtemas quitados · st: {tema|subtema:[hechas, aciertos, consultadas]} · seen: preguntas ya vistas
 const fresh=()=>({v:3,n:0,off:[],st:{},seen:[],again:{},r:{}}),DAYS=3,NEVER=9e15; // NEVER: fallada dos veces; ya no vuelve sola, solo en el repaso
-let BANK=[],subs={},S=read('S',null),saved=read('G',[]),cur=null,answered=false,looked=false,lastMute=null,open=null;
+let BANK=[],subs={},S=read('S',null),saved=[read('G',[])].flat().filter(g=>g?.q),cur=null,answered=false,looked=false,lastMute=null,open=null;
 let GL={},PH={},ses=[0,0,0],IMG={},col=null,ready=false,writing=false,dirty=false;
 const key=s=>s.g+'|'+s.n;
 
@@ -235,10 +235,12 @@ const put=(t,x,a)=>fix(cap(agree(t,x).replaceAll('{x}',x).replaceAll('{a}',a)));
 // lo que se distinguen dos respuestas a simple vista: largo, artículo, mayúscula, palabras, cifras
 const unlike=(a,b)=>{const L=Math.max(a.length,b.length),A=/^(el|la|los|las|un|una|unos|unas) /i,U=/^[^a-zà-ÿ]*[A-ZÀ-Þ]/,W=t=>t.split(/[ -]/).length;
   return 3*Math.abs(a.length-b.length)/L+(A.test(a)!==A.test(b))+1.5*(U.test(a)!==U.test(b))+.5*Math.min(3,Math.abs(W(a)-W(b)))+(/\d/.test(a)!==/\d/.test(b))+.7*(/[,(«]/.test(a)!==/[,(«]/.test(b))};
+// o: parejas que también son ciertas aunque no sean la respuesta; nunca salen como falsas
+const also=(s,x,a)=>!!s.o?.some(z=>z[0]===x&&z[1]===a);
 function expand(s,k){
   const out=s.f.map(([q,ok,no,say])=>({q,ok,no:()=>no,say,g:q,n:s.n}));
   // tres falsas de la misma tabla; con números, los más cercanos; con imágenes, de la misma zona
-  const pick=(row,i)=>()=>{let c=s.r.filter(r=>r[1]!==row[1]&&r[i]!==row[i]);
+  const pick=(row,i)=>()=>{let c=s.r.filter(r=>r[1]!==row[1]&&r[i]!==row[i]&&!(i?also(s,row[0],r[1]):also(s,r[0],row[1])));
     if(s.near&&i===1)c=shuffle(c.filter(r=>Math.abs(r[1]-row[1])<9));
     else if(!s.img){const G=s.gr,z=r=>G?.[s.r.indexOf(r)],me=z(row);c=shuffle(c.map(r=>[r,unlike(String(r[i]),String(row[i]))+(z(r)===me?0:9)+Math.random()*.6]).sort((a,b)=>a[1]-b[1]).map(r=>r[0]).filter((r,j,l)=>l.findIndex(y=>y[i]===r[i])===j).slice(0,Math.max(4,G?Math.min(8,G.filter(g=>g===me).length-1):8)))}
     else{c=shuffle(c);if(row[2])c.sort((a,b)=>(b[2]===row[2])-(a[2]===row[2]))}
@@ -262,10 +264,13 @@ function make(t){
     const n=v=>year?v:v.toLocaleString('es',{useGrouping:'always'});
     return {q,ok:o[0][0],no:()=>o.slice(1).map(r=>r[0]),say:o.map(([a,v])=>`${a}: ${n(v)}`).join('. ')+(year?'.':` (${u}).`),data:o.map(([a,v])=>[a,n(v)]),unit:year?'':u,g:o[0][0]+(year?(q.includes('nació')?' biografía':' historia y fecha'):' '+u.replace('de ','')),k:key(t)}}
   const row=rnd(s.r),pair=(x,a)=>`${cap(x)} – ${a}`,bad=[];
-  for(const r of shuffle(s.r)){if(r[0]===row[0])continue;const ok=s.r.filter(z=>z[1]!==r[1]&&!s.r.some(y=>y[0]===r[0]&&y[1]===z[1])),w=rnd(ok.filter(z=>!bad.some(b=>b.endsWith('– '+z[1])))||ok)||rnd(ok);bad.push(pair(r[0],w[1]));if(bad.length===3)break}
+  for(const r of shuffle(s.r)){if(r[0]===row[0])continue;const ok=s.r.filter(z=>z[1]!==r[1]&&!also(s,r[0],z[1])&&!s.r.some(y=>y[0]===r[0]&&y[1]===z[1])),w=rnd(ok.filter(z=>!bad.some(b=>b.endsWith('– '+z[1])))||ok)||rnd(ok);bad.push(pair(r[0],w[1]));if(bad.length===3)break}
   return {q:`${t.n}: ¿cuál de estas parejas es correcta?`,ok:pair(row[0],row[1]),no:()=>bad,say:put(s.say,row[0],row[1]),g:put(s.t,row[0],row[1]),k:key(t),e:{x:row[0],a:row[1],fact:row[2],n:s.n}}}
 
-function upgrade(o){const n=upgrade0(o),mv=k=>BANK.some(s=>s.g==='cine'&&k==='musica|'+s.n)?k.replace('musica','cine'):k;n.off=n.off.map(mv);for(const k of Object.keys(n.st)){const z=mv(k);if(z!==k){n.st[z]=n.st[k];delete n.st[k]}}if(typeof n.b!=='number'){n.b=Math.floor(Object.values(n.st).reduce((a,s)=>a+(+s[0]||0),0)/21);n.p=''}
+const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+function sane(o){if(!obj(o))return null;o={...o};for(const k of ['st','again','r'])if(k in o&&!obj(o[k]))delete o[k];for(const k of ['off','seen'])if(k in o&&!Array.isArray(o[k]))delete o[k];
+  if('p'in o)o.p=typeof o.p==='string'?o.p.slice(0,21):'';if('b'in o&&!(o.b>=0))delete o.b;return o}
+function upgrade(o){o=sane(o);const n=upgrade0(o),mv=k=>BANK.some(s=>s.g==='cine'&&k==='musica|'+s.n)?k.replace('musica','cine'):k;n.off=n.off.map(mv);for(const k of Object.keys(n.st)){const z=mv(k);if(z!==k){n.st[z]=n.st[k];delete n.st[k]}}if(typeof n.b!=='number'){n.b=Math.floor(Object.values(n.st).reduce((a,s)=>a+(+s[0]||0),0)/21);n.p=''}
   if(o&&!o.r){const w=(o.w||[]).slice(-(n.b%5||5)).slice(0,n.b%5),k=Math.min(55,Math.floor(n.b/5));n.r=w.length?{[k]:[w.reduce((a,b)=>a+b,0),21*w.length]}:{};delete n.l;delete n.w}return n}
 function upgrade0(o){ // partidas de la primera versión
   if(!o)return fresh();if(o.v===3)return {...fresh(),...o};
@@ -278,6 +283,9 @@ function upgrade0(o){ // partidas de la primera versión
   for(const g in o.stats||{})if(by[g])n.st[g+'|*']=[o.stats[g][0],o.stats[g][1],0];
   return n}
 
+// si se ha jugado en otra ventana, se sigue desde ahí en vez de machacarlo
+function sync(){const o=read('S',null),g=read('G',null);if(Array.isArray(g)){saved=g.filter(g=>g?.q);mark()}if(!BANK.length||!obj(o)||!((o.n||0)>S.n))return;S=upgrade(o);rank();if(cur&&!duel&&!rev&&!answered)S.off.includes(cur.k)||S.seen.includes(cur.id)&&!cur.rep?show():turn()}
+addEventListener('storage',e=>{if(e.key===KEY+'S'||e.key===KEY+'G')sync()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 async function push(){if(!ready||writing)return;writing=true;while(dirty){dirty=false;try{await col.doc('estado').set(JSON.parse(JSON.stringify(S)))}catch{break}}writing=false}
 function keep(){S.n++;write('S',S);dirty=true;clearTimeout(keep.t);keep.t=setTimeout(push,800)}
 async function connect(){
