@@ -36,7 +36,7 @@ header button{padding:8px 10px;font-size:16px}
 #opts{display:grid;gap:8px}
 #opts button{background:var(--soft);text-align:left;padding:12px 16px;min-height:54px;font-size:18px;line-height:1.25}
 #opts .ok{background:var(--okb);color:var(--ok);font-weight:700}#opts .bad{background:var(--nob);color:var(--no);text-decoration:line-through}#opts .rest{color:var(--dim)}
-#after{margin-top:16px}#why{font-size:19px;line-height:1.35}
+#after{margin-top:16px}
 .links{display:flex;flex-wrap:wrap;gap:2px 22px;margin:4px 0 8px}.links a,.links button{padding:9px 0;min-height:44px}
 #next{width:100%;min-height:54px;font-size:18px}
 #score{display:flex;padding-top:4px;width:100%;text-align:left;border-radius:0;padding-inline:0}
@@ -50,7 +50,7 @@ header button{padding:8px 10px;font-size:16px}
 #q.long{font-size:clamp(23px,6.200vw,34px)}
 #top #rep{align-self:center;background:#fff;color:var(--c)}#top #img{margin:12px 0 0}#top #cat,#top #q{max-width:100%}
 #opts{margin-top:16px}#opts button{text-align:center;border-radius:30px;min-height:58px;font-size:19px;padding:12px 22px;text-wrap:balance}
-#why{text-align:center;text-wrap:balance}.links{justify-content:center}#next{background:var(--c);color:#fff;border-radius:30px;min-height:58px}
+.links{justify-content:center}#next{background:var(--c);color:#fff;border-radius:30px;min-height:58px}
 #mute{display:block;margin-inline:auto;text-align:center}#score{text-align:center}#sess{text-align:center}
 #top:has(#img:not([hidden])) :is(#wm,#cat svg){display:none}
 #top{padding-bottom:46px}#turn{position:absolute;left:0;right:0;bottom:13px;font-size:14px;line-height:1.2}#turn div{position:absolute;left:0;right:0;bottom:-13px;height:7px;display:flex;gap:2px}#turn i{flex:1;background:#ffffff38}#turn .y{background:#fff}#turn .n{background:#ffffff80}
@@ -73,10 +73,20 @@ main{--f:1;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-directio
 #top #img{margin-top:calc(12px*var(--f))}#img:not(.marks){height:calc(168px*var(--f))}#img img{height:calc(150px*var(--f))}#img svg{height:calc(164px*var(--f))}#img.sky{height:calc(200px*var(--f))}#img.sky svg{height:calc(184px*var(--f))}#img p{font-size:calc(64px*var(--f))}
 #opts{gap:calc(8px*var(--f));margin-top:calc(16px*var(--f))}#opts button{min-height:max(40px,calc(58px*var(--f)));padding-block:calc(9px*var(--f));font-size:max(15.5px,calc(19px*var(--f)));line-height:1.18}#opts>.big{min-height:0}#opts .ok{font-weight:500;-webkit-text-stroke:.6px currentColor}
 #foot{display:flex;flex-direction:column;justify-content:center;margin-top:calc(8px*var(--f))}
-#after{margin:0}#why{font-size:max(15.5px,calc(18.5px*var(--f)));line-height:1.28}.links{margin:0 0 calc(4px*var(--f))}.links a,.links button{min-height:max(38px,calc(44px*var(--f)));padding-block:calc(8px*var(--f))}
+#after{margin:0}.links{margin:0 0 calc(4px*var(--f))}.links a,.links button{min-height:max(38px,calc(44px*var(--f)));padding-block:calc(8px*var(--f))}
 #next{min-height:max(46px,calc(58px*var(--f)))}#mute{font-size:15px}#undo{margin:0}
 #score{padding:calc(6px*var(--f)) 0 0;min-height:0;align-items:center}main.uno #score span{display:flex;gap:5px;justify-content:center;align-items:baseline}main.uno #score b{font-size:17px}
 main.sin #cat svg,main.xs #score{display:none}main.xs #img:not(.marks),main.xs #img.sky{height:82px}main.xs #img :is(svg,img){height:78px}main.xs #img p{font-size:44px}main.xs #cat{padding-top:0}#opts.up>.big{width:calc(min(230px,52vw)*var(--f))}
+/* explicación emergente y fotos */
+#wy{flex:1 0 100%;display:flex;justify-content:center;margin-bottom:calc(4px*var(--f))}#wy:has([hidden]){display:none}main.xs #wy{flex:none;margin:0}main.xs .links{gap:0 13px;flex-wrap:nowrap}main.xs .links :is(a,button){font-size:14.5px!important}main.xs #after #why{border:0;padding:0;text-decoration:underline;text-underline-offset:4px}#after #why{padding:0 24px;min-height:max(42px,calc(48px*var(--f)));border:2px solid currentColor;border-radius:30px;font-size:max(16px,calc(18.5px*var(--f)));font-weight:700;line-height:1.1}#why[hidden]{display:none}
+dialog h2:focus{outline:0}
+#dWhy{width:min(100% - 28px,440px);height:fit-content;max-height:min(84vh,720px);max-height:min(84dvh,720px);margin:auto;border-radius:26px;overflow-y:auto}#dWhy::backdrop{background:#000a}
+#dWhy>div{padding:26px 22px 24px}#dWhy h2{font-size:29px;line-height:1.08;padding-right:50px;overflow-wrap:break-word;hyphens:auto}
+#xWhy{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:44px;height:44px;border-radius:50%;padding:10px;background:var(--soft);display:grid;place-items:center;z-index:1}#xWhy svg{width:24px;height:24px}
+#tell .dim{font-size:16px;line-height:1.35;margin-top:8px}#tell p{font-size:20px;line-height:1.42;margin-top:14px}#tell h3{font-size:21px;line-height:1.15;margin-top:22px}#tell h3+p{margin-top:5px}#tell img{display:block;width:100%;max-height:44vh;object-fit:cover;border-radius:16px;margin-top:16px}#tell small{display:block;font-size:12.5px;line-height:1.3;color:var(--dim);margin-top:6px}#tell small a{color:inherit}
+#tell dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:16px 0 0;font-size:18px}#tell dd{margin:0;font-weight:700;text-align:right}
+#goo2{display:inline-block;margin-top:20px;padding:10px 0;font-size:17px}
+#img.foto{height:calc(196px*var(--f));margin-bottom:0}#img.foto img{height:calc(196px*var(--f));width:auto;max-width:100%;object-fit:cover;border-radius:16px}main.xs #img.foto,main.xs #img.foto img{height:84px}
 </style>
 <style>
 #hall{position:fixed;inset:0;z-index:5;background:#0a0a0b;color:#fff;color-scheme:dark;overflow:hidden}
@@ -100,8 +110,8 @@ main.sin #cat svg,main.xs #score{display:none}main.xs #img:not(.marks),main.xs #
 <h2 id="q">Cargando preguntas…</h2>
 <div id="img" hidden></div><div id="turn"><span></span><div aria-hidden="true"></div></div></div>
 <div id="opts"></div>
-<div id="foot"><div id="after" hidden><p id="why" aria-live="polite"></p>
-<div class="links"><a id="goo" target="_blank" rel="noopener">Saber más en Google</a><button id="bBooks" class="txt">Libros</button><button id="save" class="txt">Guardar</button></div>
+<div id="foot"><div id="after" hidden><p id="say" class="vh" aria-live="polite"></p>
+<div class="links"><span id="wy"><button id="why">Explícamelo</button></span><a id="goo" target="_blank" rel="noopener">Google</a><button id="bBooks" class="txt">Libros</button><button id="save" class="txt">Guardar</button></div>
 <button id="next" class="solid">Siguiente</button></div>
 <button id="mute" class="txt dim" hidden></button>
 <div id="undo" hidden role="status"><span></span><button class="txt">Deshacer</button></div></div>
@@ -138,22 +148,23 @@ dialog h3.t{font-size:20px;margin:26px 0 8px}
 .cover svg{position:absolute;right:-12px;bottom:38px;width:74px}.cover small{font-size:11px;font-weight:700;position:relative}.cover b{position:relative;z-index:1}
 .item{border-top:1px solid var(--soft);padding:14px 0}.item h3{font-size:20px;line-height:1.2}
 </style>
-<dialog id="dTopics" aria-labelledby="t1"><div class="bar"><h2 id="t1">Temas</h2><button id="okTopics" class="solid"></button></div><div>
+<dialog id="dTopics" aria-labelledby="t1"><div class="bar"><h2 id="t1" tabindex="-1" autofocus>Temas</h2><button id="okTopics" class="solid"></button></div><div>
 <input id="find" type="search" placeholder="Busca: tundra, Velázquez, ciclismo…" aria-label="Buscar temas" autocomplete="off" enterkeyhint="search">
 <div class="quick" id="quick"><button id="all" class="txt">Jugar con todos</button><button id="none" class="txt">Quitar todos</button></div>
 <div id="groups"></div></div></dialog>
-<dialog id="dRank" aria-labelledby="t5"><div class="bar"><h2 id="t5">Insignias</h2><button data-close class="solid">Volver</button></div><div><p id="lvp"></p><div id="lv"></div><p class="dim" style="font-size:14px;margin-top:28px">Figuras de la portada: <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, licencia <a href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener">CC BY 3.0</a>, recoloreados.</p></div></dialog>
-<dialog id="dWho" aria-labelledby="t6"><div class="bar"><h2 id="t6"></h2><button data-close class="solid">Volver</button></div><div id="who"></div></dialog>
-<dialog id="dDuel" aria-labelledby="t4"><div class="bar"><h2 id="t4">Duelo</h2><button data-close class="solid">Volver</button></div><div>
+<dialog id="dRank" aria-labelledby="t5"><div class="bar"><h2 id="t5" tabindex="-1" autofocus>Insignias</h2><button data-close class="solid">Volver</button></div><div><p id="lvp"></p><div id="lv"></div><p class="dim" style="font-size:14px;margin-top:28px">Figuras de la portada: <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, licencia <a href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener">CC BY 3.0</a>, recoloreados.</p></div></dialog>
+<dialog id="dWho" aria-labelledby="t6"><div class="bar"><h2 id="t6" tabindex="-1" autofocus></h2><button data-close class="solid">Volver</button></div><div id="who"></div></dialog>
+<dialog id="dDuel" aria-labelledby="t4"><div class="bar"><h2 id="t4" tabindex="-1" autofocus>Duelo</h2><button data-close class="solid">Volver</button></div><div>
 <p>Las mismas diez preguntas para los dos, cada una de una materia. Juega tú primero y manda el código a quien quieras retar.</p><button id="duelNew" class="solid">Empezar un duelo</button>
 <h3><label for="code">¿Te han retado?</label></h3><input id="code" maxlength="9" placeholder="Escribe el código" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="duelIn" class="solid">Aceptar el reto</button><p id="duelMsg" role="alert" style="margin-top:12px;text-align:center"></p></div></dialog>
-<dialog id="dStats" aria-labelledby="t2"><div class="bar"><h2 id="t2">Tu progreso</h2><button data-close class="solid">Volver</button></div><div>
+<dialog id="dStats" aria-labelledby="t2"><div class="bar"><h2 id="t2" tabindex="-1" autofocus>Tu progreso</h2><button data-close class="solid">Volver</button></div><div>
 <button id="rank2" style="margin:0 0 16px"></button><div id="nums"></div><p id="verdict"></p><div id="map"></div><div id="detail"></div>
 <h3 class="t">Guardadas</h3><div id="list"></div>
 <section id="inst"><h3 class="t">Instalar en el móvil</h3><button id="instB" class="solid" hidden>Instalar Infinitas</button><p id="instT"><a href="instalar.html">Ver cómo se hace, paso a paso</a>. Después funciona también sin conexión.</p></section>
 <p style="margin-top:22px"><a href="privacidad.html">Privacidad</a></p>
 <button id="reset" class="txt dim" style="margin-top:24px;font-size:15px">Borrar todo mi progreso</button></div></dialog>
-<dialog id="dBooks" aria-labelledby="t3"><div class="bar"><h2 id="t3"></h2><button data-close class="solid">Volver</button></div><div><p class="dim" id="bNote">Para saber mucho más. Las portadas son dibujos nuestros, no las originales.</p><div id="books" style="margin-top:12px"></div></div></dialog>
+<dialog id="dWhy" aria-labelledby="t7"><button data-close id="xWhy" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><div><h2 id="t7" tabindex="-1" autofocus></h2><div id="tell"></div><a id="goo2" target="_blank" rel="noopener">Buscar en Google</a></div></dialog>
+<dialog id="dBooks" aria-labelledby="t3"><div class="bar"><h2 id="t3" tabindex="-1" autofocus></h2><button data-close class="solid">Volver</button></div><div><p class="dim" id="bNote">Para saber mucho más. Las portadas son dibujos nuestros, no las originales.</p><div id="books" style="margin-top:12px"></div></div></dialog>
 
 <script>
 {
@@ -197,9 +208,9 @@ const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch{r
 const write=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}};
 // again: falladas {id: cuándo}; vuelven una sola vez, pasados DAYS días, y quedan a 0
 // off: subtemas quitados · st: {tema|subtema:[hechas, aciertos, consultadas]} · seen: preguntas ya vistas
-const fresh=()=>({v:3,n:0,off:[],st:{},seen:[],again:{}}),DAYS=3;
+const fresh=()=>({v:3,n:0,off:[],st:{},seen:[],again:{},l:0,w:[]}),DAYS=3;
 let BANK=[],subs={},S=read('S',null),saved=read('G',[]),cur=null,answered=false,looked=false,lastMute=null,open=null;
-let ses=[0,0,0],IMG={},col=null,ready=false,writing=false,dirty=false;
+let GL={},PH={},ses=[0,0,0],IMG={},col=null,ready=false,writing=false,dirty=false;
 const key=s=>s.g+'|'+s.n;
 
 // Cada subtema trae preguntas sueltas (f) y tablas (r) que se preguntan del derecho y del revés
@@ -210,7 +221,7 @@ const agree=(t,x)=>{const m=/^(la|los|las) /.exec(x);if(!m||!t.includes('{x}'))r
   t=t.replace(/(típic|originari)o\b/,'$1'+g);return m[1]==='la'?t:t.replace(/(^| |¿)está(?= )/,'$1están').replace(/(^| )es(?= )/,'$1son').replace(/pertenece\b/,'pertenecen').replace(/nació\b/,'nacieron').replace(/ se hace /,' se hacen ')};
 const put=(t,x,a)=>fix(cap(agree(t,x).replaceAll('{x}',x).replaceAll('{a}',a)));
 function expand(s,k){
-  const out=s.f.map(([q,ok,no,say])=>({q,ok,no:()=>no,say,g:q}));
+  const out=s.f.map(([q,ok,no,say])=>({q,ok,no:()=>no,say,g:q,n:s.n}));
   // tres falsas de la misma tabla; con números, los más cercanos; con imágenes, de la misma zona
   const pick=(row,i)=>()=>{let c=s.r.filter(r=>r[1]!==row[1]&&r[i]!==row[i]);
     if(s.near&&i===1)c=shuffle(c.filter(r=>Math.abs(r[1]-row[1])<9));
@@ -219,10 +230,10 @@ function expand(s,k){
   for(const row of s.r){if(s.k)break;const [x,a,fact]=row;
     if(s.img){out.push({q:s.t,ok:cap(a),no:pick(row,1),say:put(s.say,x,a),img:x,g:s.gq.replace('{a}',a)});continue}
     const say=put(s.say,x,a)+(fact?' '+fact:''),g=put(s.t,x,a);
-    out.push({q:g,ok:cap(a),no:pick(row,1),say,g});
-    if(s.u)out.push({q:put(s.u,x,a),ok:cap(x),no:pick(row,0),say,g})}
+    const e={x,a,fact,n:s.n};out.push({q:g,ok:cap(a),no:pick(row,1),say,g,e,foto:PH[norm(x)]});
+    if(s.u)out.push({q:put(s.u,x,a),ok:cap(x),no:pick(row,0),say,g,e:{...e,inv:1}})}
   for(const [x,a] of s.r2||[])out.push({q:'¿Cómo se llama esta letra griega?',ok:cap(a),no:()=>shuffle(s.r2.filter(r=>r[1].split(' ')[0]!==a.split(' ')[0])).slice(0,3).map(r=>cap(r[1])),say:`Es la letra ${a}.`,img:x,g:`letra griega ${a}`});
-  for(const [c,nb,z] of s.v||[])out.push({q:`¿Con cuál de estos países limita ${c}?`,say:`${c} limita con ${nb.length>1?nb.slice(0,-1).join(', ')+' y '+nb.at(-1):nb[0]}.`,g:`¿Con qué países limita ${c}?`,
+  for(const [c,nb,z] of s.v||[])out.push({q:`¿Con cuál de estos países limita ${c}?`,v:c,say:`${c} limita con ${nb.length>1?nb.slice(0,-1).join(', ')+' y '+nb.at(-1):nb[0]}.`,g:`¿Con qué países limita ${c}?`,
     make:()=>{const w=shuffle(s.v.filter(v=>v[0]!==c&&!nb.includes(v[0]))).sort((a,b)=>(b[2]===z)-(a[2]===z)).slice(0,3).map(v=>v[0]);return {ok:rnd(nb),no:()=>w}}});
   return out.map(q=>{let id=hash(q.q+(q.img||''));if(ids.has(id))id=hash(q.q+q.ok);ids.add(id);return {...q,id,k}})}
 
@@ -233,12 +244,13 @@ function make(t){
   if(s.k){const [m,q,u]=s.k,year=u==='año',gap=year?a=>a>=3:(d,a)=>d/a>=(u==='metros'?.005:.06);let four,o;const z=[...s.r].sort((a,b)=>a[1]-b[1]),w=Math.max(6,Math.round(z.length*.2)); // vecinos entre sí: así hay que pensarlo
     do{const i=Math.floor(Math.random()*(z.length-w+1));four=shuffle(z.slice(i,i+w)).slice(0,4);o=[...four].sort((a,b)=>m==='max'?b[1]-a[1]:a[1]-b[1])}while(!gap(Math.abs(o[0][1]-o[1][1]),Math.abs(o[0][1])));
     const n=v=>year?v:v.toLocaleString('es',{useGrouping:'always'});
-    return {q,ok:o[0][0],no:()=>o.slice(1).map(r=>r[0]),say:o.map(([a,v])=>`${a}: ${n(v)}`).join('. ')+(year?'.':` (${u}).`),g:o[0][0]+(year?(q.includes('nació')?' biografía':' historia y fecha'):' '+u.replace('de ','')),k:key(t)}}
+    return {q,ok:o[0][0],no:()=>o.slice(1).map(r=>r[0]),say:o.map(([a,v])=>`${a}: ${n(v)}`).join('. ')+(year?'.':` (${u}).`),data:o.map(([a,v])=>[a,n(v)]),unit:year?'':u,g:o[0][0]+(year?(q.includes('nació')?' biografía':' historia y fecha'):' '+u.replace('de ','')),k:key(t)}}
   const row=rnd(s.r),pair=(x,a)=>`${cap(x)} – ${a}`,bad=[];
   for(const r of shuffle(s.r)){if(r[0]===row[0])continue;const ok=s.r.filter(z=>z[1]!==r[1]&&!s.r.some(y=>y[0]===r[0]&&y[1]===z[1])),w=rnd(ok.filter(z=>!bad.some(b=>b.endsWith('– '+z[1])))||ok)||rnd(ok);bad.push(pair(r[0],w[1]));if(bad.length===3)break}
-  return {q:`${t.n}: ¿cuál de estas parejas es correcta?`,ok:pair(row[0],row[1]),no:()=>bad,say:put(s.say,row[0],row[1]),g:put(s.t,row[0],row[1]),k:key(t)}}
+  return {q:`${t.n}: ¿cuál de estas parejas es correcta?`,ok:pair(row[0],row[1]),no:()=>bad,say:put(s.say,row[0],row[1]),g:put(s.t,row[0],row[1]),k:key(t),e:{x:row[0],a:row[1],fact:row[2],n:s.n}}}
 
-function upgrade(o){const n=upgrade0(o),mv=k=>BANK.some(s=>s.g==='cine'&&k==='musica|'+s.n)?k.replace('musica','cine'):k;n.off=n.off.map(mv);for(const k of Object.keys(n.st)){const z=mv(k);if(z!==k){n.st[z]=n.st[k];delete n.st[k]}}if(typeof n.b!=='number'){n.b=Math.floor(Object.values(n.st).reduce((a,s)=>a+(+s[0]||0),0)/21);n.p=''}return n}
+function upgrade(o){const n=upgrade0(o),mv=k=>BANK.some(s=>s.g==='cine'&&k==='musica|'+s.n)?k.replace('musica','cine'):k;n.off=n.off.map(mv);for(const k of Object.keys(n.st)){const z=mv(k);if(z!==k){n.st[z]=n.st[k];delete n.st[k]}}if(typeof n.b!=='number'){n.b=Math.floor(Object.values(n.st).reduce((a,s)=>a+(+s[0]||0),0)/21);n.p=''}
+  if(o&&typeof o.l!=='number'){const h=Object.values(n.st).reduce((a,s)=>[a[0]+(+s[0]||0),a[1]+(+s[1]||0)],[0,0]);n.l=Math.min(55,Math.floor(n.b/5));n.w=Array(n.b%5).fill(Math.round(21*(h[0]?h[1]/h[0]:.5)))}return n}
 function upgrade0(o){ // partidas de la primera versión
   if(!o)return fresh();if(o.v===3)return {...fresh(),...o};
   if(o.v===2){const n={...fresh(),...o,v:3,off:[],st:{}},was=new Set(o.off),old=s=>[...s.old,...(s.p.some(p=>p.n===s.n)?[key(s)]:[])],dead=g=>{const l=BANK.filter(s=>s.g===g).flatMap(old);return l.length&&l.every(k=>was.has(k))};
@@ -275,32 +287,51 @@ function pick(){
   const g=heavy(gs,g=>({deporte:.4,economia:.7,gastronomia:.7}[g]||1)),s=heavy(left.filter(s=>s.g===g),s=>Math.min(8,Math.sqrt(s.qs.length))),f=fresh(s);
   if(!f.length||(s.p.some(p=>p.k)&&Math.random()<.12))return make(s);
   const n=heavy([...new Set(f.map(q=>q.i))],i=>Math.min(6,Math.sqrt(f.filter(q=>q.i===i).length))),q=rnd(f.filter(q=>q.i===n));return q.make?{...q,...q.make()}:q}
-function picture(){const b=$('img'),i=cur.img;b.hidden=!i;b.className='';b.replaceChildren();if(!i)return;
+// Lo que se puede contar de una respuesta: [título, texto] de cada concepto, foto y datos
+const norm=t=>String(t).toLowerCase().trim().replace(/^(el|la|los|las|un|una|lo) /,'').replace(/[«».]/g,'').trim();
+const shot=(p,alt)=>{const m=new Image(p[1],p[2]);m.alt=alt;m.src=`fotos/${p[0]}.webp`;return m};
+function tell(q){const g=(n,t)=>GL[n+'>'+norm(t)]||GL[norm(t)],o={b:[],lead:''},e=q.e;
+  if(q.data){o.t='Los datos';o.data=q.data;o.unit=q.unit;return o}
+  if(e){for(const t of e.inv?[e.x,e.a]:[e.a,e.x]){const w=g(e.n,t);if(w)o.b.push([cap(String(t)),w])}
+    if(e.fact&&e.n!=='Palabras sin traducción')o.b.push([cap(e.x),e.fact]);o.foto=PH[norm(e.x)];if(o.foto&&!o.b.some(b=>b[0]===cap(e.x)))o.b.unshift([cap(e.x),'']);o.lead=q.say.replace(' '+e.fact,'')}
+  else if(q.v){o.b.push([q.v,q.say])}
+  else if(q.n){const w=g(q.n,q.ok);if(q.say.length-q.ok.length>18)o.b.push([q.ok,q.say]);if(w)o.b.push([q.ok,w])}
+  return o.b.length?(o.t=o.b[0][0],o):null}
+$('why').onclick=()=>{const o=tell(cur),d=$('tell'),el=(t,x,c)=>{const n=document.createElement(t);n.textContent=x;if(c)n.className=c;d.append(n);return n};if(!o)return;d.replaceChildren();$('t7').textContent=o.t;
+  if(o.lead)el('p',o.lead,'dim');
+  if(o.foto){d.append(shot(o.foto,'Foto: '+cur.e.x));const c=el('small','Foto: '+o.foto[3]+'. ');const a=document.createElement('a');a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(o.foto[4]);a.target='_blank';a.rel='noopener';a.textContent='Ver original';c.append(a)}
+  let was=o.t;for(const [t,x] of o.b){if(t!==was)el('h3',t);was=t;if(x)el('p',x)}
+  if(o.data){if(o.unit)el('p',cap(o.unit),'dim');const l=el('dl','');for(const [a,v] of o.data){const x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=v;l.append(x,y)}}
+  $('goo2').href=$('goo').href;look();$('dWhy').showModal();$('dWhy').scrollTop=0};
+$('dWhy').onclick=e=>{if(e.target===$('dWhy'))$('dWhy').close()};$('goo2').onclick=()=>look();
+function picture(){const b=$('img'),i=cur.img;b.hidden=!i&&!cur.foto;b.className='';b.replaceChildren();if(!i){if(cur.foto){b.className='foto';b.append(shot(cur.foto,'Foto: '+cur.e.x))}return}
   if(i[0]==='T'){const p=document.createElement('p');p.textContent=i.slice(1);b.append(p);return}
   const d=IMG[i];if(d[0]==='<'){const m=new Image();m.alt='Bandera que hay que reconocer';m.src='data:image/svg+xml,'+encodeURIComponent(d);b.append(m);return}
   if(d[0]==='P'){b.innerHTML=`<svg viewBox="-2 -2 104 104" role="img" aria-label="Silueta de un país"><path fill="var(--ink)" d="${esc(d.slice(1))}"/></svg>`;return}
   b.className='sky';const L=d.slice(1).split('|'),P=[...new Set(L.flatMap(l=>l.split('L')))];
   b.innerHTML=`<svg viewBox="-4 -4 108 108" role="img" aria-label="Dibujo de una constelación">${L.map(l=>`<path d="M${esc(l)}" fill="none" stroke="#7f8bd0" stroke-width="1"/>`).join('')}${P.map(q=>{const [x,y]=q.split(' ');return `<circle cx="${+x}" cy="${+y}" r="2.1" fill="#fff"/>`}).join('')}</svg>`}
-// Bloques de 21 preguntas (S.p: aciertos del bloque en curso, S.b: bloques hechos). Cada cinco bloques, un nivel
+// Bloques de 21 preguntas. S.p: aciertos del bloque en curso · S.b: bloques hechos · S.l: nivel · S.w: aciertos de los últimos bloques del nivel
+// Se sube con cinco bloques y un acierto mínimo en los cinco últimos, que crece con el nivel
 const BLOCK=21,STEP=5;
-let LV=[];const lvl=b=>Math.min(LV.length-1,Math.floor(b/STEP));
+let LV=[];const now=()=>Math.min(LV.length-1,S.l),need=i=>40+5*Math.floor(i/9),pc=w=>Math.round(100*w.reduce((a,b)=>a+b,0)/(w.length*BLOCK)),pass=()=>S.w.length>=STEP&&100*S.w.reduce((a,b)=>a+b,0)>=need(S.l)*STEP*BLOCK;
 const medal=(i,on=true)=>`<span class="md${on?'':' no'}"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="188" fill="${on?LV[i][5]:'var(--soft)'}"/><g clip-path="url(#mc)"><path d="M0 0H400V400H0Z" fill="${LV[i][5]}"/>${LV[i][3]}</g></svg></span>`;
-const left=()=>{const i=lvl(S.b),n=STEP-S.b%STEP;return i>=LV.length-1?'Has llegado al último nivel':`${n===1?'Te falta 1 bloque':`Te faltan ${n} bloques`} para ser ${LV[i+1][0]}`};
-function rank(){if(!LV.length)return;const i=lvl(S.b);for(const id of ['rank2']){$(id).hidden=false;$(id).innerHTML=`${medal(i)}<span><b>${esc(LV[i][0])}</b><span>${esc(left())}</span></span>`}}
-function badges(){if(!LV.length)return;const i=lvl(S.b);$('lvp').textContent=`Llevas ${S.b} ${S.b===1?'bloque':'bloques'} de ${BLOCK} preguntas. ${left()}. Toca una insignia para verla en grande.`;
+const left=()=>{const i=now(),n=STEP-S.w.length,q=LV[i+1]?.[0],m=need(i);if(!q)return 'Has llegado al último nivel';
+  return n>0?`Para ser ${q}: ${n===1?'1 bloque':n+' bloques'} más y un ${m} % de acierto${S.w.length?`. Llevas un ${pc(S.w)} %`:''}`:`Para ser ${q} te falta acierto: ${m} % en los últimos 5 bloques. Llevas un ${pc(S.w)} %`};
+function rank(){if(!LV.length)return;const i=now();for(const id of ['rank2']){$(id).hidden=false;$(id).innerHTML=`${medal(i)}<span><b>${esc(LV[i][0])}</b><span>${esc(left())}</span></span>`}}
+function badges(){if(!LV.length)return;const i=now();$('lvp').textContent=`Llevas ${S.b} ${S.b===1?'bloque':'bloques'} de ${BLOCK} preguntas. ${left()}. Toca una insignia para verla en grande.`;
   $('lv').innerHTML=LV.map((l,k)=>`<button data-i="${k}" class="${k===i?'now':k>i?'aun':''}">${medal(k,k<=i)}${esc(l[0])}${k>i?'<span class="vh">, sin conseguir</span>':''}</button>`).join('');$('dRank').showModal();$('dRank').scrollTop=0;if(i>8)$('lv').children[i].scrollIntoView({block:'center'})}
-function who(i){const [n,y,r,,t,,w]=LV[i],has=i<=lvl(S.b),d=i*STEP-S.b;$('t6').textContent=i?`Nivel ${i}`:'El comienzo';$('who').innerHTML=`${medal(i,has)}<h3>${esc(n)}</h3><p class="dim">${esc(r)}${i&&i<LV.length-1?', '+esc(y):''}</p>${has?`<p>${esc(t)}</p><p><b>En el dibujo.</b> ${esc(w)}</p>${i?`<div class="links" style="margin-top:14px"><a target="_blank" rel="noopener" href="${esc(goo(n+' '+r))}">Saber más en Google</a></div>`:''}`:`<p style="text-align:center">Te ${d===1?'falta 1 bloque':`faltan ${d} bloques`} para conseguir esta insignia. Entonces podrás leer su historia.</p>`}`;$('dWho').showModal();$('dWho').scrollTop=0}
+function who(i){const [n,y,r,,t,,w]=LV[i],has=i<=now();$('t6').textContent=i?`Nivel ${i}`:'El comienzo';$('who').innerHTML=`${medal(i,has)}<h3>${esc(n)}</h3><p class="dim">${esc(r)}${i&&i<LV.length-1?', '+esc(y):''}</p>${has?`<p>${esc(t)}</p><p><b>En el dibujo.</b> ${esc(w)}</p>${i?`<div class="links" style="margin-top:14px"><a target="_blank" rel="noopener" href="${esc(goo(n+' '+r))}">Saber más en Google</a></div>`:''}`:`<p style="text-align:center">Se consigue ${i===now()+1?'':`después de ser ${esc(LV[i-1][0])}, `}con 5 bloques y un ${need(i-1)} % de acierto. Entonces podrás leer su historia.</p>`}`;$('dWho').showModal();$('dWho').scrollTop=0}
 $('rank2').onclick=badges;$('lv').onclick=e=>{const b=e.target.closest('button');if(b)who(+b.dataset.i)};
 function turn(){const t=$('turn');t.hidden=!!duel||!cur;const k=S.p.length+(answered?0:1);t.firstChild.textContent=`Pregunta ${Math.min(k,BLOCK)} de ${BLOCK}`;t.lastChild.innerHTML=Array.from({length:BLOCK},(_,i)=>`<i class="${S.p[i]==='1'?'y':S.p[i]?'n':''}"></i>`).join('')}
 // pantalla de final, común al bloque y al duelo
 function scene(kick,title,hits){cur=null;$('top').parentNode.style.setProperty('--c','#17171a');$('wm').innerHTML='';$('pic').innerHTML='';$('cats').innerHTML=`<b>${kick}</b>`;$('rep').hidden=$('after').hidden=$('mute').hidden=$('turn').hidden=true;$('q').className='';$('q').textContent=title;
   const m=$('img'),n=hits.filter(Boolean).length;m.hidden=false;m.className='marks';m.innerHTML=hits.map(h=>`<i class="${h?'y':''}"></i>`).join('');m.setAttribute('role','img');m.setAttribute('aria-label',`${n} aciertos de ${hits.length}`)}
 function blockEnd(){
-  const hits=[...S.p].map(c=>c==='1'),n=hits.filter(Boolean).length,was=lvl(S.b);S.b++;S.p='';keep();rank();const now=lvl(S.b),up=LV.length&&now>was;
+  const hits=[...S.p].map(c=>c==='1'),n=hits.filter(Boolean).length,up=LV.length&&(S.w=[...S.w,n].slice(-STEP),S.l<LV.length-1&&pass());S.b++;S.p='';if(up){S.l++;S.w=[]}keep();rank();const at=now();
   scene('Bloque terminado',n===BLOCK?`¡Pleno! ${n} de ${BLOCK}`:`Has acertado ${n} de ${BLOCK}`,hits);
   const more=btn('Otro bloque',show),stop=btn('Lo dejo por hoy',home);more.className='solid';$('opts').className=up?'up':'';
-  const p=document.createElement('p');p.textContent=up?'Toca la insignia para conocer su historia.':'¿Seguimos o lo dejamos por hoy?';
-  if(up){const h=document.createElement('h3'),b=btn('',()=>who(now));h.textContent=now===1?`Ya no eres campesino: ahora eres ${LV[1][0]}`:now===LV.length-1?'Has llegado al final: eres la máquina':`Ahora eres ${LV[now][0]}`;b.className='big';b.innerHTML=medal(now);b.setAttribute('aria-label',`Leer sobre ${LV[now][0]}`);$('opts').replaceChildren(b,h,p,more,stop)}
+  const p=document.createElement('p');p.textContent=up?'Toca la insignia para conocer su historia.':LV.length?left()+'.':'¿Seguimos o lo dejamos por hoy?';
+  if(up){const h=document.createElement('h3'),b=btn('',()=>who(at));h.textContent=at===1?`Ya no eres campesino: ahora eres ${LV[1][0]}`:at===LV.length-1?'Has llegado al final: eres la máquina':`Ahora eres ${LV[at][0]}`;b.className='big';b.innerHTML=medal(at);b.setAttribute('aria-label',`Leer sobre ${LV[at][0]}`);$('opts').replaceChildren(b,h,p,more,stop)}
   else $('opts').replaceChildren(p,more,stop);
   score();fit()}
 function home(){$('hall').hidden=false;document.querySelector('main').inert=true;ses=[0,0,0];score();show();$('go').focus({preventScroll:true})}
@@ -350,21 +381,21 @@ function stat(i){const s=S.st[cur.k]=[...(S.st[cur.k]||[0,0,0])];s[i]++;ses[i]++
 function answer(b){
   if(answered)return;answered=true;const hit=b.textContent===cur.ok;$('undo').hidden=true;
   for(const x of $('opts').children){x.disabled=true;x.className=x.textContent===cur.ok?'ok':x===b?'bad':'rest'}
-  $('why').textContent=cur.say;$('goo').href=goo(cur.g);$('after').hidden=false;$('mute').hidden=true;mark();
+  $('say').textContent=hit?'Correcto':'Incorrecto. La respuesta es: '+cur.ok;$('why').hidden=!tell(cur);$('goo').href=goo(cur.g);$('after').hidden=false;$('mute').hidden=true;mark();
   stat(0);if(hit)stat(1);if(duel){duel.hits.push(hit);duel.i++}else{S.p+=hit?1:0;turn()}
   if(!cur.id||S.seen.includes(cur.id)&&!cur.rep);else if(cur.rep)S.again[cur.id]=0;else{S.seen.push(cur.id);if(!hit&&S.again[cur.id]===undefined)S.again[cur.id]=Date.now()}keep();score();
   $('next').focus({preventScroll:true})}
 const sum=f=>Object.entries(S.st).filter(([k])=>f(k)).reduce((a,[,s])=>a.map((v,i)=>v+(+s[i]||0)),[0,0,0]);
 function fit(){const m=document.querySelector('main'),F=$('foot'),A=$('after'),M=$('mute'),q=!!cur&&!answered&&!M.hidden,u=$('undo').hidden;
-  m.classList.remove('of');if(q){$('why').textContent=cur.say;A.hidden=false;M.hidden=$('undo').hidden=true}
+  m.classList.remove('of');if(q){$('why').hidden=!tell(cur);A.hidden=false;M.hidden=$('undo').hidden=true}
   let ok=false;for(const xs of [false,true])for(let f=xs?.8:1;f>=.6&&!ok;f-=.05){m.style.setProperty('--f',f.toFixed(2));m.classList.toggle('uno',f<.88);m.classList.toggle('sin',xs||f<.83);m.classList.toggle('xs',xs);F.style.minHeight='';F.style.minHeight=F.offsetHeight+'px';ok=m.scrollHeight<=m.clientHeight}
-  if(q){$('why').textContent='';A.hidden=true;M.hidden=false;$('undo').hidden=u}
+  if(q){A.hidden=true;M.hidden=false;$('undo').hidden=u}
   m.classList.toggle('of',!ok)}
 let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,60)});document.fonts?.ready.then(()=>fit());
 function score(){const [n,h,l]=ses;$('sN').textContent=n;$('sH').textContent=h;$('sL').textContent=l}
 function mark(){const on=saved.some(g=>g.q===cur.q);$('save').textContent=on?'Guardada':'Guardar';$('save').disabled=on}
 $('next').onclick=show;
-$('goo').onclick=()=>{if(!looked){looked=true;stat(2);keep();score()}};
+const look=()=>{if(!looked){looked=true;stat(2);keep();score()}};$('goo').onclick=look;
 $('mute').onclick=()=>{if(duel){duel=null;show();return}const k=cur.k;if(!S.off.includes(k))S.off.push(k);
   if(!active().length){S.off=S.off.filter(x=>x!==k);$('undo').firstChild.textContent='Es el único tema que te queda.';$('undo').lastChild.hidden=true;$('undo').hidden=false;return}
   lastMute=k;keep();$('undo').firstChild.textContent='Quitado: '+k.split('|')[1];$('undo').lastChild.hidden=false;show();$('undo').hidden=false};
@@ -425,7 +456,7 @@ $('map').onclick=e=>{const b=e.target.closest('button');if(!b)return;open=open==
 $('detail').onclick=e=>{const b=e.target.closest('[data-k]');if(b)books(b.dataset.k)};
 const goStats=()=>{if(!BANK.length)return;open=null;$('reset').textContent='Borrar todo mi progreso';stats();$('dStats').showModal();$('dStats').scrollTop=0};
 $('bStats').onclick=$('score').onclick=goStats;
-$('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Toca otra vez para borrarlo';setTimeout(()=>{delete b.dataset.sure;b.textContent='Borrar todo mi progreso'},4000);return}S.st={};S.seen=[];S.again={};S.b=0;S.p='';rank();ses=[0,0,0];keep();score();stats()};
+$('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Toca otra vez para borrarlo';setTimeout(()=>{delete b.dataset.sure;b.textContent='Borrar todo mi progreso'},4000);return}S.st={};S.seen=[];S.again={};S.b=0;S.p='';S.l=0;S.w=[];rank();ses=[0,0,0];keep();score();stats()};
 const INKS=[['#ffd23f','#17131f'],['#1f3bff','#fff'],['#ff5a3c','#17131f'],['#0b6b4f','#fff'],['#f6b8d1','#17131f'],['#17131f','#ffd23f'],['#8fd3ff','#17131f'],['#7a1f3d','#fff']];
 function books(k){const s=subs[k];$('t3').textContent=s.n;let c=parseInt(hash(s.b[0][1]),36)%INKS.length;
   $('books').innerHTML=s.b.map(([a,t,why],i)=>{const [bg,fg]=INKS[(c+i*3)%INKS.length];return `<article class="book"><div class="cover" style="background:${bg};color:${fg};--p1:${fg};--p2:${bg}" aria-hidden="true"><b style="font-size:${t.length>44?12:t.length>26?14:17}px">${esc(t)}</b>${svg(by[s.g])}<small>${esc(a)}</small></div><div><h3>${esc(t)}</h3><p>${esc(a)}</p><p class="dim">${esc(why)}.</p><a target="_blank" rel="noopener" href="${esc(goo('libro '+t+' '+a))}">Ver el libro</a></div></article>`}).join('');
@@ -436,7 +467,7 @@ const enter=()=>{$('hall').hidden=true;document.querySelector('main').inert=fals
 $('go').onclick=()=>{enter();fit()};
 addEventListener('keydown',e=>{if(!$('hall').hidden||document.querySelector('dialog[open]')||!cur||answered)return;$('opts').children[+e.key-1]?.click()});
 
-fetch('banco.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+Promise.all([fetch('banco.json').then(r=>{if(!r.ok)throw 0;return r.json()}),...['glosario','fotos'].map(f=>fetch(f+'.json').then(r=>r.json()).catch(()=>({})))]).then(([j,gl,ph])=>{GL=gl;PH=Object.fromEntries(Object.entries(ph).map(([k,v])=>[norm(k),v]));
   BANK=j;for(const s of BANK){s.qs=s.p.flatMap((p,i)=>expand(p,key(s)).map(q=>({...q,i})));subs[key(s)]=s}
   imgs=fetch('imagenes.json').then(r=>r.json()).then(a=>{IMG=Object.fromEntries(a)}).catch(()=>{});
   fetch('niveles.json').then(r=>r.json()).then(j=>{LV=j;rank()}).catch(()=>{});
@@ -448,13 +479,14 @@ fetch('banco.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
 </script>
 <style>#top{padding-top:max(8px,env(safe-area-inset-top))}dialog>.bar{padding-top:max(12px,env(safe-area-inset-top))}</style>
 <script>{
-const $=i=>document.getElementById(i),tc=document.querySelector('meta[name=theme-color]'),m=document.querySelector('main');
+let guia=null;const $=i=>document.getElementById(i),tc=document.querySelector('meta[name=theme-color]'),m=document.querySelector('main');
 new MutationObserver(()=>{tc.content=!$('hall').hidden?'#0c0c0e':m.style.getPropertyValue('--c')||'#17171a'}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','hidden']});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator){const w=navigator.serviceWorker,had=!!w.controller;let nueva=false;const pon=()=>{if(nueva&&!$('hall').hidden&&!guia)location.reload()};
+w.addEventListener('controllerchange',()=>{if(had){nueva=true;pon()}});w.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden){r.update().catch(()=>{});pon()}})).catch(()=>{})}
 navigator.storage?.persist?.().catch(()=>{});
 let ask=null;const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
 if(app)$('inst').hidden=true;
-const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;let guia=null;
+const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
 const cerrar=()=>{if(!guia)return;guia.remove();guia=null;$('hall').inert=false;$('go').focus({preventScroll:true})};
 if(!app&&mob&&!/duelo=/i.test(location.hash)){guia=document.createElement('iframe');guia.id='guia';guia.title='Cómo poner Infinitas en tu móvil';guia.src='instalar.html';guia.style.cssText='position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;z-index:9;background:#0a0a0b';$('hall').inert=true;document.body.append(guia)}
 addEventListener('message',async e=>{if(e.origin!==location.origin)return;if(e.data==='jugar')cerrar();if(e.data==='instalar'&&ask){ask.prompt();const c=await ask.userChoice;ask=null;$('instB').hidden=true;$('instT').hidden=false;if(c.outcome==='accepted')cerrar()}if(e.data==='lista'&&ask)guia?.contentWindow.postMessage('se puede',location.origin)});
