@@ -451,8 +451,12 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch((
 navigator.storage?.persist?.().catch(()=>{});
 let ask=null;const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
 if(app)$('inst').hidden=true;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('instB').hidden=false;$('instT').hidden=true});
-addEventListener('appinstalled',()=>$('inst').hidden=true);
+const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;let guia=null;
+const cerrar=()=>{if(!guia)return;guia.remove();guia=null;$('hall').inert=false;$('go').focus({preventScroll:true})};
+if(!app&&mob&&!/duelo=/i.test(location.hash)){guia=document.createElement('iframe');guia.id='guia';guia.title='Cómo poner Infinitas en tu móvil';guia.src='instalar.html';guia.style.cssText='position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;z-index:9;background:#0a0a0b';$('hall').inert=true;document.body.append(guia)}
+addEventListener('message',async e=>{if(e.origin!==location.origin)return;if(e.data==='jugar')cerrar();if(e.data==='instalar'&&ask){ask.prompt();const c=await ask.userChoice;ask=null;$('instB').hidden=true;$('instT').hidden=false;if(c.outcome==='accepted')cerrar()}if(e.data==='lista'&&ask)guia?.contentWindow.postMessage('se puede',location.origin)});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('instB').hidden=false;$('instT').hidden=true;guia?.contentWindow.postMessage('se puede',location.origin)});
+addEventListener('appinstalled',()=>{$('inst').hidden=true;cerrar()});
 $('instB').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('instB').hidden=true;$('instT').hidden=false};
 }</script>
 </body>

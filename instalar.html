@@ -46,5 +46,6 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 <p class="end">¡Ya está! Juega siempre desde el icono</p><div class="p h" style="margin-top:16px"><i></i><i></i><div class="hit"><img src="icono-180.png" alt=""><span>Infinitas</span></div><i></i></div><p class="n">Ahí se guarda tu progreso, y funciona sin internet.</p>
 </main><div class="go"><a href="./">Probar Infinitas antes</a></div>
 <script>{const $=i=>document.getElementById(i),v=a=>{$('ios').hidden=a;$('and').hidden=!a;$('bi').ariaPressed=String(!a);$('ba').ariaPressed=String(a)};$('bi').onclick=()=>v(false);$('ba').onclick=()=>v(true);v(/Android/i.test(navigator.userAgent));
-let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('aut').hidden=false});$('ya').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('aut').hidden=true}
+const den=self!==top;if(den){document.querySelector('.go a').onclick=e=>{e.preventDefault();parent.postMessage('jugar',location.origin)};addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='se puede')$('aut').hidden=false});parent.postMessage('lista',location.origin)}
+let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('aut').hidden=false});$('ya').onclick=async()=>{if(den){parent.postMessage('instalar',location.origin);return}if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('aut').hidden=true}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}</script></body></html>
