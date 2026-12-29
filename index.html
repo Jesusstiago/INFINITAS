@@ -173,13 +173,16 @@ const T=[
 ['lengua','Palabras e idiomas','<path d="M8 12h84v58H46L24 92V70H8Z" fill="var(--p1)"/><path d="M34 60 50 22l16 38M40 47h20M42 16l16 0" stroke="var(--p2)" stroke-width="6" fill="none"/>'],
 ['ideas','Filosofía y mente','<path d="M30 94V74C8 62 8 10 50 8c32-1 40 24 36 38l8 16-9 3v13H66v16Z" fill="var(--p1)"/><path d="M38 34c2-14 26-14 26 0 0 10-13 9-13 20" fill="none" stroke="var(--p2)" stroke-width="7"/><circle cx="51" cy="65" r="4.5" fill="var(--p2)"/>'],
 ['economia','Economía y sociedad','<ellipse cx="50" cy="80" rx="38" ry="13" fill="var(--p1)"/><ellipse cx="50" cy="62" rx="38" ry="13" fill="var(--p1)" stroke="var(--p2)" stroke-width="4"/><ellipse cx="50" cy="44" rx="38" ry="13" fill="var(--p1)" stroke="var(--p2)" stroke-width="4"/><ellipse cx="50" cy="26" rx="38" ry="13" fill="var(--p1)" stroke="var(--p2)" stroke-width="4"/>'],
+['politica','Política y leyes','<path d="M46 8h8v72h16v10H30V80h16Z" fill="var(--p1)"/><path d="M14 22h72" stroke="var(--p1)" stroke-width="7"/><path d="M2 56 18 24l16 32c-2 16-30 16-32 0ZM66 56l16-32 16 32c-2 16-30 16-32 0Z" fill="var(--p1)"/><path d="M10 52h16L18 35ZM74 52h16L82 35Z" fill="var(--p2)"/>'],
+['bulos','Falsos mitos','<path d="M50 4C22 4 6 20 6 40c0 14 8 24 20 30l-4 22 24-17h4c28 0 44-15 44-35S78 4 50 4Z" fill="var(--p1)"/><path d="M33 23 67 57M67 23 33 57" stroke="var(--p2)" stroke-width="10" stroke-linecap="round"/>'],
 ['gastronomia','Gastronomía','<path d="M10 46h80c0 26-14 40-28 42H38C24 86 10 72 10 46Z" fill="var(--p1)"/><path d="M32 36c-8-10 8-14 0-26M50 36c-8-10 8-14 0-26M68 36c-8-10 8-14 0-26" stroke="var(--p1)" stroke-width="5" fill="none"/><path d="M22 56c2 10 8 18 16 22" stroke="var(--p2)" stroke-width="4" fill="none"/>'],
-['musica','Música y cine','<path d="M34 18 86 8v62a14 12 0 1 1-10-11V32l-32 6v42a14 12 0 1 1-10-11Z" fill="var(--p1)"/><path d="M44 26 76 20" stroke="var(--p2)" stroke-width="4"/>'],
+['musica','Música','<path d="M34 18 86 8v62a14 12 0 1 1-10-11V32l-32 6v42a14 12 0 1 1-10-11Z" fill="var(--p1)"/><path d="M44 26 76 20" stroke="var(--p2)" stroke-width="4"/>'],
+['cine','Cine y televisión','<path d="M10 40h80v48H10z" fill="var(--p1)"/><path d="M8 24 84 6l4 16L12 40Z" fill="var(--p1)"/><path d="M24 20l12 13M44 15l12 13M64 10l12 13" stroke="var(--p2)" stroke-width="6"/><path d="M42 52v24l22-12Z" fill="var(--p2)"/>'],
 ['deporte','Deporte y juegos','<path d="M24 8h52v24c0 20-12 30-20 32v14h16v14H28V78h16V64C36 62 24 52 24 32Z" fill="var(--p1)"/><path d="M24 16H8c0 20 6 28 20 30M76 16h16c0 20-6 28-20 30" fill="none" stroke="var(--p1)" stroke-width="6"/><path d="M36 18v14c0 8 3 14 8 18" fill="none" stroke="var(--p2)" stroke-width="5"/>']
 ].map(([id,name,art])=>({id,name,art}));
 const by=Object.fromEntries(T.map(t=>[t.id,t]));
 // un color propio por materia
-const COL={espacio:'#1a2050',naturaleza:'#1d7a3c',cuerpo:'#c22336',ciencia:'#00727a',tierra:'#95560f',inventos:'#4d5965',historia:'#7a1c2a',geografia:'#1660c4',arte:'#a51f97',literatura:'#6b4636',mitos:'#746000',lengua:'#cc2660',ideas:'#4448b4',economia:'#0a5a47',gastronomia:'#c4400a',musica:'#6d2bb8',deporte:'#0070a0'},tint=t=>`<i class="ti" style="--k:${COL[t.id]}">${svg(t)}</i>`;
+const COL={espacio:'#1a2050',naturaleza:'#1d7a3c',cuerpo:'#c22336',ciencia:'#00727a',tierra:'#95560f',inventos:'#4d5965',historia:'#7a1c2a',geografia:'#1660c4',arte:'#a51f97',literatura:'#6b4636',mitos:'#746000',lengua:'#cc2660',ideas:'#4448b4',economia:'#0a5a47',gastronomia:'#c4400a',musica:'#6d2bb8',deporte:'#0070a0',cine:'#26262c',politica:'#5b2a57',bulos:'#4a6a00'},tint=t=>`<i class="ti" style="--k:${COL[t.id]}">${svg(t)}</i>`;
 const svg=t=>`<svg viewBox="0 0 100 100" aria-hidden="true">${t.art}</svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const cap=s=>s.replace(/^([«¿¡]*)(.)/u,(m,p,c)=>p+c.toUpperCase());
@@ -227,15 +230,15 @@ function expand(s,k){
 const can=s=>s.k||(s.r.length>5&&!s.img&&s.r.every(r=>r[0].length+String(r[1]).length<70)),canMake=t=>t.p.some(can);
 function make(t){
   const c=t.p.filter(can),ks=c.filter(p=>p.k),s=rnd(ks.length?ks:c);
-  if(s.k){const [m,q,u]=s.k,year=u==='año',gap=year?a=>a>=3:(d,a)=>d/a>=(u==='metros'?.005:.06);let four,o;
-    do{four=shuffle(s.r).slice(0,4);o=[...four].sort((a,b)=>m==='max'?b[1]-a[1]:a[1]-b[1])}while(!gap(Math.abs(o[0][1]-o[1][1]),Math.abs(o[0][1])));
+  if(s.k){const [m,q,u]=s.k,year=u==='año',gap=year?a=>a>=3:(d,a)=>d/a>=(u==='metros'?.005:.06);let four,o;const z=[...s.r].sort((a,b)=>a[1]-b[1]),w=Math.max(6,Math.round(z.length*.2)); // vecinos entre sí: así hay que pensarlo
+    do{const i=Math.floor(Math.random()*(z.length-w+1));four=shuffle(z.slice(i,i+w)).slice(0,4);o=[...four].sort((a,b)=>m==='max'?b[1]-a[1]:a[1]-b[1])}while(!gap(Math.abs(o[0][1]-o[1][1]),Math.abs(o[0][1])));
     const n=v=>year?v:v.toLocaleString('es',{useGrouping:'always'});
     return {q,ok:o[0][0],no:()=>o.slice(1).map(r=>r[0]),say:o.map(([a,v])=>`${a}: ${n(v)}`).join('. ')+(year?'.':` (${u}).`),g:o[0][0]+(year?(q.includes('nació')?' biografía':' historia y fecha'):' '+u.replace('de ','')),k:key(t)}}
   const row=rnd(s.r),pair=(x,a)=>`${cap(x)} – ${a}`,bad=[];
   for(const r of shuffle(s.r)){if(r[0]===row[0])continue;const ok=s.r.filter(z=>z[1]!==r[1]&&!s.r.some(y=>y[0]===r[0]&&y[1]===z[1])),w=rnd(ok.filter(z=>!bad.some(b=>b.endsWith('– '+z[1])))||ok)||rnd(ok);bad.push(pair(r[0],w[1]));if(bad.length===3)break}
   return {q:`${t.n}: ¿cuál de estas parejas es correcta?`,ok:pair(row[0],row[1]),no:()=>bad,say:put(s.say,row[0],row[1]),g:put(s.t,row[0],row[1]),k:key(t)}}
 
-function upgrade(o){const n=upgrade0(o);if(typeof n.b!=='number'){n.b=Math.floor(Object.values(n.st).reduce((a,s)=>a+(+s[0]||0),0)/21);n.p=''}return n}
+function upgrade(o){const n=upgrade0(o),mv=k=>BANK.some(s=>s.g==='cine'&&k==='musica|'+s.n)?k.replace('musica','cine'):k;n.off=n.off.map(mv);for(const k of Object.keys(n.st)){const z=mv(k);if(z!==k){n.st[z]=n.st[k];delete n.st[k]}}if(typeof n.b!=='number'){n.b=Math.floor(Object.values(n.st).reduce((a,s)=>a+(+s[0]||0),0)/21);n.p=''}return n}
 function upgrade0(o){ // partidas de la primera versión
   if(!o)return fresh();if(o.v===3)return {...fresh(),...o};
   if(o.v===2){const n={...fresh(),...o,v:3,off:[],st:{}},was=new Set(o.off),old=s=>[...s.old,...(s.p.some(p=>p.n===s.n)?[key(s)]:[])],dead=g=>{const l=BANK.filter(s=>s.g===g).flatMap(old);return l.length&&l.every(k=>was.has(k))};
