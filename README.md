@@ -1,6 +1,6 @@
 # Infinitas
 
-Preguntas de cultura general sin fin: https://jesusstiago.github.io/infinitas/
+Preguntas de cultura general sin fin: https://jesusstiago.github.io/INFINITAS/
 
 Web estática que se instala en el móvil y funciona sin conexión. No pide cuenta y guarda el progreso en el dispositivo.
 
