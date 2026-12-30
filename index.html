@@ -220,11 +220,14 @@ const T=[
 ['deporte','Deporte y juegos','<path d="M24 8h52v24c0 20-12 30-20 32v14h16v14H28V78h16V64C36 62 24 52 24 32Z" fill="var(--p1)"/><path d="M24 16H8c0 20 6 28 20 30M76 16h16c0 20-6 28-20 30" fill="none" stroke="var(--p1)" stroke-width="6"/><path d="M36 18v14c0 8 3 14 8 18" fill="none" stroke="var(--p2)" stroke-width="5"/>']
 ].map(([id,name,art])=>({id,name,art}));
 const by=Object.fromEntries(T.map(t=>[t.id,t]));
-// dos juegos que solo salen en los duelos
+// juegos que solo salen en los duelos
 by.mas={id:'mas',name:'¿Qué es más?',art:'<path d="M46 8h8v72h16v10H30V80h16Z" fill="var(--p1)"/><path d="M10 34 90 16" stroke="var(--p1)" stroke-width="7"/><circle cx="16" cy="54" r="16" fill="var(--p1)"/><circle cx="84" cy="36" r="13" fill="var(--p1)"/>'};
 by.vf={id:'vf',name:'Verdadero o falso',art:'<circle cx="50" cy="50" r="42" fill="var(--p1)"/><path d="M50 8a42 42 0 0 1 0 84Z" fill="var(--p2)" opacity=".45"/><path d="m18 50 9 10 15-20" fill="none" stroke="var(--p2)" stroke-width="7"/><path d="m60 40 18 20M78 40 60 60" stroke="var(--p1)" stroke-width="7"/>'};
+by.antes={id:'antes',name:'¿Qué pasó antes?',art:'<circle cx="50" cy="50" r="42" fill="var(--p1)"/><path d="M50 24v28H28" fill="none" stroke="var(--p2)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'};
+by.intruso={id:'intruso',name:'El intruso',art:'<circle cx="28" cy="28" r="18" fill="var(--p1)"/><circle cx="72" cy="28" r="18" fill="var(--p1)"/><circle cx="28" cy="72" r="18" fill="var(--p1)"/><path d="M54 54h36v36H54Z" fill="var(--p1)"/><path d="m64 64 16 16M80 64 64 80" stroke="var(--p2)" stroke-width="6"/>'};
+by.ojo={id:'ojo',name:'A ojo',art:'<path d="M4 50C18 26 34 16 50 16s32 10 46 34C82 74 66 84 50 84S18 74 4 50Z" fill="var(--p1)"/><circle cx="50" cy="50" r="20" fill="var(--p2)"/><circle cx="50" cy="50" r="9" fill="var(--p1)"/>'};
 // un color propio por materia
-const COL={espacio:'#1a2050',naturaleza:'#1d7a3c',cuerpo:'#c22336',ciencia:'#00727a',tierra:'#95560f',inventos:'#4d5965',historia:'#7a1c2a',geografia:'#1660c4',arte:'#a51f97',literatura:'#6b4636',mitos:'#746000',lengua:'#cc2660',ideas:'#4448b4',economia:'#0a5a47',gastronomia:'#c4400a',musica:'#6d2bb8',deporte:'#0070a0',cine:'#26262c',politica:'#5b2a57',bulos:'#4a6a00',mas:'#8a3d00',vf:'#005f8f'},tint=t=>`<i class="ti" style="--k:${COL[t.id]}">${svg(t)}</i>`;
+const COL={espacio:'#1a2050',naturaleza:'#1d7a3c',cuerpo:'#c22336',ciencia:'#00727a',tierra:'#95560f',inventos:'#4d5965',historia:'#7a1c2a',geografia:'#1660c4',arte:'#a51f97',literatura:'#6b4636',mitos:'#746000',lengua:'#cc2660',ideas:'#4448b4',economia:'#0a5a47',gastronomia:'#c4400a',musica:'#6d2bb8',deporte:'#0070a0',cine:'#26262c',politica:'#5b2a57',bulos:'#4a6a00',mas:'#8a3d00',vf:'#005f8f',antes:'#3f5a2a',intruso:'#8b1a5c',ojo:'#3a3f8f'},tint=t=>`<i class="ti" style="--k:${COL[t.id]}">${svg(t)}</i>`;
 const svg=t=>`<svg viewBox="0 0 100 100" aria-hidden="true">${t.art}</svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const cap=s=>s.replace(/^([«¿¡]*)(.)/u,(m,p,c)=>p+c.toUpperCase());
@@ -402,19 +405,24 @@ const decode=t=>{const c=(/duelo=([a-z]+)/i.exec(t)?.[1]||/\b[a-z]{26}\b/i.exec(
   const sum=n=>AZ[mix(c.slice(0,n)+'v')%22]===c[n];if((c.length===6||c.length===7)&&sum(c.length-1))return {old:1};if(c.length!==26||!sum(25))return null;if(c[4]!==VER)return {old:1};
   const seed=c.slice(0,4),rv=Array.from({length:10},(_,i)=>{const v=((AZ.indexOf(c[5+2*i])*22+AZ.indexOf(c[6+2*i])-mix(seed+i)%484)+484)%484;return [Math.floor(v/(SEG+1)),v%(SEG+1)]});
   return rv.every(x=>x[0]<2)?{seed,rv}:null};
-let duel=null,rev=null,imgs=Promise.resolve(),calm=0,VER='A',EX={mas:[],vf:[]};
+let duel=null,rev=null,imgs=Promise.resolve(),calm=0,VER='A',EX={mas:[],vf:[],antes:[],intruso:[],ojo:[]};
 // el segundo toque de un doble toque no vale: caería en lo que acaba de aparecer
 document.querySelector('main').addEventListener('click',e=>{if(e.isTrusted&&Date.now()<calm){e.preventDefault();e.stopPropagation()}},true);
 function deal(seed){const low=(a,f)=>a.reduce((b,x)=>{const v=mix(seed+f(x));return !b||v<b[0]?[v,x]:b},null)[1],R=Math.random;let h=mix(seed);
   Math.random=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
-  try{const extra=extras();return T.map(t=>t.id).sort((a,b)=>mix(seed+a)-mix(seed+b)).slice(0,6).map(g=>{const s=low(BANK.filter(s=>s.g===g),key),i=low([...new Set(s.qs.map(q=>q.i))],i=>s.n+i);
-    let q=low(s.qs.filter(q=>q.i===i),q=>q.id);if(q.make)q={...q,...q.make()};return {...q,o:shuffle([q.ok,...q.no()])}}).flatMap((q,i)=>i%2?[q,extra[(i-1)/2]]:[q]).concat(extra[3])}finally{Math.random=R}}
-// dos comparaciones de cifras sin nada que ver y dos de verdadero o falso
-function extras(){const M=EX.mas,ps=M.flatMap((a,i)=>M.slice(i+1).filter(b=>{const z=Math.max(a[2],b[2])/Math.min(a[2],b[2]);return a[0]!==b[0]&&z>=1.06&&z<=2.2}).map(b=>[a,b])),n=v=>v.toLocaleString('es',{useGrouping:'always'});
-  const p=rnd(ps),p2=rnd(ps.filter(x=>!x.some(y=>p.includes(y)))),f=shuffle(EX.vf);
-  const mas=p=>{const o=[...p].sort((a,b)=>b[2]-a[2]);return {k:'mas|Dos cifras que no tienen nada que ver',q:'¿Qué número es mayor?',ok:o[0][1],o:shuffle(p.map(x=>x[1])),say:o.map(x=>`${x[1]}: ${n(x[2])}`).join('. ')+'.',data:o.map(x=>[x[1],n(x[2])+' '+x[3]]),unit:'',g:o[0][1]}};
-  const vf=([v,q,say])=>({k:'vf|¿Te lo crees?',q,ok:v?'Verdadero':'Falso',o:['Verdadero','Falso'],say,n:'vf',g:q});
-  return [mas(p),vf(f[0]),mas(p2),vf(f[1])]}
+  try{const extra=extras();return T.map(t=>t.id).sort((a,b)=>mix(seed+a)-mix(seed+b)).slice(0,5).map(g=>{const s=low(BANK.filter(s=>s.g===g),key),i=low([...new Set(s.qs.map(q=>q.i))],i=>s.n+i);
+    let q=low(s.qs.filter(q=>q.i===i),q=>q.id);if(q.make)q={...q,...q.make()};return {...q,o:shuffle([q.ok,...q.no()])}}).flatMap((q,i)=>[q,extra[i]])}finally{Math.random=R}}
+// uno de cada juego: comparar dos cifras, verdadero o falso, qué pasó antes, el intruso y acertar una cifra a ojo
+function extras(){const n=v=>v.toLocaleString('es',{useGrouping:'always'}),pares=(l,ok)=>rnd(l.flatMap((a,i)=>l.slice(i+1).filter(b=>a[0]!==b[0]&&ok(Math.max(a[2],b[2]),Math.min(a[2],b[2]))).map(b=>[a,b])));
+  const p=pares(EX.mas,(a,b)=>a/b>=1.06&&a/b<=2.2),o=[...p].sort((a,b)=>b[2]-a[2]);
+  const mas={k:'mas|Dos cifras que no tienen nada que ver',q:'¿Qué número es mayor?',ok:o[0][1],o:shuffle(p.map(x=>x[1])),say:o.map(x=>`${x[1]}: ${n(x[2])}`).join('. ')+'.',data:o.map(x=>[x[1],n(x[2])+' '+x[3]]),unit:'',g:o[0][1]};
+  const [v,q,say]=rnd(EX.vf),vf={k:'vf|¿Te lo crees?',q,ok:v?'Verdadero':'Falso',o:['Verdadero','Falso'],say,n:'vf',g:q};
+  const h=pares(EX.antes,(a,b)=>a-b>=4&&a-b<=60).sort((a,b)=>a[2]-b[2]),antes={k:'antes|Dos cosas de mundos distintos',q:'¿Qué pasó antes?',ok:h[0][1],o:shuffle(h.map(x=>x[1])),say:h.map(x=>`${x[1]}: ${x[2]}`).join('. ')+'.',data:h.map(x=>[x[1],''+x[2]]),unit:'Año',g:h[0][1]};
+  const [t,si,no,que]=rnd(EX.intruso),x=rnd(no),tres=shuffle(si).slice(0,3),intruso={k:'intruso|Uno no pinta nada aquí',q:t+'. ¿Cuál es el intruso?',ok:x[0],o:shuffle([x[0],...tres]),say:`${x[0]}: ${x[1]}.`,data:[x,...tres.map(y=>[y,que])],unit:'',g:x[0]};
+  // las cuatro cifras van redondeadas igual, para que la buena no cante, y la buena puede caer en cualquier puesto
+  const [oq,c,u]=rnd(EX.ojo.filter(y=>!p.some(z=>z[2]===y[1]))),paso=1.3+Math.random()*.4,sitio=Math.floor(Math.random()*4),red=z=>+z.toPrecision(2),l=[0,1,2,3].map(i=>n(red(c*paso**(i-sitio))));
+  const ojo={k:'ojo|¿Qué cifra se acerca más?',q:oq,ok:l[sitio],o:l,say:`La cifra es ${n(c)} ${u}.`,data:[['La cifra',n(c)+' '+u]],unit:'',g:oq};
+  return shuffle([mas,vf,antes,intruso,ojo])}
 // duelos jugados o a medias: {semilla:{v versión, r partida del rival, a la mía [[acierto, décimas]], t cuándo, l dejado, s cuándo empezó la pregunta en curso}}
 const duels=()=>read('D',{}),half=()=>Object.entries(duels()).filter(([,d])=>d.v===VER&&Array.isArray(d.a)&&d.a.length<10).sort((a,b)=>b[1].t-a[1].t)[0];
 const note=left=>{if(duel.vivo){if(duel.t0)apunta(duel.vivo,{i:duel.i,t0:duel.t0});return}const D=duels();D[duel.seed]={v:VER,r:duel.rv,a:duel.a,t:Date.now(),l:left?1:0,s:duel.t0};write('D',Object.fromEntries(Object.entries(D).sort((a,b)=>b[1].t-a[1].t).slice(0,200)))};
@@ -578,7 +586,7 @@ function held(){const c=read('C',null),q=c?.q;if(!q||!subs[q.k]||S.off.includes(
   return q.img&&q.img[0]!=='T'&&!IMG[q.img]?null:{...q,o:c.o}}
 function show(){if(sala&&!sala.fin&&!duel){rev=null;return espera()}if(duel?.vivo&&answered&&!duel.vivo.paso)return;if(duel?.vivo)duel.vivo.paso=false;calm=Date.now()+450;$('next').style.opacity='';clearInterval(tic);$('turn').className='';
   $('next').textContent='Siguiente';if(duel&&duel.i>=10)return duel.vivo?finDirecto():duelEnd();if(!duel&&rev&&rev.i>=rev.qs.length)return revEnd();
-  if(!duel&&!rev&&S.p.length>=BLOCK)return blockEnd();$('opts').className=duel&&/^(mas|vf)/.test(duel.qs[duel.i].k)?'dosop':'';
+  if(!duel&&!rev&&S.p.length>=BLOCK)return blockEnd();$('opts').className=duel&&/^(mas|vf|antes)/.test(duel.qs[duel.i].k)?'dosop':'';
   cur=duel?duel.qs[duel.i]:rev?rev.qs[rev.i]:held()||pick();if(cur&&!cur.o)cur={...cur,o:shuffle([cur.ok,...cur.no()])};if(cur&&!duel&&!rev)write('C',{q:cur,o:cur.o});$('img').removeAttribute('role');$('img').removeAttribute('aria-label');answered=looked=false;if(duel&&!duel.t0){duel.t0=Date.now();note()}
   document.querySelector('main').classList.toggle('vivo',!!duel?.vivo);document.querySelector('main').classList.remove('entre');if(!cur){turn();return done()}turn();const [g,n]=cur.k.split('|');
   $('top').parentNode.style.setProperty('--c',COL[g]);$('wm').innerHTML=svg(by[g]);$('q').className=cur.q.length>85?'long':'';$('pic').innerHTML=by[g].art;$('cats').innerHTML=`<b>${esc(by[g].name)}</b><br><span class="dim">${esc(n)}</span>`;$('rep').hidden=!cur.rep&&!duel&&!rev;$('rep').textContent=duel?`Duelo: ${duel.i+1} de 10`:rev?`Repaso: ${rev.i+1} de ${rev.qs.length}`:'Repetida: a ver si te acuerdas';$('q').textContent=cur.q;picture();mark();
@@ -699,7 +707,7 @@ $('dFav').addEventListener('close',()=>calm=Date.now()+450);
 $('go').onclick=()=>{enter();fit();calm=Date.now()+450;if(BANK.length&&!S.n&&!S.off.length&&!duel)$('dFav').showModal()};
 addEventListener('keydown',e=>{if(!$('hall').hidden||document.querySelector('dialog[open]')||!cur||answered)return;$('opts').children[+e.key-1]?.click()});
 
-Promise.all([Promise.all(['banco','duelos'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw 0;return r.text()}))).then(([t,x])=>{VER=AZ[mix('3'+t.trim()+x.trim())%22];EX=JSON.parse(x);return JSON.parse(t)}),...['glosario','fotos'].map(f=>fetch(f+'.json').then(r=>r.json()).catch(()=>({})))]).then(([j,gl,ph])=>{GL=gl;PH=Object.fromEntries(Object.entries(ph).map(([k,v])=>[norm(k),v]));
+Promise.all([Promise.all(['banco','duelos'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw 0;return r.text()}))).then(([t,x])=>{VER=AZ[mix('4'+t.trim()+x.trim())%22];EX=JSON.parse(x);return JSON.parse(t)}),...['glosario','fotos'].map(f=>fetch(f+'.json').then(r=>r.json()).catch(()=>({})))]).then(([j,gl,ph])=>{GL=gl;PH=Object.fromEntries(Object.entries(ph).map(([k,v])=>[norm(k),v]));
   BANK=j;for(const s of BANK){s.qs=s.p.flatMap((p,i)=>expand(p,key(s)).map(q=>({...q,i})));subs[key(s)]=s}
   imgs=fetch('imagenes.json').then(r=>r.json()).then(a=>{IMG=Object.fromEntries(a)}).catch(()=>{});
   fetch('niveles.json').then(r=>r.json()).then(j=>{LV=j;rank()}).catch(()=>{});
