@@ -46,7 +46,7 @@
     "g": {
       "$id": {
         ".read": true,
-        ".write": "(!data.exists() && newData.exists() && newData.hasChild('j/a') && !newData.hasChild('j/b') && !newData.hasChild('j/c') && !newData.hasChild('j/d') && !newData.hasChild('h') && !newData.hasChild('g') && !newData.hasChild('p') && !newData.hasChild('f') && !newData.hasChild('x')) || (data.exists() && !newData.exists() && (!data.hasChild('g') || data.child('t').val() < now - 7200000 || ((!data.hasChild('j/a') || data.hasChild('f/a') || data.hasChild('x/a')) && (!data.hasChild('j/b') || data.hasChild('f/b') || data.hasChild('x/b')) && (!data.hasChild('j/c') || data.hasChild('f/c') || data.hasChild('x/c')) && (!data.hasChild('j/d') || data.hasChild('f/d') || data.hasChild('x/d')))))",
+        ".write": "(!data.exists() && newData.exists() && newData.hasChild('j/a') && !newData.hasChild('j/b') && !newData.hasChild('j/c') && !newData.hasChild('j/d') && !newData.hasChild('h') && !newData.hasChild('g') && !newData.hasChild('n') && !newData.hasChild('p') && !newData.hasChild('f') && !newData.hasChild('x')) || (data.exists() && !newData.exists() && (!data.hasChild('g') || data.child('t').val() < now - 7200000 || ((!data.hasChild('j/a') || data.hasChild('f/a') || data.hasChild('x/a')) && (!data.hasChild('j/b') || data.hasChild('f/b') || data.hasChild('x/b')) && (!data.hasChild('j/c') || data.hasChild('f/c') || data.hasChild('x/c')) && (!data.hasChild('j/d') || data.hasChild('f/d') || data.hasChild('x/d')))))",
         ".validate": "$id.matches(/^[a-z]{10}$/) && newData.hasChildren(['s', 't', 'j'])",
         "s": {
           ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{5}$/)"
@@ -89,6 +89,12 @@
           "$k": {
             ".write": "root.child('g').child($id).hasChild('g') && root.child('g').child($id).hasChild('j/' + $k)",
             ".validate": "($k == 'a' || $k == 'b' || $k == 'c' || $k == 'd') && newData.val() == true"
+          }
+        },
+        "n": {
+          "$k": {
+            ".write": "root.child('g').child($id).hasChild('g') && root.child('g').child($id).hasChild('j/' + $k)",
+            ".validate": "($k == 'a' || $k == 'b' || $k == 'c' || $k == 'd') && newData.isNumber() && newData.val() % 1 == 0 && newData.val() > 0 && newData.val() < 10 && (!data.exists() || newData.val() >= data.val())"
           }
         },
         "$otro": {
