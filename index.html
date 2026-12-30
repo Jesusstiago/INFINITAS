@@ -227,11 +227,13 @@ const T=[
 ['deporte','Deporte y juegos','<path d="M24 8h52v24c0 20-12 30-20 32v14h16v14H28V78h16V64C36 62 24 52 24 32Z" fill="var(--p1)"/><path d="M24 16H8c0 20 6 28 20 30M76 16h16c0 20-6 28-20 30" fill="none" stroke="var(--p1)" stroke-width="6"/><path d="M36 18v14c0 8 3 14 8 18" fill="none" stroke="var(--p2)" stroke-width="5"/>']
 ].map(([id,name,art])=>({id,name,art}));
 const by=Object.fromEntries(T.map(t=>[t.id,t]));
-// dos juegos que solo salen en los duelos
+// juegos que solo salen en los duelos
 by.mas={id:'mas',name:'¿Qué es más?',art:'<path d="M46 8h8v72h16v10H30V80h16Z" fill="var(--p1)"/><path d="M10 34 90 16" stroke="var(--p1)" stroke-width="7"/><circle cx="16" cy="54" r="16" fill="var(--p1)"/><circle cx="84" cy="36" r="13" fill="var(--p1)"/>'};
 by.vf={id:'vf',name:'Verdadero o falso',art:'<circle cx="50" cy="50" r="42" fill="var(--p1)"/><path d="M50 8a42 42 0 0 1 0 84Z" fill="var(--p2)" opacity=".45"/><path d="m18 50 9 10 15-20" fill="none" stroke="var(--p2)" stroke-width="7"/><path d="m60 40 18 20M78 40 60 60" stroke="var(--p1)" stroke-width="7"/>'};
+by.porque={id:'porque',name:'¿Por qué?',art:'<circle cx="50" cy="50" r="42" fill="var(--p1)"/><path d="M36 38c0-20 30-20 30 0 0 12-15 12-15 26" fill="none" stroke="var(--p2)" stroke-width="9" stroke-linecap="round"/><circle cx="51" cy="77" r="6" fill="var(--p2)"/>'};
+by.si={id:'si',name:'¿Qué pasaría si…?',art:'<path d="M38 8h24v8h-4v24l28 42c4 6 0 12-7 12H21c-7 0-11-6-7-12l28-42V16h-4Z" fill="var(--p1)"/><path d="M34 66h32l12 18H22Z" fill="var(--p2)" opacity=".45"/>'};
 // un color propio por materia
-const COL={espacio:'#1a2050',naturaleza:'#1d7a3c',cuerpo:'#c22336',ciencia:'#00727a',tierra:'#95560f',inventos:'#4d5965',historia:'#7a1c2a',geografia:'#1660c4',arte:'#a51f97',literatura:'#6b4636',mitos:'#746000',lengua:'#cc2660',ideas:'#4448b4',economia:'#0a5a47',gastronomia:'#c4400a',musica:'#6d2bb8',deporte:'#0070a0',cine:'#26262c',politica:'#5b2a57',bulos:'#4a6a00',mas:'#8a3d00',vf:'#005f8f'},tint=t=>`<i class="ti" style="--k:${COL[t.id]}">${svg(t)}</i>`;
+const COL={espacio:'#1a2050',naturaleza:'#1d7a3c',cuerpo:'#c22336',ciencia:'#00727a',tierra:'#95560f',inventos:'#4d5965',historia:'#7a1c2a',geografia:'#1660c4',arte:'#a51f97',literatura:'#6b4636',mitos:'#746000',lengua:'#cc2660',ideas:'#4448b4',economia:'#0a5a47',gastronomia:'#c4400a',musica:'#6d2bb8',deporte:'#0070a0',cine:'#26262c',politica:'#5b2a57',bulos:'#4a6a00',mas:'#8a3d00',vf:'#005f8f',porque:'#3f5a2a',si:'#8b1a5c'},tint=t=>`<i class="ti" style="--k:${COL[t.id]}">${svg(t)}</i>`;
 const svg=t=>`<svg viewBox="0 0 100 100" aria-hidden="true">${t.art}</svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const cap=s=>s.replace(/^([«¿¡]*)(.)/u,(m,p,c)=>p+c.toUpperCase());
@@ -409,19 +411,19 @@ const decode=t=>{const c=(/duelo=([a-z]+)/i.exec(t)?.[1]||/\b[a-z]{26}\b/i.exec(
   const sum=n=>AZ[mix(c.slice(0,n)+'v')%22]===c[n];if((c.length===6||c.length===7)&&sum(c.length-1))return {old:1};if(c.length!==26||!sum(25))return null;if(c[4]!==VER)return {old:1};
   const seed=c.slice(0,4),rv=Array.from({length:10},(_,i)=>{const v=((AZ.indexOf(c[5+2*i])*22+AZ.indexOf(c[6+2*i])-mix(seed+i)%484)+484)%484;return [Math.floor(v/(SEG+1)),v%(SEG+1)]});
   return rv.every(x=>x[0]<2)?{seed,rv}:null};
-let duel=null,rev=null,imgs=Promise.resolve(),calm=0,VER='A',EX={mas:[],vf:[]};
+let duel=null,rev=null,imgs=Promise.resolve(),calm=0,VER='A',EX={mas:[],vf:[],porque:[],si:[]};
 // el segundo toque de un doble toque no vale: caería en lo que acaba de aparecer
 document.querySelector('main').addEventListener('click',e=>{if(e.isTrusted&&Date.now()<calm){e.preventDefault();e.stopPropagation()}},true);
 function deal(seed){const low=(a,f)=>a.reduce((b,x)=>{const v=mix(seed+f(x));return !b||v<b[0]?[v,x]:b},null)[1],R=Math.random;let h=mix(seed);
   Math.random=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
   try{const extra=extras();return T.map(t=>t.id).sort((a,b)=>mix(seed+a)-mix(seed+b)).slice(0,6).map(g=>{const s=low(BANK.filter(s=>s.g===g),key),i=low([...new Set(s.qs.map(q=>q.i))],i=>s.n+i);
     let q=low(s.qs.filter(q=>q.i===i),q=>q.id);if(q.make)q={...q,...q.make()};return {...q,o:shuffle([q.ok,...q.no()])}}).flatMap((q,i)=>i%2?[q,extra[(i-1)/2]]:[q]).concat(extra[3])}finally{Math.random=R}}
-// dos comparaciones de cifras sin nada que ver y dos de verdadero o falso
+// uno de cada juego: comparar dos cifras, verdadero o falso, ¿por qué? y ¿qué pasaría si…?
 function extras(){const M=EX.mas,ps=M.flatMap((a,i)=>M.slice(i+1).filter(b=>{const z=Math.max(a[2],b[2])/Math.min(a[2],b[2]);return a[0]!==b[0]&&z>=1.06&&z<=2.2}).map(b=>[a,b])),n=v=>v.toLocaleString('es',{useGrouping:'always'});
-  const p=rnd(ps),p2=rnd(ps.filter(x=>!x.some(y=>p.includes(y)))),f=shuffle(EX.vf);
-  const mas=p=>{const o=[...p].sort((a,b)=>b[2]-a[2]);return {k:'mas|Dos cifras que no tienen nada que ver',q:'¿Qué número es mayor?',ok:o[0][1],o:shuffle(p.map(x=>x[1])),say:o.map(x=>`${x[1]}: ${n(x[2])}`).join('. ')+'.',data:o.map(x=>[x[1],n(x[2])+' '+x[3]]),unit:'',g:o[0][1]}};
-  const vf=([v,q,say])=>({k:'vf|¿Te lo crees?',q,ok:v?'Verdadero':'Falso',o:['Verdadero','Falso'],say,n:'vf',g:q});
-  return [mas(p),vf(f[0]),mas(p2),vf(f[1])]}
+  const p=rnd(ps),o=[...p].sort((a,b)=>b[2]-a[2]),mas={k:'mas|Dos cifras que no tienen nada que ver',q:'¿Qué número es mayor?',ok:o[0][1],o:shuffle(p.map(x=>x[1])),say:o.map(x=>`${x[1]}: ${n(x[2])}`).join('. ')+'.',data:o.map(x=>[x[1],n(x[2])+' '+x[3]]),unit:'',g:o[0][1]};
+  const [v,q,say]=rnd(EX.vf),vf={k:'vf|¿Te lo crees?',q,ok:v?'Verdadero':'Falso',o:['Verdadero','Falso'],say,n:'vf',g:q};
+  const de=(l,k)=>{const [q,ok,no,say]=rnd(l);return {k,q,ok,o:shuffle([ok,...no]),say,n:k.split('|')[0],g:q}};
+  return shuffle([mas,vf,de(EX.porque,'porque|Busca la explicación'),de(EX.si,'si|Imagínatelo')])}
 // duelos jugados o a medias: {semilla:{v versión, r partida del rival, a la mía [[acierto, décimas]], t cuándo, l dejado, s cuándo empezó la pregunta en curso}}
 const duels=()=>read('D',{}),half=()=>Object.entries(duels()).filter(([,d])=>d.v===VER&&Array.isArray(d.a)&&d.a.length<10).sort((a,b)=>b[1].t-a[1].t)[0];
 const note=left=>{if(duel.vivo){if(duel.t0)apunta(duel.vivo,{i:duel.i,t0:duel.t0});return}const D=duels();D[duel.seed]={v:VER,r:duel.rv,a:duel.a,t:Date.now(),l:left?1:0,s:duel.t0};write('D',Object.fromEntries(Object.entries(D).sort((a,b)=>b[1].t-a[1].t).slice(0,200)))};
