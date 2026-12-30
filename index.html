@@ -92,7 +92,7 @@ dialog h2:focus{outline:0}
 #tell .dim{font-size:16px;line-height:1.35;margin-top:8px}#tell p{font-size:20px;line-height:1.42;margin-top:14px}#tell h3{font-size:21px;line-height:1.15;margin-top:22px}#tell h3+p{margin-top:5px}#tell img{display:block;width:100%;max-height:44vh;object-fit:cover;border-radius:16px;margin-top:16px}#tell small{display:block;font-size:12.5px;line-height:1.3;color:var(--dim);margin-top:6px}#tell small a{color:inherit}
 #tell dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:16px 0 0;font-size:18px}#tell dd{margin:0;font-weight:700;text-align:right}
 #dWhy>#tTop{background:var(--c);color:#fff;padding:20px 22px 22px}#tKick{font-size:15px;font-weight:700;padding-right:50px;margin-bottom:22px}#dWhy #t7{padding-right:0;font-size:32px;text-wrap:balance}#tLead{font-size:17px;line-height:1.35;margin-top:10px}
-#dWhy>div:last-child{padding:4px 22px 16px}#dWhy>#xWhy{background:#0000002e;color:#fff}#xWhy:focus-visible{outline-color:#fff}
+#dWhy>div:last-child{padding:4px 22px 16px}#dWhy>#xWhy{background:#0000002e;color:#fff}#xWhy:focus-visible{outline-color:#fff}#dWhy.todos>#xWhy{display:none}
 #tell section{background:var(--soft);border-radius:18px;padding:16px 18px 18px;margin-top:20px}#tell section h3{margin:0}#tell section p{font-size:18px}
 #okWhy{display:block;width:100%;min-height:54px;margin-top:24px;border-radius:30px;background:var(--c);color:#fff;font-size:18px;font-weight:700}
 #goo2{display:block;width:max-content;margin:6px auto 0;padding:10px 0;font-size:17px}
@@ -115,7 +115,7 @@ main.vivo #score,main:not(.vivo) #mar{display:none}#mar,.sitios,.podio{list-styl
 #dInv{width:min(100% - 28px,420px);height:fit-content;max-height:92vh;margin:auto;border-radius:26px;text-align:center;z-index:9}#dInv::backdrop{background:#000a}#dInv>div{padding:28px 22px 18px}#dInv h2{font-size:27px;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere;margin-bottom:10px}#dInv button:not(.txt){display:block;width:100%;min-height:56px;border-radius:30px;font-size:19px;margin-top:12px}#invNo{background:var(--soft)}#dInv #invNunca{display:block;margin:10px auto 0;font-size:15px;text-align:center}#invCod{border-top:1px solid var(--soft);margin-top:20px;padding-top:16px;font-size:16px}#invCod b{display:block;font-size:36px;letter-spacing:.14em;margin-right:-.14em;user-select:all;-webkit-user-select:all}
 .amigos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}#opts .amigos button{min-height:42px;font-size:16px;padding:6px 16px;border:2px solid currentColor;background:none;border-radius:24px}#opts .amigos button:disabled{border-color:transparent;background:var(--soft);color:var(--dim)}
 .cod{display:flex;gap:8px;margin-top:10px}#dDuel .cod input{flex:1;width:auto;min-height:54px;margin:0;border:0;border-radius:30px;background:var(--soft);text-align:center;font-size:20px;font-weight:700;letter-spacing:.08em;padding:0 14px}#dDuel .cod input::placeholder{letter-spacing:0;font-size:16px;font-weight:500;color:var(--dim);text-transform:none}.cod button{border-radius:30px;padding:0 22px;border:2px solid currentColor;font-weight:700}#dDuel section h3{margin-top:18px}#dDuel section>.solid{width:100%;min-height:58px;border-radius:30px;font-size:19px}#duelMsg:empty{display:none}#duelMsg{background:var(--mid);border-radius:14px;padding:10px 14px;text-align:center}
-#opts .sala{line-height:1.2}#opts .sala b{display:block;font-size:calc(40px*var(--f));letter-spacing:.14em;margin-right:-.14em;line-height:1.1;user-select:all;-webkit-user-select:all}
+#opts .sala{line-height:1.2}#opts .sala b{display:block;font-size:calc(40px*var(--f));letter-spacing:.14em;margin-right:-.14em;line-height:1.1;user-select:all;-webkit-user-select:all}#opts .sala b.ciu{letter-spacing:0;margin:0;font-size:calc(34px*var(--f))}#opts .curio{background:var(--soft);border-radius:16px;padding:10px 14px;line-height:1.3;text-align:left;font-size:calc(16px*var(--f))}
 #nombre{width:100%;min-height:58px;border:0;border-radius:30px;background:var(--soft);text-align:center;font-size:20px;font-weight:700}
 #opts.dosop button{min-height:max(64px,calc(84px*var(--f)))}#dWhy dd{max-width:42vw}
 </style>
@@ -185,10 +185,10 @@ dialog h3.t{font-size:20px;margin:26px 0 8px}
 <dialog id="dWho" aria-labelledby="t6"><div class="bar"><h2 id="t6" tabindex="-1" autofocus></h2><button data-close class="solid">Volver</button></div><div id="who"></div></dialog>
 <dialog id="dDuel" aria-labelledby="t4"><div class="bar"><h2 id="t4" tabindex="-1" autofocus>Duelo</h2><button data-close class="solid">Volver</button></div><div>
 <p>Las mismas diez preguntas para todos, con 15 segundos cada una. Cuanto antes aciertes, más puntos.</p><p id="duelMsg" role="alert"></p><button id="duelGo" class="solid" style="margin-bottom:10px" hidden></button>
-<section id="secVivo"><h3>Todos a la vez, de 2 a 4</h3><button id="duelVivo" class="solid">Crear una partida</button><div class="cod"><input id="codSala" inputmode="numeric" maxlength="7" placeholder="Código de 5 cifras" aria-label="Código de la partida" autocomplete="off"><button id="codIr">Entrar</button></div><button id="duelNom" class="txt dim" style="display:block;margin:0 auto" hidden></button></section>
+<section id="secVivo"><h3>Todos a la vez, de 2 a 4</h3><button id="duelVivo" class="solid">Crear una partida</button><div class="cod"><input id="codSala" maxlength="24" placeholder="¿En qué ciudad?" aria-label="Ciudad de la partida" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="codIr">Entrar</button></div><button id="duelNom" class="txt dim" style="display:block;margin:0 auto" hidden></button></section>
 <h3>Por turnos, de 2</h3><p>Juegas tú primero y tu rival juega después contra tu partida.</p><button id="duelNew" class="solid">Mandar un reto</button>
 <div class="cod"><input id="code" maxlength="600" placeholder="Pega aquí el reto" aria-label="Pega aquí el reto" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="duelIn">Aceptar</button></div></div></dialog>
-<dialog id="dInv" aria-labelledby="tInv"><div><h2 id="tInv" tabindex="-1" autofocus></h2><p>Diez preguntas en directo, todos a la vez.</p><button id="invSi" class="solid">Aceptar</button><button id="invNo">Rechazar</button><div id="invCod" hidden><p>¿Prefieres jugar en la app que tienes en la pantalla de inicio? Ábrela desde su icono, toca Duelo y escribe este código:</p><b></b></div><button id="invNunca" class="txt dim">No quiero recibir más avisos</button></div></dialog>
+<dialog id="dInv" aria-labelledby="tInv"><div><h2 id="tInv" tabindex="-1" autofocus></h2><p>Diez preguntas en directo, todos a la vez.</p><button id="invSi" class="solid">Aceptar</button><button id="invNo">Rechazar</button><div id="invCod" hidden><p>¿Prefieres jugar en la app que tienes en la pantalla de inicio? Ábrela desde su icono, toca Duelo y escribe:</p><b></b></div><button id="invNunca" class="txt dim">No quiero recibir más avisos</button></div></dialog>
 <dialog id="dStats" aria-labelledby="t2"><div class="bar"><h2 id="t2" tabindex="-1" autofocus>Tu progreso</h2><button data-close class="solid">Volver</button></div><div>
 <h3 class="t" style="margin-top:0">Insignias</h3><button id="rank2"></button>
 <div id="nums"></div><div id="map"></div><div id="detail"></div>
@@ -351,14 +351,15 @@ function tell(q){const g=(n,t)=>GL[n+'>'+norm(t)]||GL[norm(t)],o={b:[],lead:''},
   else if(q.n){const p=GL['?'+norm(q.q)],w=p||g(q.n,q.ok);if(!p&&q.say.length-q.ok.length>18)o.b.push([q.ok,/^[,:] /.test(q.say.slice(q.ok.length))&&q.say.startsWith(q.ok)?cap(q.say.slice(q.ok.length+2)):q.say]);if(w)o.b.push([q.ok,w])}
   if(!o.b.some(b=>b[1])&&/^geografia|Informática/.test(q.k))for(const t of e?[e.a,e.x]:[q.ok]){const w=GL['País>'+norm(t)];if(w){o.b.push([cap(String(t)),w]);break}}
   return o.b.length?(o.t=o.b[0][0],o):null}
-const explica=q=>{const o=tell(q),d=$('tell'),el=(t,x,c)=>{const n=document.createElement(t);n.textContent=x;if(c)n.className=c;d.append(n);return n};if(!o)return;d.replaceChildren();$('t7').textContent=o.t;
-  const g=q.k?.split('|')[0];$('dWhy').style.setProperty('--c',COL[g]||'#17171a');$('tKick').textContent=by[g]?.name||'';$('tLead').textContent=o.lead;$('tLead').hidden=!o.lead;
+const explica=(q,todos)=>{const o=tell(q)||(todos?{t:q.ok,b:[],lead:q.say||''}:null),d=$('tell'),el=(t,x,c)=>{const n=document.createElement(t);n.textContent=x;if(c)n.className=c;d.append(n);return n};if(!o)return;d.replaceChildren();$('t7').textContent=o.t;
+  const g=q.k?.split('|')[0];$('dWhy').style.setProperty('--c',COL[g]||'#17171a');$('tKick').textContent=by[g]?.name||'';$('tLead').textContent=o.lead;if(todos){$('tKick').textContent='Habéis fallado todos';if(!o.lead.includes(q.ok)&&o.t!==q.ok)$('tLead').textContent=`La respuesta era: ${q.ok}. ${o.lead}`}$('tLead').hidden=!$('tLead').textContent;$('dWhy').classList.toggle('todos',!!todos);
   if(o.foto){d.append(shot(o.foto,'Foto: '+q.e.x));const c=el('small','Foto: '+o.foto[3]+'. ');const a=document.createElement('a');a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(o.foto[4]);a.target='_blank';a.rel='noopener';a.textContent='Ver original';c.append(a)}
   let was=o.t,box=d;for(const [t,x] of o.b){if(t!==was){box=document.createElement('section');d.append(box);box.append(Object.assign(document.createElement('h3'),{textContent:t}))}was=t;if(x)box.append(Object.assign(document.createElement('p'),{textContent:x}))}
   if(o.data){if(o.unit)el('p',cap(o.unit),'dim');const l=el('dl','');for(const [a,v] of o.data){const x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=v;l.append(x,y)}}
   $('goo2').href=goo(q.g);look();$('dWhy').showModal();$('dWhy').scrollTop=0};
 $('why').onclick=()=>explica(cur);
-$('dWhy').onclick=e=>{if(e.target===$('dWhy'))$('dWhy').close()};$('goo2').onclick=()=>look();
+// si han fallado todos hay que leerla: solo se cierra con «Entendido», que vale también por «Siguiente». Con Escape o «atrás» se vuelve a abrir
+$('dWhy').onclick=e=>{if(e.target===$('dWhy')&&!$('dWhy').matches('.todos'))$('dWhy').close()};$('dWhy').addEventListener('close',()=>{if(sala?.pide&&!sala.fin&&!$('dWhy').open)$('dWhy').showModal()});$('goo2').onclick=()=>look();
 function picture(){const b=$('img'),i=cur.img;b.hidden=!i&&!cur.foto;b.className='';b.replaceChildren();if(!i){if(cur.foto){b.className='foto';b.append(shot(cur.foto,'Foto: '+cur.e.x))}return}
   if(i[0]==='T'){const p=document.createElement('p');p.textContent=i.slice(1);b.append(p);return}
   const d=IMG[i];if(d[0]==='<'){const m=new Image();m.alt='Bandera que hay que reconocer';m.src='data:image/svg+xml,'+encodeURIComponent(d);b.append(m);return}
@@ -462,8 +463,14 @@ const FB='https://infinitas-duelos-default-rtdb.europe-west1.firebasedatabase.ap
 let sala=null; // {id, yo, d: datos, es, off: reloj del servidor menos el mío, t: temporizador, sig: cuándo se pasa, v: novedades, ini: cuándo salió la pregunta, nov: última novedad, fin}
 const fb=(p,o,raiz='g')=>fetch(`${FB}/${raiz}/${p}.json`,{...o,signal:AbortSignal.timeout?.(8000)});
 const pon1=(p,v)=>fb(p,{method:'PUT',body:JSON.stringify(v)});
-// el código de 5 cifras sirve para entrar desde la app: en iPhone los enlaces se abren siempre en Safari. La sala sale del código
-const cifras=n=>String(n%1e5).padStart(5,'0'),nuevoCod=()=>cifras(crypto.getRandomValues(new Uint32Array(1))[0]),otroCod=id=>cifras(mix(id+'revancha'));
+// el código sirve para entrar desde la app: en iPhone los enlaces se abren siempre en Safari. La sala sale del código.
+// El código es una ciudad de ciudades.json: por dentro, su número de orden con 5 cifras. Por eso solo se pueden añadir ciudades al final
+let CIU=[];const cifras=n=>String(n%1e5).padStart(5,'0'),azar=()=>crypto.getRandomValues(new Uint32Array(1))[0],nuevoCod=()=>cifras(CIU.length?azar()%CIU.length:1e3+azar()%99e3);
+const ciudad=c=>/^\d{5}$/.test(c)?CIU[+c]:undefined,nomCod=c=>ciudad(c)?.[0]||c,letras=t=>String(t).normalize('NFD').toLowerCase().replace(/[^a-z]/g,'');
+const deCod=t=>{const n=t.replace(/\D/g,''),l=letras(t);if(!l)return n.length===5?n:'';const i=CIU.findIndex(x=>letras(x[0])===l);return i<0?'':cifras(i)};
+// revancha: otra ciudad, la misma para todos; y si ya la usa otra gente, un número
+const otroCod=s=>{const h=mix(s.id+s.r+'revancha'),n=CIU.length;return [...(n>1?[cifras(ciudad(s.cod)?(+s.cod+1+h%(n-1))%n:h%n)]:[]),cifras(1e3+h%99e3)]};
+const nuestra=(s,d)=>Object.values(s.d?.b||{}).includes(d?.b?.a)||todos(s).some(k=>nom(s,k)===d?.j?.a);
 const idDe=c=>/^\d{5}$/.test(c)?Array.from({length:10},(_,i)=>String.fromCharCode(97+mix(c+'sala'+i)%26)).join(''):c;
 const iphone=()=>window.INFINITAS_WEB&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)&&!navigator.standalone;
 // una respuesta no se puede perder: se insiste hasta que llega (401: ya estaba o la sala ya no existe)
@@ -472,13 +479,14 @@ async function fijo(s,p,v){for(let i=0;i<60&&(sala===s||i<4);i++){try{const r=aw
 async function marca(s,p){const a=Date.now(),r=await pon1(s.id+'/'+p,YA);if(!r.ok)return 0;const t=await r.json();s.off=t-(a+Date.now())/2;return t}
 const borra=async id=>{try{return (await fb(id,{method:'DELETE'})).ok}catch{return false}};
 // salas propias que se quedaron a medias: pasadas dos horas se borran. V es de los duelos de dos de la versión anterior
-function limpia(){for(const [k,raiz] of [['V','r'],['V2','g']]){const l=read(k,{}),v=obj(l)?l:{};for(const [id,x] of Object.entries(v))if(!(Date.now()-x.t<72e5)){fb(id,{method:'DELETE'},raiz).then(r=>{if(r.status<500){const n=read(k,{});delete n[id];write(k,n)}}).catch(()=>{})}}}
-const apunta=(s,m)=>{const v=read('V2',{});if(m)v[s.id]={t:v[s.id]?.t||Date.now(),yo:s.yo,c:s.cod,...m};else delete v[s.id];write('V2',v)};
+function limpia(){for(const [k,raiz] of [['V','r'],['V2','g']]){const l=read(k,{}),v=obj(l)?l:{};for(const [id,x] of Object.entries(v))if(!(Date.now()-x.t<72e5)){(x.r?fb(id,{},raiz).then(r=>r.json()).then(d=>d?.t===x.r?fb(id,{method:'DELETE'},raiz):{status:200}):fb(id,{method:'DELETE'},raiz)).then(r=>{if(r.status<500){const n=read(k,{});delete n[id];write(k,n)}}).catch(()=>{})}}}
+// la misma ciudad vuelve a salir otro día: r, la hora en que se creó la sala, dice si es la misma partida
+const apunta=(s,m)=>{const v=read('V2',{}),x=v[s.id];if(m)v[s.id]={t:x&&x.r===s.r&&x.t||Date.now(),yo:s.yo,c:s.cod,r:s.r,...m};else if(!x||x.r===s.r)delete v[s.id];write('V2',v)};
 const amedias=()=>Object.entries(read('V2',{})).filter(([,x])=>!x.ido&&Date.now()-x.t<72e5).sort((a,b)=>b[1].t-a[1].t)[0];
 const RED='No se puede conectar ahora mismo. Mira si tienes internet o juega un reto normal, que no lo necesita.';
 function cierra(){if(!sala)return;sala.es?.close();clearInterval(sala.t);sala=null}
-function abre(s){cierra();sala=s;s.v=0;s.ini=s.nov=Date.now();escucha();s.t=setInterval(()=>sala===s&&pulso(),200);apunta(s,{})}
-function escucha(){const s=sala;if(!s||s.borrada)return;s.es?.close();const es=s.es=new EventSource(`${FB}/g/${s.id}.json`),f=m=>e=>{if(sala!==s||s.es!==es)return;const {path,data}=JSON.parse(e.data),k=path.split('/').filter(Boolean);
+function abre(s){cierra();sala=s;s.r=s.d?.t;s.v=0;s.ini=s.nov=Date.now();escucha();s.t=setInterval(()=>sala===s&&pulso(),200);apunta(s,{})}
+function escucha(){const s=sala;if(!s||s.borrada)return;s.es?.close();const es=s.es=new EventSource(`${FB}/g/${s.id}.json`),f=m=>e=>{if(sala!==s||s.es!==es)return;let {path,data}=JSON.parse(e.data);const k=path.split('/').filter(Boolean);if(!k.length&&!m&&data&&s.r&&data.t!==s.r){if(s.fin)return;data=null}
     if(!k.length&&!m){if(data||!s.d?.g)s.d=data}else{s.d=s.d||{};let o=s.d;const in_=(o,k,v)=>{for(const x of k.slice(0,-1))o=o[x]=obj(o[x])?o[x]:{};if(v===null)delete o[k.at(-1)];else o[k.at(-1)]=v};if(m)for(const [a,v] of Object.entries(data))in_(o,[...k,...a.split('/')],v);else in_(o,k,data)}
     s.v++;s.nov=Date.now();pulso()};es.addEventListener('put',f(false));es.addEventListener('patch',f(true))}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sala)escucha()});addEventListener('online',()=>sala&&escucha());
@@ -507,23 +515,24 @@ function avisar(s){if(!s.cod)return [];const den=Object.values(s.d.b||{}),l=Obje
 let invita2=null;const vistas=new Set();
 async function invitacion(cod,aviso){const id=idDe(cod);let d;try{const r=await fb(id);if(!r.ok)throw 0;d=await r.json()}catch{return aviso?0:say2(RED)}
   if(!d||d.g||d.t<Date.now()-72e5){if(aviso)quita(buzon(),cod);return}
-  if($('dInv').open||sala&&!sala.fin)return;vistas.add(cod);invita2=cod;$('tInv').textContent=`${d.j?.a||'Un amigo'} te ha invitado a una partida`;$('invNunca').hidden=!aviso;$('invCod').hidden=!(iphone()&&!aviso&&id!==cod);$('invCod').lastChild.textContent=cod;$('dInv').showModal()}
+  if($('dInv').open||sala&&!sala.fin)return;invita2=cod;$('tInv').textContent=`${d.j?.a||'Un amigo'} te ha invitado a una partida`;$('invNunca').hidden=!aviso;$('invCod').hidden=!(iphone()&&!aviso&&id!==cod);$('invCod').lastChild.textContent=nomCod(cod);$('dInv').showModal()}
 const pasa=()=>{for(const x of document.querySelectorAll('dialog[open]'))x.close();if(!$('hall').hidden){enter();fit()}};
 const sinHash=()=>{if(location.hash)history.replaceState(null,'',location.pathname)}; // hasta que contesta se deja, por si la página se recarga
 $('invSi').onclick=()=>{sinHash();const c=invita2;quita(buzon(),c);pasa();conNombre(()=>entra(c))};
 $('invNo').onclick=()=>{sinHash();$('go').textContent='Comenzar';const c=invita2;$('dInv').close();quita(buzon(),c);pon1(`${idDe(c)}/z/${buzon()}`,true).catch(()=>{})};
 $('invNunca').onclick=()=>{quita(buzon(),invita2);write('B','');write('A',{});$('dInv').close()};
-async function mira(){if(document.hidden||!Object.keys(amigos()).length||duel||sala&&!sala.fin||$('dInv').open)return;try{const l=await(await fb(buzon(),{},'i')).json();for(const c of Object.keys(l||{}))if(/^\d{5}$/.test(c)&&!vistas.has(c)){await invitacion(c,true);break}}catch{}}
+async function mira(){if(document.hidden||!Object.keys(amigos()).length||duel||sala&&!sala.fin||$('dInv').open)return;try{const l=await(await fb(buzon(),{},'i')).json();for(const c of Object.keys(l||{}))if(/^\d{5}$/.test(c)&&!vistas.has(c+l[c]?.t)){vistas.add(c+l[c]?.t);await invitacion(c,true);break}}catch{}}
 if(window.INFINITAS_WEB){setInterval(mira,6000);setTimeout(mira,1500);document.addEventListener('visibilitychange',mira)}
 const conNombre=f=>yoSoy()?f():pideNombre(f);
 const directo1=()=>directo();
-async function directo(cod=nuevoCod(),re,van=0){ // abre una sala; si ya existe (otra partida que ha abierto otro), entra en ella
+async function directo(cod=nuevoCod(),re,van=0){ // re: [sala anterior, códigos que quedan]
+  // abre una sala; si ya existe (otra partida que ha abierto otro), entra en ella
   await imgs;const id=idDe(cod),seed=Array.from({length:4},()=>rnd([...AZ])).join(''),a=Date.now();
   try{const r=await pon1(id,{s:seed+VER,t:YA,j:{a:yoSoy()}});if(r.ok){const d=await r.json();return entraYa({id,cod,yo:'a',d,off:d.t-(a+Date.now())/2})}
-    if(re)return entra(cod);if(r.status===401&&van<4)return directo(undefined,false,van+1);say2(RED)}catch{say2(RED)}if(!cur)show()}
+    if(re){const d=await(await fb(id)).json();return nuestra(re[0],d)||!re[1].length?entra(cod):directo(re[1][0],[re[0],re[1].slice(1)])}if(r.status===401&&van<12)return directo(undefined,false,van+1);say2(RED)}catch{say2(RED)}if(!cur)show()}
 function entraYa(s){duel=rev=null;if($('dDuel').open)$('dDuel').close();abre(s);fijo(s,'b/'+s.yo,buzon());espera()}
-async function entra(cod){const id=idDe(cod),num=id!==cod;await imgs;const no=t=>{if(!cur)show();say2(t)};try{const r=await fb(id);if(!r.ok)throw 0;const d=await r.json(),mia=read('V2',{})[id];
-    if(!d||!mia&&d.t<Date.now()-72e5){if(d)borra(id);return no(num?`No hay ninguna partida con el código ${cod}. Míralo bien o pide que creen otra.`:'Esa partida ya ha terminado o la han cancelado.')}
+async function entra(cod){const id=idDe(cod),num=id!==cod;await imgs;const no=t=>{if(!cur)show();say2(t)};try{const r=await fb(id);if(!r.ok)throw 0;const d=await r.json(),vieja=read('V2',{})[id],mia=vieja&&(!vieja.r||vieja.r===d?.t)?vieja:undefined;
+    if(!d||!mia&&d.t<Date.now()-72e5){if(d)borra(id);return no(num?`No hay ninguna partida abierta en ${nomCod(cod)}. Míralo bien o pide que creen otra.`:'Esa partida ya ha terminado o la han cancelado.')}
     if(d.s?.[4]!==VER)return no('Tenéis versiones distintas de Infinitas. Cerrad y abrid la app todos, y empezad una partida nueva.');
     const s={id,cod:num?cod:mia?.c,yo:d.j?.[mia?.yo]?mia.yo:'',d,off:0};
     if(!s.yo){if(d.g)return no('Esa partida ya ha empezado sin ti. Diles que te esperen para la siguiente.');
@@ -539,11 +548,12 @@ const sal=()=>{const s=sala;if(!s)return;retira(s);const g=s.d?.g,ido=()=>fijo(s
 function pinta(f,t,...b){const s=sala;if(s.fase===f)return;s.fase=f;$('q').textContent=t;$('opts').replaceChildren(...b,btn(s.yo==='a'&&!s.d?.g?'Cancelar la partida':'Salir de la partida',()=>{sal();show()}));score();fit()}
 // los cuatro sitios de la sala, con quién ha entrado ya
 function sitios(s){const u=document.createElement('ul');u.className='sitios';u.append(...LET.map(k=>{const l=document.createElement('li'),n=s.d.j?.[k];l.className=n?'ya':'';l.textContent=n?n+(k===s.yo?' (tú)':''):'Sitio libre';return l}));return u}
-const elCodigo=s=>{const p=document.createElement('p');p.className='sala';p.innerHTML=`Código de la partida<b>${esc(s.cod)}</b>`;return p};
+const elCodigo=s=>{const p=document.createElement('p');p.className='sala';p.innerHTML=`Código de la partida<b${ciudad(s.cod)?' class="ciu"':''}>${esc(nomCod(s.cod))}</b>`;return p};
+const curio=s=>{const c=ciudad(s.cod);if(!c)return [];const p=document.createElement('p');p.className='curio';p.innerHTML=`<b>${esc(c[1])}</b> ${esc(c[2])}`;return [p]};
 function vestibulo(s){const l=todos(s),n=l.length,mio=s.yo==='a',f='sala'+JSON.stringify([s.d.j,s.d.b,s.d.z]);if(s.fase===f)return;$('say').textContent='';
-  if(!mio)return pinta(f,n>3?'Ya estáis los cuatro':`Estás dentro. Ya sois ${n}`,...(s.cod&&n<4?[elCodigo(s)]:[]),sitios(s),parrafo(`Empieza cuando ${nom(s,'a')} le dé a Comenzar.`));
+  if(!mio)return pinta(f,n>3?'Ya estáis los cuatro':`Estás dentro. Ya sois ${n}`,...(s.cod&&n<4?[elCodigo(s)]:[]),sitios(s),...curio(s),parrafo(`Empieza cuando ${nom(s,'a')} le dé a Comenzar.`));
   const inv=invita(s),go=btn(`Comenzar los ${['','','dos','tres','cuatro'][n]}`,()=>{go.disabled=true;go.textContent='Comenzando…';marca(s,'g').catch(()=>0).then(t=>{if(!t&&sala===s&&!s.d?.g){go.disabled=false;go.textContent='No hay conexión: probar otra vez'}})});go.className='solid';if(n>1)inv.className='';
-  pinta(f,n>3?'¡Ya estáis los cuatro!':n>1?`Ya estáis ${n===2?'dos':'tres'}`:'Invita a tus amigos',...(s.cod&&n<4?[elCodigo(s)]:[]),sitios(s),...(n>1?[]:[parrafo('Manda la invitación o diles el código, que se escribe en Duelo. Cuando estéis todos, tú das la salida.')]),...(n>1?[go]:[]),...(n<4?[...avisar(s),inv]:[]))}
+  pinta(f,n>3?'¡Ya estáis los cuatro!':n>1?`Ya estáis ${n===2?'dos':'tres'}`:'Invita a tus amigos',...(s.cod&&n<4?[elCodigo(s)]:[]),sitios(s),...curio(s),...(n>1?[]:[parrafo(`Manda la invitación o diles ${ciudad(s.cod)?'la ciudad':'el código'}, que se escribe en Duelo.`)]),...(n>1?[go]:[]),...(n<4?[...avisar(s),inv]:[]))}
 // se llama cinco veces por segundo y con cada novedad: decide en qué punto está la partida
 function pulso(){const s=sala;if(!s)return;const d=s.d;if(s.fin)return podio(s);
   if(!d?.j?.[s.yo])return cancelada();
@@ -558,11 +568,11 @@ function pulso(){const s=sala;if(!s)return;const d=s.d;if(s.fin)return podio(s);
 function ronda(s){if(dentro(s).length<2)return finDirecto();if(duel.t0)s.ini=duel.t0;
   // si los demás van por delante (móvil bloqueado o sin red), se pierden las que faltan y se sigue con ellos
   const top=Math.max(...dentro(s).filter(k=>k!==s.yo).map(k=>lee(s,k).findLastIndex(Boolean)));
-  if(top>duel.i){while(duel.i<top){duel.a.push([0,SEG]);fijo(s,`p/${s.yo}/q${duel.i}`,SEG);duel.i++}duel.t0=s.sig=0;s.paso=true;for(const x of ['dWhy','dBooks'])if($(x).open)$(x).close();return show()}
-  if(s.visto!==s.v){s.visto=s.v;if(cur)clock()}if(!answered)return;const i=duel.i-1,t=Date.now(),sigue=()=>{s.sig=0;s.paso=true;for(const x of ['dWhy','dBooks'])if($(x).open)$(x).close();show()};
+  if(top>duel.i){while(duel.i<top){duel.a.push([0,SEG]);fijo(s,`p/${s.yo}/q${duel.i}`,SEG);duel.i++}duel.t0=s.sig=0;s.paso=true;s.pide=false;for(const x of ['dWhy','dBooks'])if($(x).open)$(x).close();return show()}
+  if(s.visto!==s.v){s.visto=s.v;if(cur)clock()}if(!answered)return;const i=duel.i-1,t=Date.now(),sigue=()=>{s.sig=0;s.paso=true;s.pide=false;for(const x of ['dWhy','dBooks'])if($(x).open)$(x).close();show()};
   if(!s.sig){if(faltan(s,i).length&&!(t>s.ini+SEG*100+5000&&t>s.nov+5000))return;s.sig=t+VER_RESP}
-  if(t<s.sig)return;if(i>8)return sigue();if(s.rank===i&&!lentos(s,i).length)return sigue();
-  if(s.rank===i&&!s.harto&&t>Math.max(s.desde,s.nov)+PACIENCIA){s.harto=true;s.rv=-1}
+  if(t<s.sig)return;if(i>8){if(s.obliga!==9&&fallan(s,9)){s.obliga=9;s.pide=true;explica(duel.qs[9],true)}return s.obliga===9&&s.leida!==9?undefined:sigue()}if(s.rank===i&&!lentos(s,i).length)return sigue();
+  if(s.rank===i&&!s.harto&&t>Math.max(s.desde,s.nov)+PACIENCIA*(s.obliga===i?2:1)){s.harto=true;s.rv=-1}
   if(s.rank!==i||s.rv!==s.v)ranking(s,i)}
 // clasificación hasta la pregunta i: quien se ha ido queda al final, y con los mismos puntos se comparte puesto
 function orden(s,i=9){const l=todos(s).map(k=>{const p=partida(s,k);return {k,p,n:total(p.slice(0,i+1)),ido:!!s.d.x?.[k]}}).sort((a,b)=>a.ido-b.ido||b.n-a.n);for(const x of l)x.puesto=1+l.filter(y=>y.ido<x.ido||y.ido===x.ido&&y.n>x.n).length;return l}
@@ -571,6 +581,8 @@ const filas=(s,l,nota,mas=()=>'')=>l.map(x=>`<li class="${x.k===s.yo?'yo':''}"><
 const VER_RESP=3000,PACIENCIA=20000,lista=l=>l.length>1?l.slice(0,-1).join(', ')+' y '+l.at(-1):l[0];
 const lentos=(s,i)=>dentro(s).filter(k=>partida(s,k)[i]&&!(s.d.n?.[k]>i));
 function listo(s,k,i){s.d.n={...s.d.n,[k]:i+1};s.v++;fijo(s,'n/'+k,i+1)}
+const fallan=(s,i)=>dentro(s).every(k=>{const x=partida(s,k)[i];return x&&!x[0]});
+function entendido(){const s=sala;if(!s||s.fin)return;s.pide=false;s.leida=s.obliga;if(s.obliga<9&&duel)listo(s,s.yo,s.obliga);pulso()}
 function ranking(s,i){const nueva=s.rank!==i,q=duel.qs[i];if(nueva){s.rank=i;s.desde=Date.now();s.harto=false;calm=Date.now()+450;for(const x of ['dWhy','dBooks'])if($(x).open)$(x).close()}s.rv=s.v;clearInterval(tic);
   const l=orden(s,i),yo=l.find(x=>x.k===s.yo),e=document.createElement('ol'),quien=lentos(s,i),mio=!quien.includes(s.yo),n=quien.map(k=>nom(s,k));e.className='podio';
   scene(`Pregunta ${i+1} de 10`,yo.puesto>1?`Vas en ${yo.puesto}.º lugar`:l.filter(x=>x.puesto===1).length>1?'Vais empatados en cabeza':'¡Vas en cabeza!',[]);$('img').hidden=true;document.querySelector('main').classList.add('vivo','entre');$('opts').className='';
@@ -579,25 +591,25 @@ function ranking(s,i){const nueva=s.rank!==i,q=duel.qs[i];if(nueva){s.rank=i;s.d
   const exp=tell(q)?[btn('Explícamelo',()=>explica(q))]:[];
   // si alguien se queda parado, quien ya está listo puede seguir sin esperarle
   const sin=mio&&s.harto?[btn('Seguir sin esperar más',()=>{for(const k of lentos(s,i))listo(s,k,i);pulso()})]:[];
-  $('opts').replaceChildren(parrafo('Respuesta: '+q.ok),e,sig,...exp,...sin,btn('Dejar la partida',()=>{sal();show()}));$('opts').lastChild.className='txt dim';fit()}
+  $('opts').replaceChildren(parrafo('Respuesta: '+q.ok),e,sig,...exp,...sin,btn('Dejar la partida',()=>{sal();show()}));$('opts').lastChild.className='txt dim';fit();if(nueva&&!mio&&fallan(s,i)){s.obliga=i;s.pide=true;explica(q,true)}}
 function cancelada(){const s=sala;clearInterval(tic);duel=null;apunta(s);cierra();scene('Partida en directo','La han cancelado',[]);$('img').hidden=true;$('opts').className='';
   const a=btn('Seguir jugando',show);a.className='solid';$('opts').replaceChildren(parrafo('Quien creó la partida la ha cancelado.'),a);score();fit()}
-function invita(s){const link=location.href.split('#')[0]+'#sala='+(s.cod||s.id),text=`${nom(s,'a')} te invita a una partida en directo de Infinitas. Entra ahora: ${link}`+(s.cod?`\nSi tienes la app en el móvil, ábrela, toca Duelo y escribe el código ${s.cod}`:'');
+function invita(s){const link=location.href.split('#')[0]+'#sala='+(s.cod||s.id),text=`${nom(s,'a')} te invita a una partida en directo de Infinitas. Entra ahora: ${link}`+(s.cod?`\nSi tienes la app en el móvil, ábrela, toca Duelo y escribe: ${nomCod(s.cod)}`:'');
   const b=btn(todos(s).length>1?'Invitar a alguien más':'Enviar la invitación',async()=>{try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e.name==='AbortError')return}
     try{await navigator.clipboard.writeText(text);b.textContent='Copiada: pégala en un mensaje'}catch{const t=document.createElement('textarea');t.rows=4;t.readOnly=true;t.value=text;t.setAttribute('aria-label','Invitación para copiar');b.replaceWith(t);t.select()}});b.className='solid';return b}
 // clasificación final. Se rehace si llega tarde alguna respuesta
 function podio(s){if(s.visto===s.v||!s.lista?.isConnected)return;s.visto=s.v;const l=orden(s),p=l.find(x=>x.k===s.yo).puesto,ok=l=>l.filter(x=>x?.[0]).length;
   $('q').textContent=l.filter(x=>!x.ido).length<2?'Se han ido los demás':p===1?l.filter(x=>x.puesto===1).length>1?'¡Empate en cabeza!':'¡Has ganado!':`Has quedado en ${p}.º lugar`;
   s.lista.innerHTML=filas(s,l,({p})=>`${ok(p)} acierto${ok(p)===1?'':'s'}`);fit()}
-function finDirecto(){const s=sala,m=duel?.a||[];s.mias=m;s.fin=1;s.visto=-1;apunta(s,{ido:1});clearInterval(tic);cuenta('duelo acabado');duel=null;
-  scene('Partida en directo','',m.map(x=>x[0]));if(!m.length)$('img').hidden=true;$('opts').className='';const id2=otroCod(s.id);
-  s.lista=document.createElement('ol');s.lista.className='podio';const re=btn('Otra partida',()=>{re.disabled=true;cierra();directo(id2,true)}),q=btn('Seguir jugando',()=>{cierra();show()});re.className='solid';$('opts').replaceChildren(s.lista,re,q);podio(s);score();fit();
+function finDirecto(){const s=sala,m=duel?.a||[];s.mias=m;s.fin=1;if($('dWhy').open)$('dWhy').close();s.visto=-1;apunta(s,{ido:1});clearInterval(tic);cuenta('duelo acabado');duel=null;
+  scene('Partida en directo','',m.map(x=>x[0]));if(!m.length)$('img').hidden=true;$('opts').className='';const cods=otroCod(s);
+  s.lista=document.createElement('ol');s.lista.className='podio';const re=btn('Otra partida',()=>{re.disabled=true;cierra();directo(cods[0],[s,cods.slice(1)])}),q=btn('Seguir jugando',()=>{cierra();show()});re.className='solid';$('opts').replaceChildren(s.lista,re,q);podio(s);score();fit();
   // cada uno avisa de que ha acabado; el último borra la sala. Después se queda atento por si alguien abre otra partida
   fijo(s,'f/'+s.yo,true);let n2=0;const t=setInterval(async()=>{if(sala!==s||++n2>300)return clearInterval(t);
     if(!s.borrada&&dentro(s).every(k=>s.d.f?.[k])){s.borrada=1;s.es?.close();await borra(s.id);apunta(s)}
-    if(n2%3===0&&!document.hidden)try{const d=await(await fb(idDe(id2))).json();if(sala===s&&!re.disabled)re.textContent=d?.j?.a&&!d.g?`Entrar en la partida de ${d.j.a}`:'Otra partida'}catch{}},1000)}
+    if(n2%3===0&&!document.hidden)try{let d;for(const c of cods){d=await(await fb(idDe(c))).json();if(!d||nuestra(s,d))break;d=null}if(sala===s&&!re.disabled)re.textContent=d?.j?.a&&!d.g?`Entrar en la partida de ${d.j.a}`:'Otra partida'}catch{}},1000)}
 
-$('secVivo').hidden=!window.INFINITAS_WEB;$('codIr').onclick=()=>{const t=$('codSala').value,c=t.replace(/\D/g,'');if(c.length!==5)return say2('El código tiene 5 cifras. Lo ve en su pantalla quien ha creado la partida.');$('codSala').value='';conNombre(()=>entra(c))};$('codSala').onkeydown=e=>{if(e.key==='Enter')$('codIr').click()};$('duelVivo').onclick=()=>conNombre(directo1);$('duelNom').onclick=()=>pideNombre(()=>{show();$('bDuel').onclick()});
+$('secVivo').hidden=!window.INFINITAS_WEB;$('codIr').onclick=()=>{const c=deCod($('codSala').value);if(!c)return say2('Escribe la ciudad que ve en su pantalla quien ha creado la partida.');$('codSala').value='';conNombre(()=>entra(c))};$('codSala').onkeydown=e=>{if(e.key==='Enter')$('codIr').click()};$('duelVivo').onclick=()=>conNombre(directo1);$('duelNom').onclick=()=>pideNombre(()=>{show();$('bDuel').onclick()});
 $('bDuel').onclick=(_,t='')=>{if(!BANK.length)return;$('codIr').disabled=$('duelVivo').disabled=$('duelNew').disabled=$('duelIn').disabled=!!sala&&!sala.fin;$('duelMsg').textContent=t;const yo=yoSoy();$('duelNom').hidden=!window.INFINITAS_WEB||!yo||!!sala&&!sala.fin;$('duelNom').textContent=`En directo te llamas ${yo}. Cambiar`;const h=half();$('duelGo').hidden=!h||!!duel||!!sala&&!sala.fin;if(h){$('duelGo').textContent=`Seguir el duelo: vas por la ${h[1].a.length+1} de 10`;$('duelGo').onclick=()=>startDuel({seed:h[0]})}$('dDuel').showModal();$('dDuel').scrollTop=0};
 $('duelNew').onclick=newDuel;
 $('duelIn').onclick=()=>{const v=/sala=([a-z]{10}|\d{5})\b/.exec($('code').value)||/^\s*(\d{5})\s*$/.exec($('code').value);if(v&&window.INFINITAS_WEB)return conNombre(()=>entra(v[1]));if(/directo=[a-z]{10}\b/.test($('code').value))return say2(VIEJA);const d=decode($('code').value);if(d)startDuel(d);else $('duelMsg').textContent='Ese código no es correcto. Copia el mensaje entero del reto y pégalo aquí.'};
@@ -715,7 +727,7 @@ function books(k,play){const s=subs[k];$('bPlay').hidden=!play;$('bPlay').onclic
   $('books').innerHTML=s.b.map(([a,t,why],i)=>{const [bg,fg]=INKS[(c+i*3)%INKS.length];return `<article class="book"><div class="cover" style="background:${bg};color:${fg};--p1:${fg};--p2:${bg}" aria-hidden="true"><b style="font-size:${t.length>44?12:t.length>26?14:17}px">${esc(t)}</b>${svg(by[s.g])}<small>${esc(a)}</small></div><div><h3>${esc(t)}</h3><p>${esc(a)}</p><p class="dim">${esc(why)}.</p><a target="_blank" rel="noopener" href="${esc(goo('libro '+t+' '+a))}">Ver el libro</a></div></article>`}).join('');
   $('dBooks').showModal();$('dBooks').scrollTop=0}
 $('bBooks').onclick=()=>books(cur.k);
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());$('okWhy').onclick=()=>{const t=$('dWhy').matches('.todos');if(t&&sala)sala.pide=false;$('dWhy').close();if(t)entendido()};
 // Contador anónimo, solo en la web publicada: sin cookies ni identificadores. Los avisos van a un formulario privado de Google
 const CONTADOR='https://docs.google.com/forms/d/e/1FAIpQLSevo2JMx86GfUM77Fo2D9keyyga2kWu_eMxurQHcxRg0gsqxg/formResponse';let porMateria={};
 function cuenta(t){if(location.hostname!=='jesusstiago.github.io'||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
@@ -729,7 +741,8 @@ $('dFav').addEventListener('close',()=>calm=Date.now()+450);
 $('go').onclick=()=>{enter();fit();calm=Date.now()+450;if(BANK.length&&!S.n&&!S.off.length&&!duel)$('dFav').showModal()};
 addEventListener('keydown',e=>{if(!$('hall').hidden||document.querySelector('dialog[open]')||!cur||answered)return;$('opts').children[+e.key-1]?.click()});
 
-Promise.all([Promise.all(['banco','duelos'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw 0;return r.text()}))).then(([t,x])=>{VER=AZ[mix('3'+t.trim()+x.trim())%22];EX=JSON.parse(x);return JSON.parse(t)}),...['glosario','fotos'].map(f=>fetch(f+'.json').then(r=>r.json()).catch(()=>({})))]).then(([j,gl,ph])=>{GL=gl;PH=Object.fromEntries(Object.entries(ph).map(([k,v])=>[norm(k),v]));
+const ciudades=window.INFINITAS_WEB?fetch('ciudades.json').then(r=>r.json()).then(j=>{CIU=j}).catch(()=>{}):0;
+Promise.all([Promise.all(['banco','duelos'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw 0;return r.text()}))).then(([t,x])=>{VER=AZ[mix('3'+t.trim()+x.trim())%22];EX=JSON.parse(x);return JSON.parse(t)}),ciudades,...['glosario','fotos'].map(f=>fetch(f+'.json').then(r=>r.json()).catch(()=>({})))]).then(([j,,gl,ph])=>{GL=gl;PH=Object.fromEntries(Object.entries(ph).map(([k,v])=>[norm(k),v]));
   BANK=j;for(const s of BANK){s.qs=s.p.flatMap((p,i)=>expand(p,key(s)).map(q=>({...q,i})));subs[key(s)]=s}
   imgs=fetch('imagenes.json').then(r=>r.json()).then(a=>{IMG=Object.fromEntries(a)}).catch(()=>{});
   fetch('niveles.json').then(r=>r.json()).then(j=>{LV=j;rank()}).catch(()=>{});
