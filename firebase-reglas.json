@@ -103,6 +103,12 @@
             ".validate": "($k == 'a' || $k == 'b' || $k == 'c' || $k == 'd') && newData.isString() && newData.val().matches(/^[a-z]{16}$/)"
           }
         },
+        "e": {
+          "$k": {
+            ".write": "root.child('g').child($id).hasChild('t') && !root.child('g').child($id).hasChild('g')",
+            ".validate": "($k == 'a' || $k == 'b' || $k == 'c' || $k == 'd') && newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]+$/) && newData.val().length <= 4000"
+          }
+        },
         "z": {
           "$b": {
             ".write": "root.child('g').child($id).hasChild('t') && !root.child('g').child($id).hasChild('g')",
