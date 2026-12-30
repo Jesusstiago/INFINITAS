@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "r": {
+      "$id": {
+        ".read": true,
+        ".write": "(!data.exists() && newData.exists() && !newData.hasChild('b') && !newData.hasChild('g') && !newData.hasChild('p') && !newData.hasChild('f') && !newData.hasChild('x')) || (data.exists() && !newData.exists() && (!data.hasChild('b') || data.hasChild('x') || (data.hasChild('f/a') && data.hasChild('f/b')) || data.child('t').val() < now - 7200000))",
+        ".validate": "$id.matches(/^[a-z]{10}$/) && newData.hasChildren(['s', 't'])",
+        "s": { ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{5}$/)" },
+        "t": { ".validate": "newData.val() == now" },
+        "b": { ".write": "!data.exists() && data.parent().hasChild('t')", ".validate": "newData.val() == now" },
+        "g": { ".write": "!data.exists() && data.parent().hasChild('b')", ".validate": "newData.val() == now" },
+        "x": { ".write": "!data.exists() && data.parent().hasChild('t')", ".validate": "newData.val() == 'a' || newData.val() == 'b'" },
+        "p": {
+          "$j": {
+            ".validate": "$j == 'a' || $j == 'b'",
+            "$i": {
+              ".write": "!data.exists() && root.child('r').child($id).hasChild('g')",
+              ".validate": "$i.matches(/^q[0-9]$/) && newData.isNumber() && newData.val() >= 0 && newData.val() < 302 && newData.val() % 1 == 0"
+            }
+          }
+        },
+        "f": { "$j": { ".write": "root.child('r').child($id).hasChild('g')", ".validate": "($j == 'a' || $j == 'b') && newData.val() == true" } },
+        "$otro": { ".validate": false }
+      }
+    }
+  }
+}

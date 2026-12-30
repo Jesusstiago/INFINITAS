@@ -170,7 +170,7 @@ dialog h3.t{font-size:20px;margin:26px 0 8px}
 <dialog id="dRank" aria-labelledby="t5"><div class="bar"><h2 id="t5" tabindex="-1" autofocus>Insignias</h2><button data-close class="solid">Volver</button></div><div><p id="lvp"></p><div id="lv"></div><p class="dim" style="font-size:14px;margin-top:28px">Figuras de la portada: <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, licencia <a href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener">CC BY 3.0</a>, recoloreados.</p></div></dialog>
 <dialog id="dWho" aria-labelledby="t6"><div class="bar"><h2 id="t6" tabindex="-1" autofocus></h2><button data-close class="solid">Volver</button></div><div id="who"></div></dialog>
 <dialog id="dDuel" aria-labelledby="t4"><div class="bar"><h2 id="t4" tabindex="-1" autofocus>Duelo</h2><button data-close class="solid">Volver</button></div><div>
-<p>Las mismas diez preguntas para los dos, con 15 segundos cada una. Cuanto antes aciertes, más puntos. Juega tú primero y manda el reto: tu rival jugará contra tu partida, viendo cuándo contestaste a cada una.</p><button id="duelGo" class="solid" style="margin-bottom:10px" hidden></button><button id="duelNew" class="solid">Empezar un duelo</button>
+<p>Las mismas diez preguntas para los dos, con 15 segundos cada una. Cuanto antes aciertes, más puntos. Si mandas un reto, juegas tú primero y tu rival juega después contra tu partida.</p><button id="duelGo" class="solid" style="margin-bottom:10px" hidden></button><button id="duelVivo" class="solid" style="margin-bottom:10px">En directo, los dos a la vez</button><button id="duelNew" class="solid">Mandar un reto</button>
 <h3><label for="code">¿Te han retado?</label></h3><input id="code" maxlength="600" placeholder="Pega aquí el reto" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="duelIn" class="solid">Aceptar el reto</button><p id="duelMsg" role="alert" style="margin-top:12px;text-align:center"></p></div></dialog>
 <dialog id="dStats" aria-labelledby="t2"><div class="bar"><h2 id="t2" tabindex="-1" autofocus>Tu progreso</h2><button data-close class="solid">Volver</button></div><div>
 <h3 class="t" style="margin-top:0">Insignias</h3><button id="rank2"></button>
@@ -406,7 +406,7 @@ function extras(){const M=EX.mas,ps=M.flatMap((a,i)=>M.slice(i+1).filter(b=>{con
   return [mas(p),vf(f[0]),mas(p2),vf(f[1])]}
 // duelos jugados o a medias: {semilla:{v versión, r partida del rival, a la mía [[acierto, décimas]], t cuándo, l dejado, s cuándo empezó la pregunta en curso}}
 const duels=()=>read('D',{}),half=()=>Object.entries(duels()).filter(([,d])=>d.v===VER&&Array.isArray(d.a)&&d.a.length<10).sort((a,b)=>b[1].t-a[1].t)[0];
-const note=left=>{const D=duels();D[duel.seed]={v:VER,r:duel.rv,a:duel.a,t:Date.now(),l:left?1:0,s:duel.t0};write('D',Object.fromEntries(Object.entries(D).sort((a,b)=>b[1].t-a[1].t).slice(0,200)))};
+const note=left=>{if(duel.vivo){if(duel.t0)apunta(duel.vivo,{i:duel.i,t0:duel.t0});return}const D=duels();D[duel.seed]={v:VER,r:duel.rv,a:duel.a,t:Date.now(),l:left?1:0,s:duel.t0};write('D',Object.fromEntries(Object.entries(D).sort((a,b)=>b[1].t-a[1].t).slice(0,200)))};
 const say2=t=>{$('duelMsg').textContent=t;if(!$('dDuel').open)$('bDuel').onclick(0,t)};
 async function startDuel(d){if(d.old)return say2('Ese código es de otra versión de Infinitas. Cerrad y abrid la app los dos, y empezad un duelo nuevo.');
   const was=duels()[d.seed],ok=was?.v===VER&&Array.isArray(was.a);if(ok&&was.a.length>9){const n=total(was.a);return say2(was.r?`Ese duelo ya lo has jugado: ${n} a ${total(was.r)}.`:`Ese reto lo lanzaste tú y ya lo has jugado: hiciste ${n} puntos.`)}
@@ -418,11 +418,11 @@ function ready3(){clearInterval(tic);scene('Duelo contrarreloj',duel.rv?`Tu riva
   const p=document.createElement('p'),go=btn('Empezar',show),no=btn('Ahora no',()=>{note(1);duel=null;show()});p.textContent='Cada acierto vale entre 50 y 100 puntos: cuanto antes contestes, más. Fallar o quedarte sin tiempo no suma nada.';go.className='solid';$('opts').replaceChildren(p,go,no);score();fit()}
 // el reloj no se para al recargar ni al salir de la app
 let tic=0;const used=()=>Math.max(0,Math.min(SEG,Math.round((Date.now()-duel.t0)/100)));
-function clock(){clearInterval(tic);if(!duel||!cur)return;const t=$('turn'),me=total(duel.a),i=duel.i-(answered?1:0),r=duel.rv,u=answered?duel.a[i][1]:used(),out=r&&(answered||u>=r[i][1]);
+function clock(){clearInterval(tic);if(!duel||!cur)return;const t=$('turn'),me=total(duel.a),i=duel.i-(answered?1:0),r=duel.rv,vivo=duel.vivo;
   t.hidden=false;t.className='reloj';t.lastChild.innerHTML='<i class="y"></i>';
-  const paint=()=>{const u=answered?duel.a[i][1]:used(),left=SEG-u,seen=r&&(answered||u>=r[i][1]),rs=r?total(r.slice(0,answered?i+1:i)):0;
+  const paint=()=>{const u=answered?duel.a[i][1]:used(),left=SEG-u,e=r?.[i],seen=e&&(answered||vivo||u>=e[1]),rs=r?total(r.slice(0,answered?i+1:i)):0;
     $('rep').textContent=`Duelo: ${i+1} de 10`+(answered?'':` · ${Math.ceil(left/10)} s`);t.lastChild.firstChild.style.width=left/SEG*100+'%';t.classList.toggle('poco',!answered&&left<=50);
-    t.firstChild.textContent=`Tú ${me}${r?'':' puntos'}${answered?` (+${pts(duel.a[i])})`:''}`+(r?` · Rival ${rs}${answered?` (+${pts(r[i])})`:seen?', ya ha contestado':', pensando…'}`:'');
+    t.firstChild.textContent=`Tú ${me}${r?'':' puntos'}${answered?` (+${pts(duel.a[i])})`:''}`+(r?` · Rival ${rs}${answered&&e?` (+${pts(e)})`:seen?', ya ha contestado':', pensando…'}`:'');
     if(!answered&&left<=0)answer(null)};
   paint();if(!answered&&duel)tic=setInterval(()=>{if(!duel||!cur||answered)return clearInterval(tic);paint()},100)}
 
@@ -436,16 +436,82 @@ function duelEnd(){
   if(!rv)end.unshift(p(`${ok(mine)} aciertos en ${secs(mine)} segundos. Tu rival jugará contra esta partida. Tú sabrás su resultado cuando te lo envíe.`));
   else end.unshift(p(`Tú: ${ok(mine)} aciertos en ${secs(mine)} s. Tu rival: ${ok(rv)} en ${secs(rv)} s.`),p('Envíale el resultado: quien te retó no lo sabrá hasta que se lo mandes.'));
   $('opts').replaceChildren(...end);score();fit()}
-$('bDuel').onclick=(_,t='')=>{if(!BANK.length)return;$('duelMsg').textContent=t;const h=half();$('duelGo').hidden=!h||!!duel;if(h){$('duelGo').textContent=`Seguir el duelo: vas por la ${h[1].a.length+1} de 10`;$('duelGo').onclick=()=>startDuel({seed:h[0]})}$('dDuel').showModal();$('dDuel').scrollTop=0};
+// Duelo en directo, solo en la web. Los dos móviles se encuentran en una sala de Firebase (Realtime Database) que se borra al acabar.
+// Sala r/{id}: s semilla y versión · t creada · b llega el rival · g salida · p/{a|b}/q{i} respuesta (acierto*151+décimas) · x quién se va · f quién ha acabado
+const FB='https://infinitas-duelos-default-rtdb.europe-west1.firebasedatabase.app',YA={'.sv':'timestamp'};
+let sala=null; // {id, yo:'a'|'b', d: datos, es, off: reloj del servidor menos el mío, t: temporizador, sig: cuándo se pasa, fin}
+const fb=(p,o)=>fetch(`${FB}/r/${p}.json`,{...o,signal:AbortSignal.timeout?.(8000)});
+const pon1=(p,v)=>fb(p,{method:'PUT',body:JSON.stringify(v)});
+const nuevoId=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>String.fromCharCode(97+x%26)).join('');
+const otroId=id=>Array.from({length:10},(_,i)=>String.fromCharCode(97+mix(id+'revancha'+i)%26)).join('');
+// una respuesta no se puede perder: se insiste hasta que llega (401: ya estaba o la sala ya no existe)
+async function fijo(s,p,v){for(let i=0;i<60&&(sala===s||i<4);i++){try{const r=await pon1(s.id+'/'+p,v);if(r.ok||r.status===401)return r.ok}catch{}await new Promise(r=>setTimeout(r,Math.min(4000,500*(i+1))))}}
+// la hora del servidor llega en la respuesta de cada marca de tiempo
+async function marca(s,p){const a=Date.now(),r=await pon1(s.id+'/'+p,YA);if(!r.ok)return 0;const t=await r.json();s.off=t-(a+Date.now())/2;return t}
+const borra=id=>fb(id,{method:'DELETE'}).catch(()=>{});
+// salas propias que se quedaron a medias: pasadas dos horas se borran
+function limpia(){const l=read('V',{}),v=obj(l)?l:{};for(const [id,x] of Object.entries(v))if(!(Date.now()-x.t<72e5)){fb(id,{method:'DELETE'}).then(r=>{if(r.status<500){const n=read('V',{});delete n[id];write('V',n)}}).catch(()=>{})}}
+const apunta=(s,m)=>{const v=read('V',{});if(m)v[s.id]={t:v[s.id]?.t||Date.now(),yo:s.yo,...m};else delete v[s.id];write('V',v)};
+const amedias=()=>Object.entries(read('V',{})).filter(([,x])=>!x.ido&&Date.now()-x.t<72e5).sort((a,b)=>b[1].t-a[1].t)[0];
+const RED='No se puede conectar ahora mismo. Mira si tienes internet o juega un reto normal, que no lo necesita.';
+function cierra(){if(!sala)return;sala.es?.close();clearInterval(sala.t);sala=null}
+function abre(s){cierra();sala=s;escucha();s.t=setInterval(()=>sala===s&&pulso(),200);apunta(s,{})}
+function escucha(){const s=sala;if(!s)return;s.es?.close();const es=s.es=new EventSource(`${FB}/r/${s.id}.json`),f=m=>e=>{if(sala!==s||s.es!==es)return;const {path,data}=JSON.parse(e.data),k=path.split('/').filter(Boolean);
+    if(!k.length&&!m)s.d=data;else{s.d=s.d||{};let o=s.d;const in_=(o,k,v)=>{for(const x of k.slice(0,-1))o=o[x]=obj(o[x])?o[x]:{};if(v===null)delete o[k.at(-1)];else o[k.at(-1)]=v};if(m)for(const [a,v] of Object.entries(data))in_(o,[...k,...a.split('/')],v);else in_(o,k,data)}
+    s.listo=true;pulso()};es.addEventListener('put',f(false));es.addEventListener('patch',f(true))}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sala)escucha()});addEventListener('online',()=>sala&&escucha());
+const otro=s=>s.yo==='a'?'b':'a',lee=(s,j)=>{const l=[];for(let i=0;i<10;i++){const v=s.d?.p?.[j]?.['q'+i];if(!(v>=0))break;l.push([Math.floor(v/(SEG+1)),v%(SEG+1)])}return l};
+const parrafo=(t,c)=>{const e=document.createElement('p');e.textContent=t;if(c)e.className=c;return e};
+async function directo(id=nuevoId(),re){ // abre una sala; si ya existe (la revancha la pidió el otro), entra en ella
+  await imgs;const seed=Array.from({length:4},()=>rnd([...AZ])).join(''),a=Date.now();
+  try{const r=await pon1(id,{s:seed+VER,t:YA});if(r.ok){const d=await r.json(),s={id,yo:'a',d,off:d.t-(a+Date.now())/2,re};duel=rev=null;if($('dDuel').open)$('dDuel').close();abre(s);return espera()}
+    if(re)return entra(id);say2(RED)}catch{say2(RED)}}
+async function entra(id){await imgs;try{const r=await fb(id);if(!r.ok)throw 0;const d=await r.json(),mia=read('V',{})[id];
+    if(!d||d.x)return say2('Ese duelo en directo ya ha terminado o quien te invitó lo ha cancelado.');
+    if(d.s?.[4]!==VER)return say2('Tenéis versiones distintas de Infinitas. Cerrad y abrid la app los dos, y empezad un duelo nuevo.');
+    const s={id,yo:mia?.yo||'b',d,off:0};if(!mia){if(d.b||!await marca(s,'b'))return say2('Ese duelo en directo ya ha empezado con otra persona.')}
+    duel=rev=null;if($('dDuel').open)$('dDuel').close();abre(s);espera()}catch{say2(RED)}}
+function espera(){const s=sala;s.fase='';clearInterval(tic);scene('Duelo en directo','',[]);$('img').hidden=true;$('undo').hidden=true;$('opts').className='';pulso()}
+const sal=()=>{const s=sala;if(!s)return;const solo=!s.d?.b;cierra();duel=null;apunta(s,{ido:1});if(solo)borra(s.id).then(()=>apunta(s));else fijo(s,'x',s.yo)};
+function pinta(f,t,p,...b){const s=sala;if(s.fase===f)return;s.fase=f;$('q').textContent=t;const no=btn('Cancelar',()=>{sal();show()});$('opts').replaceChildren(...p.map(x=>parrafo(x)),...b,no);score();fit()}
+// se llama cinco veces por segundo y con cada novedad: decide en qué punto está el duelo
+function pulso(){const s=sala;if(!s||s.fin)return;const d=s.d,o=otro(s);
+  if(!d||d.x&&d.x!==s.yo){if(!s.listo)return;const jugado=duel?.vivo;return seFue(jugado)}
+  if(duel?.vivo)return ronda(s);
+  if(!d.b)return s.re?pinta('re','Esperando a tu rival',['Le ha salido que quieres la revancha. Empieza en cuanto la acepte.']):pinta('inv','Invita a tu rival',['Mándale la invitación y vuelve aquí. El duelo empieza cuando estéis los dos.'],invita(s));
+  if(!d.g){if(s.yo==='a'){if(!document.hidden&&!s.pide){s.pide=1;marca(s,'g').catch(()=>{}).then(()=>setTimeout(()=>s.pide=0,1500))}}return pinta('ven','Ya casi',[s.yo==='a'?'Tu rival ya está aquí.':'Estás dentro. Empieza en cuanto quien te invitó vuelva a la app.'])}
+  const mias=lee(s,s.yo),n=mias.length||lee(s,o).length?0:Math.min(4000,d.g+4000-(Date.now()+s.off));
+  if(n>0){pinta('cuenta','Empieza en 3',['10 preguntas, 15 segundos cada una. Cada acierto vale entre 50 y 100 puntos: cuanto antes, más.']);$('q').textContent=`Empieza en ${Math.min(3,Math.ceil(n/1000))}`;return}
+  const v=read('V',{})[s.id];duel={seed:d.s.slice(0,4),vivo:s,rv:lee(s,o),qs:deal(d.s.slice(0,4)),a:mias,i:mias.length,t0:v?.i===mias.length?v.t0||0:0};
+  if(duel.i&&!duel.rv[duel.i-1])duel.i--,duel.a=mias.slice(0,-1),duel.pend=mias.at(-1); // recargó mientras esperaba al otro
+  show();if(duel?.pend){const p=duel.pend;duel.pend=null;answer(null,p)}}
+function ronda(s){const r=lee(s,otro(s));if(r.length!==duel.rv.length){duel.rv=r;clock()}if(!answered)return;const i=duel.i-1,b=$('next');b.style.opacity=.85;
+  if(r.length>i){if(!s.sig)s.sig=Date.now()+4000;const n=s.sig-Date.now();if(n<=0){s.sig=0;for(const x of ['dWhy','dBooks'])if($(x).open)$(x).close();return show()}b.disabled=true;b.textContent=`${i>8?'Resultado':'Siguiente'} en ${Math.ceil(n/1000)}`}
+  else{const tarde=Date.now()-s.fui>25e3;b.disabled=!tarde;b.textContent=tarde?'No contesta: terminar':'Esperando a tu rival…'}}
+function seFue(jugado){const s=sala,m=duel?.a||[],r=duel?.rv||[];s.fin=1;clearInterval(tic);duel=null;scene('Duelo en directo','Tu rival se ha ido',m.map(x=>x[0]));if(!m.length)$('img').hidden=true;$('opts').className='';
+  borra(s.id);apunta(s);cierra();const a=btn('Seguir jugando',show);a.className='solid';$('opts').replaceChildren(parrafo(jugado&&m.length?`Lo dejasteis ${total(m)} a ${total(r)}.`:'El duelo se ha cancelado.'),a);score();fit()}
+function invita(s){const link=location.href.split('#')[0]+'#directo='+s.id,text=`Te reto en directo en Infinitas, los dos a la vez. Entra ahora: ${link}`;
+  const b=btn('Enviar la invitación',async()=>{try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(text);b.textContent='Copiada: pégala en un mensaje'}catch{const t=document.createElement('textarea');t.rows=4;t.readOnly=true;t.value=text;t.setAttribute('aria-label','Invitación para copiar');b.replaceWith(t);t.select()}});b.className='solid';return b}
+function finDirecto(){const s=sala,m=duel.a,r=duel.rv,n=total(m),k=total(r),ok=l=>l.filter(x=>x[0]).length;s.fin=1;apunta(s,{ido:1});clearInterval(tic);cuenta('duelo acabado');duel=null;
+  scene('Duelo en directo',n>k?`Has ganado: ${n} a ${k}`:n<k?`Has perdido: ${n} a ${k}`:`Empate a ${n}`,m.map(x=>x[0]));$('opts').className='';const id2=otroId(s.id);
+  const re=btn('Revancha',()=>{re.disabled=true;cierra();directo(id2,true)}),q=btn('Seguir jugando',()=>{cierra();show()}),p=parrafo(`Tú: ${ok(m)} aciertos en ${secs(m)} s. Tu rival: ${ok(r)} en ${secs(r)} s.`);re.className='solid';$('opts').replaceChildren(p,re,q);score();fit();
+  // cada uno avisa de que ha acabado; el que ve los dos avisos borra la sala. Después se queda atento por si el otro pide la revancha
+  fijo(s,'f/'+s.yo,true);let n2=0;const t=setInterval(async()=>{if(sala!==s||++n2>300)return clearInterval(t);
+    if(!s.borrada&&(!s.d||s.d.f?.a&&s.d.f?.b)){s.borrada=1;s.es?.close();await borra(s.id);apunta(s)}
+    if(s.borrada&&n2%3===0&&!document.hidden)try{const d=await(await fb(id2)).json();if(d&&!d.b&&!d.x&&sala===s&&!re.disabled){re.textContent='Tu rival quiere la revancha: aceptar'}}catch{}},1000)}
+
+$('duelVivo').hidden=!window.INFINITAS_WEB;$('duelVivo').onclick=()=>directo();
+$('bDuel').onclick=(_,t='')=>{if(!BANK.length)return;$('duelVivo').disabled=$('duelNew').disabled=$('duelIn').disabled=!!sala&&!sala.fin;$('duelMsg').textContent=t;const h=half();$('duelGo').hidden=!h||!!duel||!!sala&&!sala.fin;if(h){$('duelGo').textContent=`Seguir el duelo: vas por la ${h[1].a.length+1} de 10`;$('duelGo').onclick=()=>startDuel({seed:h[0]})}$('dDuel').showModal();$('dDuel').scrollTop=0};
 $('duelNew').onclick=newDuel;
-$('duelIn').onclick=()=>{const d=decode($('code').value);if(d)startDuel(d);else $('duelMsg').textContent='Ese código no es correcto. Copia el mensaje entero del reto y pégalo aquí.'};
+$('duelIn').onclick=()=>{const v=/directo=([a-z]{10})\b/.exec($('code').value);if(v)return entra(v[1]);const d=decode($('code').value);if(d)startDuel(d);else $('duelMsg').textContent='Ese código no es correcto. Copia el mensaje entero del reto y pégalo aquí.'};
 $('code').onkeydown=e=>{if(e.key==='Enter')$('duelIn').click()};
 // la pregunta sin responder se guarda: recargar no sirve para saltársela
 function held(){const c=read('C',null),q=c?.q;if(!q||!subs[q.k]||S.off.includes(q.k)||!Array.isArray(c.o)||!c.o.includes(q.ok))return null;
   if(q.id){const b=subs[q.k].qs.find(x=>x.id===q.id);if(!b||(b.ok&&b.ok!==q.ok)||(S.seen.includes(q.id)&&!q.rep))return null}
   return q.img&&q.img[0]!=='T'&&!IMG[q.img]?null:{...q,o:c.o}}
-function show(){calm=Date.now()+450;clearInterval(tic);$('turn').className='';
-  if(duel&&duel.i>=10)return duelEnd();if(!duel&&rev&&rev.i>=rev.qs.length)return revEnd();
+function show(){if(sala&&!sala.fin&&!duel){rev=null;return espera()}calm=Date.now()+450;$('next').style.opacity='';clearInterval(tic);$('turn').className='';
+  $('next').textContent='Siguiente';if(duel&&duel.i>=10)return duel.vivo?finDirecto():duelEnd();if(!duel&&rev&&rev.i>=rev.qs.length)return revEnd();
   if(!duel&&!rev&&S.p.length>=BLOCK)return blockEnd();$('opts').className=duel&&/^(mas|vf)/.test(duel.qs[duel.i].k)?'dosop':'';
   cur=duel?duel.qs[duel.i]:rev?rev.qs[rev.i]:held()||pick();if(cur&&!cur.o)cur={...cur,o:shuffle([cur.ok,...cur.no()])};if(cur&&!duel&&!rev)write('C',{q:cur,o:cur.o});$('img').removeAttribute('role');$('img').removeAttribute('aria-label');answered=looked=false;if(duel&&!duel.t0){duel.t0=Date.now();note()}
   if(!cur){turn();return done()}turn();const [g,n]=cur.k.split('|');
@@ -458,11 +524,11 @@ function done(){
   b.textContent='Empezar otra vuelta';b.onclick=()=>{const ids=new Set(active().flatMap(s=>s.qs.map(q=>q.id)));S.seen=S.seen.filter(i=>!ids.has(i));for(const i of ids)delete S.again[i];keep();show()};
   $('opts').replaceChildren(a,b);score();fit()}
 function stat(i){const s=S.st[cur.k]=[...(S.st[cur.k]||[0,0,0])];s[i]++;ses[i]++}
-function answer(b){
+function answer(b,ya){
   if(answered)return;answered=true;if(!duel){const m=cur.k.split('|')[0];porMateria[m]=(porMateria[m]||0)+1}const hit=b?.textContent===cur.ok;$('undo').hidden=true;
   for(const x of $('opts').children){x.disabled=true;x.className=x.textContent===cur.ok?'ok':x===b?'bad':'rest'}
   $('say').textContent=hit?'Correcto':(b?'Incorrecto.':'Se acabó el tiempo.')+' La respuesta es: '+cur.ok;$('why').hidden=!tell(cur);$('goo').href=goo(cur.g);$('after').hidden=false;wait(false);$('mute').hidden=true;
-  stat(0);if(hit)stat(1);if(duel){duel.a.push([hit?1:0,b?used():SEG]);duel.i++;duel.t0=0;note();clock()}else if(rev){rev.hits.push(hit);rev.i++}else{S.p+=hit?1:0;write('C',null);turn()}
+  stat(0);if(hit)stat(1);if(duel){const z=ya||[hit?1:0,b?used():SEG];duel.a.push(z);duel.i++;if(duel.vivo&&!ya)fijo(duel.vivo,`p/${duel.vivo.yo}/q${duel.i-1}`,z[0]*(SEG+1)+z[1]);if(duel.vivo){duel.vivo.fui=Date.now();duel.vivo.sig=0;wait(true);document.querySelector('#after .links').hidden=false}duel.t0=0;note();clock()}else if(rev){rev.hits.push(hit);rev.i++}else{S.p+=hit?1:0;write('C',null);turn()}
   if(rev&&!duel){if(hit)S.again[cur.id]=0}else if(!cur.id||S.seen.includes(cur.id)&&!cur.rep);else if(cur.rep)S.again[cur.id]=hit?0:NEVER;else{S.seen.push(cur.id);if(!hit&&S.again[cur.id]===undefined)S.again[cur.id]=Date.now()}keep();score();
   $('next').focus({preventScroll:true})}
 const sum=f=>Object.entries(S.st).filter(([k])=>f(k)).reduce((a,[,s])=>a.map((v,i)=>v+(+s[i]||0)),[0,0,0]);
@@ -477,9 +543,9 @@ const wait=on=>{$('next').disabled=on;document.querySelector('#after .links').hi
 const kept=()=>cur&&saved.find(g=>g.q===cur.q&&(!g.ok||g.ok===cur.ok));
 function mark(){$('save').hidden=!cur;$('save').ariaPressed=String(!!kept())}
 const drop=g=>{saved=saved.filter(x=>x!==g);write('G',saved);if(ready)col.doc(g.id).delete().catch(()=>{})};
-$('next').onclick=show;
+$('next').onclick=()=>{if(!duel?.vivo)return show();sal();show()};
 const look=()=>{if(!looked){looked=true;stat(2);keep();score()}};$('goo').onclick=look;
-$('mute').onclick=()=>{if(duel){note(1);duel=null;show();return}if(rev){rev=null;show();return}const k=cur.k;if(!S.off.includes(k))S.off.push(k);
+$('mute').onclick=()=>{if(duel?.vivo){sal();show();return}if(duel){note(1);duel=null;show();return}if(rev){rev=null;show();return}const k=cur.k;if(!S.off.includes(k))S.off.push(k);
   if(!active().length){S.off=S.off.filter(x=>x!==k);$('undo').firstChild.textContent='Es el único tema que te queda.';$('undo').lastChild.hidden=true;$('undo').hidden=false;return}
   lastMute=k;keep();$('undo').firstChild.textContent='Quitado: '+k.split('|')[1];$('undo').lastChild.hidden=false;show();$('undo').hidden=false};
 $('undo').lastChild.onclick=()=>{S.off=S.off.filter(k=>k!==lastMute);keep();turn();$('undo').hidden=true};
@@ -571,7 +637,9 @@ Promise.all([Promise.all(['banco','duelos'].map(f=>fetch(f+'.json').then(r=>{if(
   imgs=fetch('imagenes.json').then(r=>r.json()).then(a=>{IMG=Object.fromEntries(a)}).catch(()=>{});
   fetch('niveles.json').then(r=>r.json()).then(j=>{LV=j;rank()}).catch(()=>{});
   S=upgrade(S);if(!active().length)S.off=[];/^[^T]/.test(read('C',null)?.q?.img||'')?imgs.then(()=>show()):show();
-  const inv=decode((/duelo=[a-z]+/i.exec(location.hash)||[''])[0]);if(inv){$('go').textContent=inv.old?'Comenzar':'Aceptar el duelo';const go=$('go').onclick;$('go').onclick=()=>{$('go').onclick=go;$('go').textContent='Comenzar';enter();fit();startDuel(inv);history.replaceState(null,'',location.pathname)}}
+  const arranca=(t,f)=>{$('go').textContent=t;const go=$('go').onclick;$('go').onclick=()=>{$('go').onclick=go;$('go').textContent='Comenzar';enter();fit();f()}},viva=window.INFINITAS_WEB&&/directo=([a-z]{10})\b/.exec(location.hash)?.[1],media=window.INFINITAS_WEB&&amedias();if(window.INFINITAS_WEB)limpia();
+  const inv=decode((/duelo=[a-z]+/i.exec(location.hash)||[''])[0]);if(viva)arranca('Entrar al duelo en directo',()=>{history.replaceState(null,'',location.pathname);entra(viva)});else if(media&&!inv)arranca('Volver al duelo en directo',()=>entra(media[0]));
+  else if(inv){$('go').textContent=inv.old?'Comenzar':'Aceptar el duelo';const go=$('go').onclick;$('go').onclick=()=>{$('go').onclick=go;$('go').textContent='Comenzar';enter();fit();startDuel(inv);history.replaceState(null,'',location.pathname)}}
   else{const h=half();if(h&&!h[1].l){$('go').textContent='Seguir el duelo';const go=$('go').onclick;$('go').onclick=()=>{$('go').onclick=go;$('go').textContent='Comenzar';enter();fit();startDuel({seed:h[0]})}}}
   if(window.claude?.use)connect().catch(()=>{});
 }).catch(()=>{$('q').textContent='No se han podido cargar las preguntas. Recarga la página.'});
@@ -581,14 +649,14 @@ Promise.all([Promise.all(['banco','duelos'].map(f=>fetch(f+'.json').then(r=>{if(
 <script>{
 let guia=null;const $=i=>document.getElementById(i),tc=document.querySelector('meta[name=theme-color]'),m=document.querySelector('main');
 new MutationObserver(()=>{tc.content=!$('hall').hidden?'#0c0c0e':m.style.getPropertyValue('--c')||'#17171a'}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','hidden']});
-if('serviceWorker'in navigator){const w=navigator.serviceWorker,had=!!w.controller;let nueva=false,ido=0;const pon=vuelve=>{if(nueva&&(vuelve?!duel&&!rev:!$('hall').hidden&&!guia))location.reload()};
+if('serviceWorker'in navigator){const w=navigator.serviceWorker,had=!!w.controller;let nueva=false,ido=0;const pon=vuelve=>{if(nueva&&(vuelve?!duel&&!rev&&!sala:!$('hall').hidden&&!guia))location.reload()};
 w.addEventListener('message',e=>{if(e.data==='nueva')e.ports[0].postMessage('sí')});w.addEventListener('controllerchange',()=>{if(had){nueva=true;pon()}});w.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(document.hidden)ido=Date.now();else{r.update().catch(()=>{});pon(Date.now()-ido>3e5)}})).catch(()=>{})}
 navigator.storage?.persist?.().catch(()=>{});
 let ask=null;const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
 if(app)$('inst').hidden=$('pon').hidden=true;
 const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
 const cerrar=()=>{if(!guia)return;guia.remove();guia=null;$('hall').inert=false;$('go').focus({preventScroll:true})};
-if(!app&&mob&&!/duelo=/i.test(location.hash)){guia=document.createElement('iframe');guia.id='guia';guia.title='Cómo poner Infinitas en tu móvil';guia.src='instalar.html';guia.style.cssText='position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;z-index:9;background:#0a0a0b';$('hall').inert=true;document.body.append(guia)}
+if(!app&&mob&&!/duelo=|directo=/i.test(location.hash)){guia=document.createElement('iframe');guia.id='guia';guia.title='Cómo poner Infinitas en tu móvil';guia.src='instalar.html';guia.style.cssText='position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;z-index:9;background:#0a0a0b';$('hall').inert=true;document.body.append(guia)}
 addEventListener('message',async e=>{if(e.origin!==location.origin)return;if(e.data==='jugar')cerrar();if(e.data==='instalar'&&ask){ask.prompt();const c=await ask.userChoice;ask=null;$('instB').hidden=true;$('instT').hidden=false;if(c.outcome==='accepted')cerrar()}if(e.data==='lista'&&ask)guia?.contentWindow.postMessage('se puede',location.origin)});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('instB').hidden=false;$('instT').hidden=true;guia?.contentWindow.postMessage('se puede',location.origin)});
 addEventListener('appinstalled',()=>{$('inst').hidden=true;cerrar()});
