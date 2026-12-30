@@ -227,11 +227,13 @@ const T=[
 ['deporte','Deporte y juegos','<path d="M24 8h52v24c0 20-12 30-20 32v14h16v14H28V78h16V64C36 62 24 52 24 32Z" fill="var(--p1)"/><path d="M24 16H8c0 20 6 28 20 30M76 16h16c0 20-6 28-20 30" fill="none" stroke="var(--p1)" stroke-width="6"/><path d="M36 18v14c0 8 3 14 8 18" fill="none" stroke="var(--p2)" stroke-width="5"/>']
 ].map(([id,name,art])=>({id,name,art}));
 const by=Object.fromEntries(T.map(t=>[t.id,t]));
-// dos juegos que solo salen en los duelos
+// juegos que solo salen en los duelos
 by.mas={id:'mas',name:'¿Qué es más?',art:'<path d="M46 8h8v72h16v10H30V80h16Z" fill="var(--p1)"/><path d="M10 34 90 16" stroke="var(--p1)" stroke-width="7"/><circle cx="16" cy="54" r="16" fill="var(--p1)"/><circle cx="84" cy="36" r="13" fill="var(--p1)"/>'};
 by.vf={id:'vf',name:'Verdadero o falso',art:'<circle cx="50" cy="50" r="42" fill="var(--p1)"/><path d="M50 8a42 42 0 0 1 0 84Z" fill="var(--p2)" opacity=".45"/><path d="m18 50 9 10 15-20" fill="none" stroke="var(--p2)" stroke-width="7"/><path d="m60 40 18 20M78 40 60 60" stroke="var(--p1)" stroke-width="7"/>'};
+by.porque={id:'porque',name:'¿Por qué?',art:'<circle cx="50" cy="50" r="42" fill="var(--p1)"/><path d="M36 38c0-20 30-20 30 0 0 12-15 12-15 26" fill="none" stroke="var(--p2)" stroke-width="9" stroke-linecap="round"/><circle cx="51" cy="77" r="6" fill="var(--p2)"/>'};
+by.si={id:'si',name:'¿Qué pasaría si…?',art:'<path d="M38 8h24v8h-4v24l28 42c4 6 0 12-7 12H21c-7 0-11-6-7-12l28-42V16h-4Z" fill="var(--p1)"/><path d="M34 66h32l12 18H22Z" fill="var(--p2)" opacity=".45"/>'};
 // un color propio por materia
-const COL={espacio:'#1a2050',naturaleza:'#1d7a3c',cuerpo:'#c22336',ciencia:'#00727a',tierra:'#95560f',inventos:'#4d5965',historia:'#7a1c2a',geografia:'#1660c4',arte:'#a51f97',literatura:'#6b4636',mitos:'#746000',lengua:'#cc2660',ideas:'#4448b4',economia:'#0a5a47',gastronomia:'#c4400a',musica:'#6d2bb8',deporte:'#0070a0',cine:'#26262c',politica:'#5b2a57',bulos:'#4a6a00',mas:'#8a3d00',vf:'#005f8f'},tint=t=>`<i class="ti" style="--k:${COL[t.id]}">${svg(t)}</i>`;
+const COL={espacio:'#1a2050',naturaleza:'#1d7a3c',cuerpo:'#c22336',ciencia:'#00727a',tierra:'#95560f',inventos:'#4d5965',historia:'#7a1c2a',geografia:'#1660c4',arte:'#a51f97',literatura:'#6b4636',mitos:'#746000',lengua:'#cc2660',ideas:'#4448b4',economia:'#0a5a47',gastronomia:'#c4400a',musica:'#6d2bb8',deporte:'#0070a0',cine:'#26262c',politica:'#5b2a57',bulos:'#4a6a00',mas:'#8a3d00',vf:'#005f8f',porque:'#3f5a2a',si:'#8b1a5c'},tint=t=>`<i class="ti" style="--k:${COL[t.id]}">${svg(t)}</i>`;
 const svg=t=>`<svg viewBox="0 0 100 100" aria-hidden="true">${t.art}</svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const cap=s=>s.replace(/^([«¿¡]*)(.)/u,(m,p,c)=>p+c.toUpperCase());
@@ -244,9 +246,9 @@ const goo=t=>'https://www.google.com/search?hl=es&q='+encodeURIComponent(t);
 const KEY='pinceladas';
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch{return d}};
 const write=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}};
-// again: falladas {id: cuándo}; vuelven una sola vez, pasados DAYS días, y quedan a 0
+// again: falladas {id: cuándo}; no vuelven solas, solo en el repaso, y al acertarlas quedan a 0
 // off: subtemas quitados · st: {tema|subtema:[hechas, aciertos, consultadas]} · seen: preguntas ya vistas
-const fresh=()=>({v:3,n:0,off:[],st:{},seen:[],again:{},r:{}}),DAYS=3,NEVER=9e15; // NEVER: fallada dos veces; ya no vuelve sola, solo en el repaso
+const fresh=()=>({v:3,n:0,off:[],st:{},seen:[],again:{},r:{}}),NEVER=9e15; // NEVER: fallada dos veces, de versiones anteriores
 let BANK=[],subs={},S=read('S',null),saved=[read('G',[])].flat().filter(g=>g?.q),cur=null,answered=false,looked=false,lastMute=null,open=null;
 let GL={},PH={},ses=[0,0,0],IMG={},col=null,ready=false,writing=false,dirty=false;
 const key=s=>s.g+'|'+s.n;
@@ -288,10 +290,10 @@ function make(t){
   if(s.k){const [m,q,u]=s.k,year=u==='año',gap=year?a=>a>=3:(d,a)=>d/a>=(u==='metros'?.005:.06);let four,o;const z=[...s.r].sort((a,b)=>a[1]-b[1]),w=Math.max(6,Math.round(z.length*.2)); // vecinos entre sí: así hay que pensarlo
     do{const i=Math.floor(Math.random()*(z.length-w+1));four=shuffle(z.slice(i,i+w)).slice(0,4);o=[...four].sort((a,b)=>m==='max'?b[1]-a[1]:a[1]-b[1])}while(!gap(Math.abs(o[0][1]-o[1][1]),Math.abs(o[0][1])));
     const n=v=>year?v:v.toLocaleString('es',{useGrouping:'always'});
-    return {q,ok:o[0][0],no:()=>o.slice(1).map(r=>r[0]),say:o.map(([a,v])=>`${a}: ${n(v)}`).join('. ')+(year?'.':` (${u}).`),data:o.map(([a,v])=>[a,n(v)]),unit:year?'':u,g:o[0][0]+(year?(q.includes('nació')?' biografía':' historia y fecha'):' '+u.replace('de ','')),k:key(t)}}
+    return {q,ok:o[0][0],no:()=>o.slice(1).map(r=>r[0]),say:o.map(([a,v])=>`${a}: ${n(v)}`).join('. ')+(year?'.':` (${u}).`),data:o.map(([a,v])=>[a,n(v)]),unit:year?'':u,g:o[0][0]+(year?(q.includes('nació')?' biografía':' historia y fecha'):' '+u.replace('de ','')),k:key(t),gid:'c'+hash(q+four.map(r=>r[0]).sort())}}
   const row=rnd(s.r),pair=(x,a)=>`${cap(x)} – ${a}`,bad=[];
   for(const r of shuffle(s.r)){if(r[0]===row[0])continue;const ok=s.r.filter(z=>z[1]!==r[1]&&!also(s,r[0],z[1])&&!s.r.some(y=>y[0]===r[0]&&y[1]===z[1])),w=rnd(ok.filter(z=>!bad.some(b=>b.endsWith('– '+z[1])))||ok)||rnd(ok);bad.push(pair(r[0],w[1]));if(bad.length===3)break}
-  return {q:`${t.n}: ¿cuál de estas parejas es correcta?`,ok:pair(row[0],row[1]),no:()=>bad,say:put(s.say,row[0],row[1]),g:put(s.t,row[0],row[1]),k:key(t),e:{x:row[0],a:row[1],fact:row[2],n:s.n}}}
+  return {q:`${t.n}: ¿cuál de estas parejas es correcta?`,ok:pair(row[0],row[1]),no:()=>bad,say:put(s.say,row[0],row[1]),g:put(s.t,row[0],row[1]),k:key(t),gid:'p'+hash(row[0]+'|'+row[1]),e:{x:row[0],a:row[1],fact:row[2],n:s.n}}}
 
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 function sane(o){if(!obj(o))return null;o={...o};for(const k of ['st','again','r'])if(k in o&&!obj(o[k]))delete o[k];for(const k of ['off','seen'])if(k in o&&!Array.isArray(o[k]))delete o[k];
@@ -325,17 +327,16 @@ async function connect(){
   for(const g of saved)if(!remote.some(r=>r.id===g.id)&&g.local){const {local,...x}=g;try{await col.doc(g.id).set(x);remote.push(x)}catch{remote.push(g)}}
   saved=remote.sort((a,b)=>b.at-a.at);write('G',saved);write('S',S);score();rank();if(cur&&!answered)S.off.includes(cur.k)?show():turn()}
 
+// las que se montan al vuelo también se apuntan (gid), para no volver a montar la misma
+const otra=(s,seen)=>{let q;for(let i=0;i<60;i++){q=make(s);if(!seen.has(q.gid))break}return q};
 const active=()=>BANK.filter(s=>!S.off.includes(key(s)));
 function pick(){
   const on=active(),seen=new Set(S.seen),ok=q=>!q.img||/^T/.test(q.img)||IMG[q.img],fresh=s=>s.qs.filter(q=>!seen.has(q.id)&&ok(q));
-  const due=on.flatMap(s=>s.qs).filter(q=>ok(q)&&S.again[q.id]&&Date.now()-S.again[q.id]>DAYS*864e5);
-  if(due.length&&Math.random()<.2&&!cur?.rep)return {...rnd(due),rep:true};
-  let left=on.filter(s=>fresh(s).length);if(!left.length)left=on.filter(canMake);
-  if(!left.length)return due.length?{...rnd(due),rep:true}:null;
+  let left=on.filter(s=>fresh(s).length);if(!left.length)left=on.filter(canMake);if(!left.length)return null;
   let gs=[...new Set(left.map(s=>s.g))];if(gs.length>1&&cur)gs=gs.filter(g=>g!==cur.k.split('|')[0]);
   // los ámbitos con más miga salen más; dentro, los temas con más preguntas
   const g=heavy(gs,g=>({deporte:.4,economia:.7,gastronomia:.7}[g]||1)),s=heavy(left.filter(s=>s.g===g),s=>Math.min(8,Math.sqrt(s.qs.length))),f=fresh(s);
-  if(!f.length||(s.p.some(p=>p.k)&&Math.random()<.12))return make(s);
+  if(!f.length||(s.p.some(p=>p.k)&&Math.random()<.12))return otra(s,seen);
   const n=heavy([...new Set(f.map(q=>q.i))],i=>Math.min(6,Math.sqrt(f.filter(q=>q.i===i).length))),q=rnd(f.filter(q=>q.i===n));return q.make?{...q,...q.make()}:q}
 // Lo que se puede contar de una respuesta: [título, texto] de cada concepto, foto y datos
 const norm=t=>String(t).toLowerCase().trim().replace(/^(el|la|los|las|un|una|lo) /,'').replace(/[«».]/g,'').trim();
@@ -410,28 +411,43 @@ const decode=t=>{const c=(/duelo=([a-z]+)/i.exec(t)?.[1]||/\b[a-z]{26}\b/i.exec(
   const sum=n=>AZ[mix(c.slice(0,n)+'v')%22]===c[n];if((c.length===6||c.length===7)&&sum(c.length-1))return {old:1};if(c.length!==26||!sum(25))return null;if(c[4]!==VER)return {old:1};
   const seed=c.slice(0,4),rv=Array.from({length:10},(_,i)=>{const v=((AZ.indexOf(c[5+2*i])*22+AZ.indexOf(c[6+2*i])-mix(seed+i)%484)+484)%484;return [Math.floor(v/(SEG+1)),v%(SEG+1)]});
   return rv.every(x=>x[0]<2)?{seed,rv}:null};
-let duel=null,rev=null,imgs=Promise.resolve(),calm=0,VER='A',EX={mas:[],vf:[]};
+let duel=null,rev=null,imgs=Promise.resolve(),calm=0,VER='A',EX={mas:[],vf:[],porque:[],si:[]};
 // el segundo toque de un doble toque no vale: caería en lo que acaba de aparecer
 document.querySelector('main').addEventListener('click',e=>{if(e.isTrusted&&Date.now()<calm){e.preventDefault();e.stopPropagation()}},true);
-function deal(seed){const low=(a,f)=>a.reduce((b,x)=>{const v=mix(seed+f(x));return !b||v<b[0]?[v,x]:b},null)[1],R=Math.random;let h=mix(seed);
+// vis: las que ya ha visto alguno de los que juegan. Cada hueco se queda con la de huella más baja entre las nuevas, así que
+// dos móviles con la misma semilla solo se separan en las que uno ya había visto. Un juego sin nuevas deja su hueco a una pregunta normal
+const HUECOS=['','','j','','','j','','','j','j'];
+function deal(seed,vis=new Set()){const low=(a,f)=>a.reduce((b,x)=>{const v=mix(seed+f(x));return !b||v<b[0]?[v,x]:b},null)?.[1],R=Math.random,usa=new Set(),nu=q=>!vis.has(q.id)&&!usa.has(q.id);let h=0;const J=Object.keys(JUEGO).sort((a,b)=>mix(seed+a)-mix(seed+b)),H=HUECOS.map(x=>x&&J.pop());
+  const G=T.map(t=>t.id).sort((a,b)=>mix(seed+a)-mix(seed+b));let j=0;
+  const tema=()=>{for(let n=0;n<G.length;n++){const g=G[j++%G.length],s=low(BANK.filter(s=>s.g===g&&s.qs.some(nu)),key);if(!s)continue;const f=s.qs.filter(nu),i=low([...new Set(f.map(q=>q.i))],i=>s.n+i);const q=low(f.filter(q=>q.i===i),q=>q.id);usa.add(q.id);return q}vis=new Set();return tema()};
   Math.random=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
-  try{const extra=extras();return T.map(t=>t.id).sort((a,b)=>mix(seed+a)-mix(seed+b)).slice(0,6).map(g=>{const s=low(BANK.filter(s=>s.g===g),key),i=low([...new Set(s.qs.map(q=>q.i))],i=>s.n+i);
-    let q=low(s.qs.filter(q=>q.i===i),q=>q.id);if(q.make)q={...q,...q.make()};return {...q,o:shuffle([q.ok,...q.no()])}}).flatMap((q,i)=>i%2?[q,extra[(i-1)/2]]:[q]).concat(extra[3])}finally{Math.random=R}}
-// dos comparaciones de cifras sin nada que ver y dos de verdadero o falso
-function extras(){const M=EX.mas,ps=M.flatMap((a,i)=>M.slice(i+1).filter(b=>{const z=Math.max(a[2],b[2])/Math.min(a[2],b[2]);return a[0]!==b[0]&&z>=1.06&&z<=2.2}).map(b=>[a,b])),n=v=>v.toLocaleString('es',{useGrouping:'always'});
-  const p=rnd(ps),p2=rnd(ps.filter(x=>!x.some(y=>p.includes(y)))),f=shuffle(EX.vf);
-  const mas=p=>{const o=[...p].sort((a,b)=>b[2]-a[2]);return {k:'mas|Dos cifras que no tienen nada que ver',q:'¿Qué número es mayor?',ok:o[0][1],o:shuffle(p.map(x=>x[1])),say:o.map(x=>`${x[1]}: ${n(x[2])}`).join('. ')+'.',data:o.map(x=>[x[1],n(x[2])+' '+x[3]]),unit:'',g:o[0][1]}};
-  const vf=([v,q,say])=>({k:'vf|¿Te lo crees?',q,ok:v?'Verdadero':'Falso',o:['Verdadero','Falso'],say,n:'vf',g:q});
-  return [mas(p),vf(f[0]),mas(p2),vf(f[1])]}
-// duelos jugados o a medias: {semilla:{v versión, r partida del rival, a la mía [[acierto, décimas]], t cuándo, l dejado, s cuándo empezó la pregunta en curso}}
+  try{const base=H.map(x=>x?null:tema()),juego=H.map(x=>{if(!x)return null;let l=JUEGO[x]().filter(nu);
+      if(x==='mas'){const ya=new Set(JUEGO.mas().filter(q=>vis.has(q.id)).flatMap(q=>q.par)),n=l.filter(q=>!q.par.some(a=>ya.has(a)));if(n.length)l=n} // antes, las de dos cifras que no hayan salido nunca
+      const q=low(l,q=>q.id);if(q)usa.add(q.id);return q||null});
+    return H.map((x,i)=>{let q=base[i]||juego[i];if(!q)q=tema();h=mix(seed+q.id);if(q.make)q={...q,...q.make()};return {...q,o:q.fijo||shuffle(q.o||[q.ok,...q.no()])}})}finally{Math.random=R}}
+// las preguntas de los juegos de duelo, con su id como las demás: parejas de cifras sin nada que ver, verdadero o falso, ¿por qué? y ¿qué pasaría si…?
+const suya=k=>([q,ok,no,say])=>({id:'d'+hash(q),k,q,ok,o:[ok,...no],say,n:k.split('|')[0],g:q}),una=f=>{let v;return()=>v||=f()};
+const JUEGO={mas:una(()=>{const n=v=>v.toLocaleString('es',{useGrouping:'always'});return EX.mas.flatMap((a,i)=>EX.mas.slice(i+1).filter(b=>{const z=Math.max(a[2],b[2])/Math.min(a[2],b[2]);return a[0]!==b[0]&&z>=1.06&&z<=2.2}).map(b=>{const o=[a,b].sort((a,b)=>b[2]-a[2]),par=[a[1],b[1]].sort();
+    return {id:'m'+hash(par.join('|')),par,k:'mas|Dos cifras que no tienen nada que ver',q:'¿Qué número es mayor?',ok:o[0][1],o:par,say:o.map(x=>`${x[1]}: ${n(x[2])}`).join('. ')+'.',data:o.map(x=>[x[1],n(x[2])+' '+x[3]]),unit:'',g:o[0][1]}}))}),
+  vf:una(()=>EX.vf.map(([v,q,say])=>({id:'v'+hash(q),k:'vf|¿Te lo crees?',q,ok:v?'Verdadero':'Falso',fijo:['Verdadero','Falso'],say,n:'vf',g:q}))),
+  porque:una(()=>EX.porque.map(suya('porque|Busca la explicación'))),si:una(()=>EX.si.map(suya('si|Imagínatelo')))};
+// lo que ha visto cada uno viaja en una cadena corta: un bit por pregunta, seis por letra, en el orden de TODAS (el mismo en todos, porque VER coincide)
+const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',TODAS=una(()=>[...BANK.flatMap(s=>s.qs),...Object.values(JUEGO).flatMap(f=>f())].map(q=>q.id));
+const empaca=v=>{const l=TODAS();let c='';for(let i=0;i<l.length;i+=6){let n=0;for(let k=0;k<6;k++)if(v.has(l[i+k]))n|=1<<k;c+=B64[n]}return c};
+const desempaca=(...cs)=>{const l=TODAS(),v=new Set();for(const c of cs)[...String(c||'')].forEach((x,i)=>{const n=B64.indexOf(x);for(let k=0;k<6;k++)if(n>0&&n>>k&1&&l[i*6+k])v.add(l[i*6+k])});return v};
+// también cuenta la que está a medias en el juego personal
+const mias=()=>new Set([...S.seen,read('C',null)?.q?.id].filter(Boolean));
+// duelos jugados o a medias: {semilla:{v versión, r partida del rival, a la mía [[acierto, décimas]], t cuándo, l dejado, s cuándo empezó la pregunta en curso, e lo que ya había visto al empezar, mientras no acabe}}
 const duels=()=>read('D',{}),half=()=>Object.entries(duels()).filter(([,d])=>d.v===VER&&Array.isArray(d.a)&&d.a.length<10).sort((a,b)=>b[1].t-a[1].t)[0];
-const note=left=>{if(duel.vivo){if(duel.t0)apunta(duel.vivo,{i:duel.i,t0:duel.t0});return}const D=duels();D[duel.seed]={v:VER,r:duel.rv,a:duel.a,t:Date.now(),l:left?1:0,s:duel.t0};write('D',Object.fromEntries(Object.entries(D).sort((a,b)=>b[1].t-a[1].t).slice(0,200)))};
+const note=left=>{if(duel.vivo){if(duel.t0)apunta(duel.vivo,{i:duel.i,t0:duel.t0});return}const D=duels();D[duel.seed]={v:VER,r:duel.rv,a:duel.a,t:Date.now(),l:left?1:0,s:duel.t0,...(duel.a.length<10?{e:duel.e}:{})};write('D',Object.fromEntries(Object.entries(D).sort((a,b)=>b[1].t-a[1].t).slice(0,200)))};
 const say2=t=>{$('duelMsg').textContent=t;if(!$('dDuel').open)$('bDuel').onclick(0,t)};
 async function startDuel(d){if(d.old)return say2('Ese código es de otra versión de Infinitas. Cerrad y abrid la app los dos, y empezad un duelo nuevo.');
   const was=duels()[d.seed],ok=was?.v===VER&&Array.isArray(was.a);if(ok&&was.a.length>9){const n=total(was.a);return say2(was.r?`Ese duelo ya lo has jugado: ${n} a ${total(was.r)}.`:`Ese reto lo lanzaste tú y ya lo has jugado: hiciste ${n} puntos.`)}
-  await imgs;const qs=deal(d.seed);if(qs.some(q=>q.img&&q.img[0]!=='T'&&!IMG[q.img])){$('duelMsg').textContent='No se han cargado las imágenes. Recarga la página y prueba otra vez.';return}
-  rev=null;const a=ok?was.a:[];duel={seed:d.seed,rv:ok?was.r:d.rv,qs,i:a.length,a,t0:ok?was.s||0:0};note();if($('dDuel').open)$('dDuel').close();$('undo').hidden=true;if(a.length||duel.t0)show();else ready3()}
-const newDuel=()=>startDuel({seed:Array.from({length:4},()=>rnd([...AZ])).join(''),rv:null});
+  await imgs;const e=ok&&was.e||empaca(mias()),qs=deal(d.seed,desempaca(e));if(qs.some(q=>q.img&&q.img[0]!=='T'&&!IMG[q.img])){$('duelMsg').textContent='No se han cargado las imágenes. Recarga la página y prueba otra vez.';return}
+  rev=null;const a=ok?was.a:[];duel={seed:d.seed,rv:ok?was.r:d.rv,qs,i:a.length,a,t0:ok?was.s||0:0,e};note();if($('dDuel').open)$('dDuel').close();$('undo').hidden=true;if(a.length||duel.t0)show();else ready3()}
+const semilla=()=>Array.from({length:4},()=>rnd([...AZ])).join('');
+// se busca una semilla cuyas diez preguntas sean nuevas tal cual: así al rival le tocan las mismas, salvo las que él ya haya visto
+const newDuel=()=>{const v=mias();let s,min=11;for(let i=0;i<80&&min;i++){const x=semilla(),n=deal(x).filter(q=>v.has(q.id)).length;if(n<min){min=n;s=x}}return startDuel({seed:s,rv:null})};
 // antes de la primera pregunta, para que el reloj no pille a nadie por sorpresa
 function ready3(){clearInterval(tic);scene('Duelo contrarreloj',duel.rv?`Tu rival ha hecho ${total(duel.rv)} puntos. ¿Le ganas?`:'10 preguntas, 15 segundos cada una',[]);$('img').hidden=true;$('opts').className='';
   const p=document.createElement('p'),go=btn('Empezar',show),no=btn('Ahora no',()=>{note(1);duel=null;show()});p.textContent='Cada acierto vale entre 50 y 100 puntos: cuanto antes contestes, más. Fallar o quedarte sin tiempo no suma nada.';go.className='solid';$('opts').replaceChildren(p,go,no);score();fit()}
@@ -458,6 +474,7 @@ function duelEnd(){
   $('opts').replaceChildren(...end);score();fit()}
 // Partidas en directo, de 2 a 4, solo en la web. Los móviles se encuentran en una sala de Firebase (Realtime Database) que se borra al acabar.
 // Sala g/{id}: s semilla y versión · t creada · j/{a…d} nombre de cada uno (a es quien la crea y quien da la salida) · h/{a…d} para saber la hora del servidor
+// e/{a…d} qué preguntas ha visto ya cada uno, para que no le toque ninguna a nadie; entra a la vez que el nombre y ya no cambia desde la salida
 // g salida · n/{a…d} hasta qué pregunta ha dado cada uno a «Siguiente» · p/{a…d}/q{i} respuesta (acierto*151+décimas) · x/{a…d} quién se ha ido · f/{a…d} quién ha acabado
 const FB='https://infinitas-duelos-default-rtdb.europe-west1.firebasedatabase.app',YA={'.sv':'timestamp'},LET=['a','b','c','d'];
 let sala=null; // {id, yo, d: datos, es, off: reloj del servidor menos el mío, t: temporizador, sig: cuándo se pasa, v: novedades, ini: cuándo salió la pregunta, nov: última novedad, fin}
@@ -469,8 +486,8 @@ let CIU=[];const cifras=n=>String(n%1e5).padStart(5,'0'),azar=()=>crypto.getRand
 const ciudad=c=>/^\d{5}$/.test(c)?CIU[+c]:undefined,nomCod=c=>ciudad(c)?.[0]||c,letras=t=>String(t).normalize('NFD').toLowerCase().replace(/[^a-z]/g,'');
 const deCod=t=>{const n=t.replace(/\D/g,''),l=letras(t);if(!l)return n.length===5?n:'';const i=CIU.findIndex(x=>letras(x[0])===l);return i<0?'':cifras(i)};
 // revancha: otra ciudad, la misma para todos; y si ya la usa otra gente, un número
-const otroCod=s=>{const h=mix(s.id+s.r+'revancha'),n=CIU.length;return [...(n>1?[cifras(ciudad(s.cod)?(+s.cod+1+h%(n-1))%n:h%n)]:[]),cifras(1e3+h%99e3)]};
-const nuestra=(s,d)=>Object.values(s.d?.b||{}).includes(d?.b?.a)||todos(s).some(k=>nom(s,k)===d?.j?.a);
+const otroCod=s=>{const h=mix(s.id+s.r+'revancha'),n=CIU.length;return [...(n>1?[cifras(idDe(cifras(h%n))===s.id?(h+1)%n:h%n)]:[]),cifras(1e3+h%99e3)]};
+const nuestra=(s,d)=>d?.b?.a?Object.values(s.d?.b||{}).includes(d.b.a):todos(s).some(k=>nom(s,k)===d?.j?.a);
 const idDe=c=>/^\d{5}$/.test(c)?Array.from({length:10},(_,i)=>String.fromCharCode(97+mix(c+'sala'+i)%26)).join(''):c;
 const iphone=()=>window.INFINITAS_WEB&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)&&!navigator.standalone;
 // una respuesta no se puede perder: se insiste hasta que llega (401: ya estaba o la sala ya no existe)
@@ -527,9 +544,9 @@ const conNombre=f=>yoSoy()?f():pideNombre(f);
 const directo1=()=>directo();
 async function directo(cod=nuevoCod(),re,van=0){ // re: [sala anterior, códigos que quedan]
   // abre una sala; si ya existe (otra partida que ha abierto otro), entra en ella
-  await imgs;const id=idDe(cod),seed=Array.from({length:4},()=>rnd([...AZ])).join(''),a=Date.now();
-  try{const r=await pon1(id,{s:seed+VER,t:YA,j:{a:yoSoy()}});if(r.ok){const d=await r.json();return entraYa({id,cod,yo:'a',d,off:d.t-(a+Date.now())/2})}
-    if(re){const d=await(await fb(id)).json();return nuestra(re[0],d)||!re[1].length?entra(cod):directo(re[1][0],[re[0],re[1].slice(1)])}if(r.status===401&&van<12)return directo(undefined,false,van+1);say2(RED)}catch{say2(RED)}if(!cur)show()}
+  await imgs;const id=idDe(cod),a=Date.now();
+  try{const r=await pon1(id,{s:semilla()+VER,t:YA,j:{a:yoSoy()},e:{a:empaca(mias())}});if(r.ok){const d=await r.json();return entraYa({id,cod,yo:'a',d,off:d.t-(a+Date.now())/2})}
+    if(re){let d;for(let i=0;i<3;i++){d=await(await fb(id)).json();if(!d||d.b?.a)break;await new Promise(r=>setTimeout(r,700))}return nuestra(re[0],d)||!re[1].length?entra(cod):directo(re[1][0],[re[0],re[1].slice(1)])}if(r.status===401&&van<12)return directo(undefined,false,van+1);say2(RED)}catch{say2(RED)}if(!cur)show()}
 function entraYa(s){duel=rev=null;if($('dDuel').open)$('dDuel').close();abre(s);fijo(s,'b/'+s.yo,buzon());espera()}
 async function entra(cod){const id=idDe(cod),num=id!==cod;await imgs;const no=t=>{if(!cur)show();say2(t)};try{const r=await fb(id);if(!r.ok)throw 0;const d=await r.json(),vieja=read('V2',{})[id],mia=vieja&&(!vieja.r||vieja.r===d?.t)?vieja:undefined;
     if(!d||!mia&&d.t<Date.now()-72e5){if(d)borra(id);return no(num?`No hay ninguna partida abierta en ${nomCod(cod)}. Míralo bien o pide que creen otra.`:'Esa partida ya ha terminado o la han cancelado.')}
@@ -537,14 +554,14 @@ async function entra(cod){const id=idDe(cod),num=id!==cod;await imgs;const no=t=
     const s={id,cod:num?cod:mia?.c,yo:d.j?.[mia?.yo]?mia.yo:'',d,off:0};
     if(!s.yo){if(d.g)return no('Esa partida ya ha empezado sin ti. Diles que te esperen para la siguiente.');
       const ya=Object.values(d.j||{});let n=yoSoy();for(let i=2;ya.includes(n);i++)n=[...yoSoy()].slice(0,10).join('').trim()+' '+i;
-      for(const k of LET.slice(1)){if(d.j?.[k])continue;const r=await pon1(`${id}/j/${k}`,n);if(r.ok){s.yo=k;d.j[k]=n;break}if(r.status!==401)throw 0}
+      for(const k of LET.slice(1)){if(d.j?.[k])continue;const r=await fb(id,{method:'PATCH',body:JSON.stringify({['j/'+k]:n,['e/'+k]:empaca(mias())})});if(r.ok){s.yo=k;d.j[k]=n;break}if(r.status!==401)throw 0}
       if(!s.yo){const x=await(await fb(id)).json();return no(!x?'Esa partida ya la han cancelado.':x.g?'Esa partida ya ha empezado sin ti. Diles que te esperen para la siguiente.':'En esa partida ya estáis cuatro y no cabe nadie más.')}}
     await marca(s,'h/'+s.yo).catch(()=>{});entraYa(s)}catch{no(RED)}}
 const VIEJA='Esa invitación es de una versión anterior de Infinitas. Cread una partida nueva.';
 function espera(){const s=sala;s.fase='';clearInterval(tic);scene('Partida en directo','',[]);$('img').hidden=true;$('undo').hidden=true;$('opts').className='';pulso()}
 // antes de la salida, quien la creó la borra y los demás dejan su sitio libre; después, se avisa de que uno se va
 const sal=()=>{const s=sala;if(!s)return;retira(s);const g=s.d?.g,ido=()=>fijo(s,'x/'+s.yo,true).then(()=>borra(s.id));cierra();duel=null;apunta(s,{ido:1});if(g)ido();
-  else if(s.yo==='a')borra(s.id).then(ok=>ok&&apunta(s));else fb(`${s.id}/j/${s.yo}`,{method:'DELETE'}).then(r=>r.ok?apunta(s):ido()).catch(()=>{})};
+  else if(s.yo==='a')borra(s.id).then(ok=>ok&&apunta(s));else fb(s.id,{method:'PATCH',body:JSON.stringify({['j/'+s.yo]:null,['e/'+s.yo]:null})}).then(r=>r.ok?apunta(s):ido()).catch(()=>{})};
 function pinta(f,t,...b){const s=sala;if(s.fase===f)return;s.fase=f;$('q').textContent=t;$('opts').replaceChildren(...b,btn(s.yo==='a'&&!s.d?.g?'Cancelar la partida':'Salir de la partida',()=>{sal();show()}));score();fit()}
 // los cuatro sitios de la sala, con quién ha entrado ya
 function sitios(s){const u=document.createElement('ul');u.className='sitios';u.append(...LET.map(k=>{const l=document.createElement('li'),n=s.d.j?.[k];l.className=n?'ya':'';l.textContent=n?n+(k===s.yo?' (tú)':''):'Sitio libre';return l}));return u}
@@ -562,7 +579,7 @@ function pulso(){const s=sala;if(!s)return;const d=s.d;if(s.fin)return podio(s);
   if(dentro(s).length<2)return finDirecto();
   const mias=lee(s,s.yo),n=todos(s).some(k=>lee(s,k).some(Boolean))?0:Math.min(4000,d.g+4000-(Date.now()+s.off));
   if(n>0){pinta('cuenta','Empieza en 3',parrafo('10 preguntas, 15 segundos cada una. Cada acierto vale entre 50 y 100 puntos: cuanto antes, más.'));$('q').textContent=`Empieza en ${Math.min(3,Math.ceil(n/1000))}`;return}
-  const v=read('V2',{})[s.id],i=mias.findLastIndex(Boolean)+1,a=mias.slice(0,i).map(x=>x||[0,SEG]);duel={seed:d.s.slice(0,4),vivo:s,rv:null,qs:deal(d.s.slice(0,4)),a,i,t0:v?.i===i?v.t0||0:0};s.ini=Date.now();s.paso=true;recuerda(s);retira(s);
+  const v=read('V2',{})[s.id],i=mias.findLastIndex(Boolean)+1,a=mias.slice(0,i).map(x=>x||[0,SEG]);duel={seed:d.s.slice(0,4),vivo:s,rv:null,qs:deal(d.s.slice(0,4),desempaca(...todos(s).map(k=>d.e?.[k]))),a,i,t0:v?.i===i?v.t0||0:0};s.ini=Date.now();s.paso=true;recuerda(s);retira(s);
   let pend=null;if(i&&i<10&&(faltan(s,i-1).length||lentos(s,i-1).length)){duel.i--;pend=duel.a.pop()} // recargó mientras esperaba a los demás
   show();if(pend)answer(null,pend)}
 function ronda(s){if(dentro(s).length<2)return finDirecto();if(duel.t0)s.ini=duel.t0;
@@ -621,7 +638,7 @@ function held(){const c=read('C',null),q=c?.q;if(!q||!subs[q.k]||S.off.includes(
 function show(){if(sala&&!sala.fin&&!duel){rev=null;return espera()}if(duel?.vivo&&answered&&!duel.vivo.paso)return;if(duel?.vivo)duel.vivo.paso=false;calm=Date.now()+450;$('next').style.opacity='';clearInterval(tic);$('turn').className='';
   $('next').textContent='Siguiente';if(duel&&duel.i>=10)return duel.vivo?finDirecto():duelEnd();if(!duel&&rev&&rev.i>=rev.qs.length)return revEnd();
   if(!duel&&!rev&&S.p.length>=BLOCK)return blockEnd();$('opts').className=duel&&/^(mas|vf)/.test(duel.qs[duel.i].k)?'dosop':'';
-  cur=duel?duel.qs[duel.i]:rev?rev.qs[rev.i]:held()||pick();if(cur&&!cur.o)cur={...cur,o:shuffle([cur.ok,...cur.no()])};if(cur&&!duel&&!rev)write('C',{q:cur,o:cur.o});$('img').removeAttribute('role');$('img').removeAttribute('aria-label');answered=looked=false;if(duel&&!duel.t0){duel.t0=Date.now();note()}
+  cur=duel?duel.qs[duel.i]:rev?rev.qs[rev.i]:held()||pick();if(cur&&!cur.o)cur={...cur,o:shuffle([cur.ok,...cur.no()])};if(cur&&!duel&&!rev)write('C',{q:cur,o:cur.o});$('img').removeAttribute('role');$('img').removeAttribute('aria-label');answered=looked=false;if(duel&&!duel.t0){duel.t0=Date.now();note()}if(duel&&cur.id&&!S.seen.includes(cur.id)){S.seen.push(cur.id);keep()}
   document.querySelector('main').classList.toggle('vivo',!!duel?.vivo);document.querySelector('main').classList.remove('entre');if(!cur){turn();return done()}turn();const [g,n]=cur.k.split('|');
   $('top').parentNode.style.setProperty('--c',COL[g]);$('wm').innerHTML=svg(by[g]);$('q').className=cur.q.length>85?'long':'';$('pic').innerHTML=by[g].art;$('cats').innerHTML=`<b>${esc(by[g].name)}</b><br><span class="dim">${esc(n)}</span>`;$('rep').hidden=!cur.rep&&!duel&&!rev;$('rep').textContent=duel?`Duelo: ${duel.i+1} de 10`:rev?`Repaso: ${rev.i+1} de ${rev.qs.length}`:'Repetida: a ver si te acuerdas';$('q').textContent=cur.q;picture();mark();
   $('opts').replaceChildren(...cur.o.map(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>answer(b);return b}));
@@ -637,7 +654,7 @@ function answer(b,ya){
   for(const x of $('opts').children){x.disabled=true;x.className=x.textContent===cur.ok?'ok':x===b?'bad':'rest'}
   $('say').textContent=hit?'Correcto':(b?'Incorrecto.':'Se acabó el tiempo.')+' La respuesta es: '+cur.ok;$('why').hidden=!tell(cur);$('goo').href=goo(cur.g);$('after').hidden=false;wait(false);$('mute').hidden=true;
   stat(0);if(hit)stat(1);if(duel){const z=ya||[hit?1:0,b?used():SEG];duel.a.push(z);duel.i++;if(duel.vivo&&!ya)fijo(duel.vivo,`p/${duel.vivo.yo}/q${duel.i-1}`,z[0]*(SEG+1)+z[1]);if(duel.vivo){duel.vivo.sig=0;$('after').hidden=true;$('mute').hidden=false}duel.t0=0;note();clock()}else if(rev){rev.hits.push(hit);rev.i++}else{S.p+=hit?1:0;write('C',null);turn()}
-  if(rev&&!duel){if(hit)S.again[cur.id]=0}else if(!cur.id||S.seen.includes(cur.id)&&!cur.rep);else if(cur.rep)S.again[cur.id]=hit?0:NEVER;else{S.seen.push(cur.id);if(!hit&&S.again[cur.id]===undefined)S.again[cur.id]=Date.now()}keep();score();
+  if(rev&&!duel){if(hit)S.again[cur.id]=0}else if(cur.rep)S.again[cur.id]=hit?0:NEVER;else{const id=cur.id||cur.gid,ya=S.seen.includes(id);if(id&&!ya)S.seen.push(id);if(cur.id&&subs[cur.k]&&!hit&&(duel||!ya)&&S.again[cur.id]===undefined)S.again[cur.id]=Date.now()}keep();score();
   $('next').focus({preventScroll:true})}
 const sum=f=>Object.entries(S.st).filter(([k])=>f(k)).reduce((a,[,s])=>a.map((v,i)=>v+(+s[i]||0)),[0,0,0]);
 function fit(){const m=document.querySelector('main'),F=$('foot'),A=$('after'),M=$('mute'),q=!!cur&&!answered&&!M.hidden&&!duel?.vivo,u=$('undo').hidden;
@@ -742,7 +759,7 @@ $('go').onclick=()=>{enter();fit();calm=Date.now()+450;if(BANK.length&&!S.n&&!S.
 addEventListener('keydown',e=>{if(!$('hall').hidden||document.querySelector('dialog[open]')||!cur||answered)return;$('opts').children[+e.key-1]?.click()});
 
 const ciudades=window.INFINITAS_WEB?fetch('ciudades.json').then(r=>r.json()).then(j=>{CIU=j}).catch(()=>{}):0;
-Promise.all([Promise.all(['banco','duelos'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw 0;return r.text()}))).then(([t,x])=>{VER=AZ[mix('3'+t.trim()+x.trim())%22];EX=JSON.parse(x);return JSON.parse(t)}),ciudades,...['glosario','fotos'].map(f=>fetch(f+'.json').then(r=>r.json()).catch(()=>({})))]).then(([j,,gl,ph])=>{GL=gl;PH=Object.fromEntries(Object.entries(ph).map(([k,v])=>[norm(k),v]));
+Promise.all([Promise.all(['banco','duelos'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw 0;return r.text()}))).then(([t,x])=>{VER=AZ[mix('4'+t.trim()+x.trim())%22];EX=JSON.parse(x);return JSON.parse(t)}),ciudades,...['glosario','fotos'].map(f=>fetch(f+'.json').then(r=>r.json()).catch(()=>({})))]).then(([j,,gl,ph])=>{GL=gl;PH=Object.fromEntries(Object.entries(ph).map(([k,v])=>[norm(k),v]));
   BANK=j;for(const s of BANK){s.qs=s.p.flatMap((p,i)=>expand(p,key(s)).map(q=>({...q,i})));subs[key(s)]=s}
   imgs=fetch('imagenes.json').then(r=>r.json()).then(a=>{IMG=Object.fromEntries(a)}).catch(()=>{});
   fetch('niveles.json').then(r=>r.json()).then(j=>{LV=j;rank()}).catch(()=>{});
