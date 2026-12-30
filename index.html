@@ -28,7 +28,7 @@ h1,h2,h3,p{margin:0}[hidden]{display:none!important}a{color:inherit;text-underli
 <style>
 main{max-width:640px;margin:auto;padding:8px 18px 28px}
 header{display:flex;align-items:center;gap:4px}header h1{font-size:19px;margin-right:auto}
-header button{padding:8px 10px;font-size:16px}
+header button{padding:8px 10px;font-size:16px}header h1 button{font:inherit;letter-spacing:inherit;color:inherit;padding:12px 10px 12px 0;margin:-12px 0}
 #rep{display:inline-block;background:var(--mid);border-radius:8px;padding:4px 10px;margin-top:14px;font-size:15px}
 #img{display:grid;place-items:center;height:168px;margin:-6px 0 18px}#img img{height:150px}#img svg{height:164px;max-width:100%}
 #img.sky{background:#10142b;border-radius:14px;height:210px}#img.sky svg{height:190px}
@@ -113,7 +113,7 @@ main.vivo #score,main:not(.vivo) #mar{display:none}#mar,.sitios,.podio{list-styl
 #mar{text-align:center;font-weight:700;font-size:18px;padding-top:calc(6px*var(--f))}main.entre #mar{display:none}main.xs.entre .podio li{padding-block:3px}main.xs.entre .podio{gap:3px}main.entre #opts .solid:disabled{opacity:.55}.podio em{font-style:normal;font-weight:700;color:var(--dim)}#opts .podio em.ok{color:var(--ok);background:none}main.entre #opts>.txt{background:none;font-size:15px;min-height:max(34px,calc(42px*var(--f)));padding-block:4px}main.entre #q{margin-bottom:auto}
 .sitios{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sitios li{min-height:calc(56px*var(--f));display:grid;place-items:center;border-radius:16px;border:2px dashed light-dark(#c9c9c6,#44444a);color:var(--dim);padding:6px 10px;text-align:center;overflow-wrap:anywhere;line-height:1.15}.sitios .ya{border:0;background:var(--okb);color:var(--ok);font-weight:700}
 .podio{display:grid;gap:calc(6px*var(--f))}.podio li{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:calc(8px*var(--f)) 16px;line-height:1.2}.podio i{font-style:normal;font-weight:700;width:30px;flex:none}.podio span{flex:1;overflow-wrap:anywhere}.podio small{display:block;font-size:14px;color:var(--dim)}.podio b{font-size:22px}.podio .yo{box-shadow:inset 0 0 0 2px var(--ink)}
-#dInv{width:min(100% - 28px,420px);height:fit-content;max-height:92vh;margin:auto;border-radius:26px;text-align:center;z-index:9}#dInv::backdrop{background:#000a}#dInv>div{padding:28px 22px 18px}#dInv h2{font-size:27px;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere;margin-bottom:10px}#dInv button:not(.txt){display:block;width:100%;min-height:56px;border-radius:30px;font-size:19px;margin-top:12px}#invNo{background:var(--soft)}#invCod{border-top:1px solid var(--soft);margin-top:20px;padding-top:16px;font-size:16px}#invCod b{display:block;font-size:36px;letter-spacing:.14em;margin-right:-.14em;user-select:all;-webkit-user-select:all}
+:is(#dInv,#dSal){width:min(100% - 28px,420px);height:fit-content;max-height:92vh;margin:auto;border-radius:26px;text-align:center;z-index:9}:is(#dInv,#dSal)::backdrop{background:#000a}:is(#dInv,#dSal)>div{padding:28px 22px 18px}:is(#dInv,#dSal) h2{font-size:27px;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere;margin-bottom:10px}:is(#dInv,#dSal) button:not(.txt){display:block;width:100%;min-height:56px;border-radius:30px;font-size:19px;margin-top:12px}#invNo,#salSi{background:var(--soft)}#invCod{border-top:1px solid var(--soft);margin-top:20px;padding-top:16px;font-size:16px}#invCod b{display:block;font-size:36px;letter-spacing:.14em;margin-right:-.14em;user-select:all;-webkit-user-select:all}
 .cod{display:flex;gap:8px;margin-top:10px}#dDuel .cod input{flex:1;min-width:0;width:auto;min-height:54px;margin:0;border:0;border-radius:30px;background:var(--soft);text-align:center;font-size:20px;font-weight:700;letter-spacing:.08em;padding:0 14px}#dDuel .cod input::placeholder{letter-spacing:0;font-size:15px;font-weight:500;color:var(--dim);text-transform:none}.cod button{border-radius:30px;padding:0 22px;border:2px solid currentColor;font-weight:700}#duelMsg:empty{display:none}#duelMsg{background:var(--mid);border-radius:14px;padding:10px 14px;text-align:center}
 #opts .sala{line-height:1.2}#opts .sala b{display:block;font-size:calc(40px*var(--f));letter-spacing:.14em;margin-right:-.14em;line-height:1.1;user-select:all;-webkit-user-select:all}#opts .sala b.ciu{letter-spacing:0;margin:0;font-size:calc(34px*var(--f))}#opts .puesto{background:var(--soft);border-radius:18px;padding:calc(14px*var(--f)) 16px;line-height:1.3;font-size:16px;color:var(--dim)}#opts .puesto b{display:block;color:var(--ink);font-size:calc(25px*var(--f));line-height:1.15;margin-bottom:5px;text-wrap:balance}#opts .curio{background:var(--soft);border-radius:16px;padding:10px 14px;line-height:1.3;text-align:left;font-size:calc(16px*var(--f))}
 #nombre{width:100%;min-height:58px;border:0;border-radius:30px;background:var(--soft);text-align:center;font-size:20px;font-weight:700}
@@ -125,7 +125,7 @@ main.vivo #score,main:not(.vivo) #mar{display:none}#mar,.sitios,.podio{list-styl
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="mc"><circle cx="200" cy="200" r="188"/></clipPath></svg>
 <main>
 <div id="top"><div id="wm" aria-hidden="true"></div>
-<header><h1>Infinitas</h1><button id="bDuel">Duelo</button><button id="bTopics">Temas</button><button id="bStats">Progreso</button></header>
+<header><h1><button id="bHome" aria-label="Infinitas, volver a la portada">Infinitas</button></h1><button id="bDuel">Duelo</button><button id="bTopics">Temas</button><button id="bStats">Progreso</button></header>
 <div id="mk"><button id="save" aria-pressed="false" aria-label="Guardar esta pregunta" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-5-7 5V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
 <div id="cat"><svg id="pic" viewBox="0 0 100 100" aria-hidden="true"></svg><span id="cats"></span></div>
 <p id="rep" hidden>Repetida: a ver si te acuerdas</p>
@@ -190,6 +190,7 @@ dialog h3.t{font-size:20px;margin:26px 0 8px}
 <p id="duelMsg" role="alert"></p><button id="duelGo" class="solid" hidden></button><button id="retoD" class="solid"></button>
 <h3>Contra tus amigos</h3><p>Diez preguntas, 15 segundos cada una.</p><button id="duelVivo" class="solid">Jugar a la vez, de 2 a 4</button><button id="duelNew" class="solid">Mandar un reto por turnos</button><button id="duelNom" class="txt dim" style="display:block;margin:0 auto" hidden></button>
 <h3>¿Te han invitado?</h3><div class="cod"><input id="code" maxlength="600" placeholder="Ciudad o reto" aria-label="La ciudad de la partida o el reto que te han mandado" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="duelIn">Entrar</button></div></div></dialog>
+<dialog id="dSal" aria-labelledby="tSal"><div><h2 id="tSal" tabindex="-1" autofocus></h2><p id="pSal"></p><button data-close class="solid">Seguir jugando</button><button id="salSi">Salir</button></div></dialog>
 <dialog id="dInv" aria-labelledby="tInv"><div><h2 id="tInv" tabindex="-1" autofocus></h2><p>Diez preguntas en directo, todos a la vez.</p><button id="invSi" class="solid">Aceptar</button><button id="invNo">Rechazar</button><div id="invCod" hidden><p>¿Prefieres jugar en la app que tienes en la pantalla de inicio? Ábrela desde su icono, toca Duelo y escribe:</p><b></b></div></div></dialog>
 <dialog id="dStats" aria-labelledby="t2"><div class="bar"><h2 id="t2" tabindex="-1" autofocus>Tu progreso</h2><button data-close class="solid">Volver</button></div><div>
 <h3 class="t" style="margin-top:0">Insignias</h3><button id="rank2"></button>
@@ -779,7 +780,16 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 const CONTADOR='https://docs.google.com/forms/d/e/1FAIpQLSevo2JMx86GfUM77Fo2D9keyyga2kWu_eMxurQHcxRg0gsqxg/formResponse';let porMateria={};
 function cuenta(t){if(location.hostname!=='jesusstiago.github.io'||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
   try{fetch(CONTADOR,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:new URLSearchParams({'entry.952368975':t})}).catch(()=>{})}catch{}}
-const enter=()=>{cuenta(S.n?'abre, ya había jugado':'abre, primera vez');$('hall').hidden=true;document.querySelector('main').inert=false};document.querySelector('main').inert=true;
+// El logo lleva a la portada sin perder nada. Con una partida a medias pregunta antes, por si se ha tocado sin querer
+let vuelve=false;
+const portada=()=>{vuelve=true;const s=ses;home();ses=s;score();$('reto').textContent=mio()?retoT():'Reto del día';$('reto').hidden=$('go').textContent===retoT()};
+const enSala=()=>sala&&!sala.fin,empezado=()=>duel&&(duel.t0||duel.a.length);
+$('bHome').onclick=()=>{if(!BANK.length)return;if(!enSala()&&!empezado())return deja();
+  $('tSal').textContent=enSala()?'¿Salir de la partida?':duel.dia?'¿Dejar el reto?':'¿Dejar el duelo?';
+  $('pSal').textContent=enSala()?sala.yo==='a'&&!sala.d?.g?'Se cancelará para todos.':'No podrás volver a entrar.':duel.t0?'Podrás seguir después, pero el reloj de esta pregunta no se para.':'Podrás seguir después por donde vas.';$('dSal').showModal()};
+function deja(){if(enSala())sal();else if(duel){if(empezado()||!duel.dia)note(1);duel=null}else if(sala)cierra();portada()}
+$('salSi').onclick=()=>{$('dSal').close();deja()};
+const enter=()=>{if(!vuelve)cuenta(S?.n?'abre, ya había jugado':'abre, primera vez');vuelve=false;$('hall').hidden=true;document.querySelector('main').inert=false};document.querySelector('main').inert=true;
 $('go').onclick=()=>{enter();fit();calm=Date.now()+450};
 // «¿Cómo funciona?»: las imágenes se cargan al abrirlo. La del directo solo sale en la web, porque en Claude no hay partidas en directo
 const COMO=['Responde preguntas de cultura general de 20 materias: eliges una de las opciones y ves si has acertado','Descubre el porqué de la respuesta: pulsa «Explícamelo» y te lo cuenta en un momento','Reta a tus amigos en directo, de 2 a 4 personas, cada una en su móvil'].slice(0,window.INFINITAS_WEB?3:2);
