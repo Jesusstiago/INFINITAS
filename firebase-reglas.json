@@ -5,11 +5,24 @@
         ".read": true,
         ".write": "(!data.exists() && newData.exists() && !newData.hasChild('b') && !newData.hasChild('g') && !newData.hasChild('p') && !newData.hasChild('f') && !newData.hasChild('x')) || (data.exists() && !newData.exists() && (!data.hasChild('b') || data.hasChild('x') || (data.hasChild('f/a') && data.hasChild('f/b')) || data.child('t').val() < now - 7200000))",
         ".validate": "$id.matches(/^[a-z]{10}$/) && newData.hasChildren(['s', 't'])",
-        "s": { ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{5}$/)" },
-        "t": { ".validate": "newData.val() == now" },
-        "b": { ".write": "!data.exists() && data.parent().hasChild('t')", ".validate": "newData.val() == now" },
-        "g": { ".write": "!data.exists() && data.parent().hasChild('b')", ".validate": "newData.val() == now" },
-        "x": { ".write": "!data.exists() && data.parent().hasChild('t')", ".validate": "newData.val() == 'a' || newData.val() == 'b'" },
+        "s": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{5}$/)"
+        },
+        "t": {
+          ".validate": "newData.val() == now"
+        },
+        "b": {
+          ".write": "!data.exists() && data.parent().hasChild('t')",
+          ".validate": "newData.val() == now"
+        },
+        "g": {
+          ".write": "!data.exists() && data.parent().hasChild('b')",
+          ".validate": "newData.val() == now"
+        },
+        "x": {
+          ".write": "!data.exists() && data.parent().hasChild('t')",
+          ".validate": "newData.val() == 'a' || newData.val() == 'b'"
+        },
         "p": {
           "$j": {
             ".validate": "$j == 'a' || $j == 'b'",
@@ -19,8 +32,68 @@
             }
           }
         },
-        "f": { "$j": { ".write": "root.child('r').child($id).hasChild('g')", ".validate": "($j == 'a' || $j == 'b') && newData.val() == true" } },
-        "$otro": { ".validate": false }
+        "f": {
+          "$j": {
+            ".write": "root.child('r').child($id).hasChild('g')",
+            ".validate": "($j == 'a' || $j == 'b') && newData.val() == true"
+          }
+        },
+        "$otro": {
+          ".validate": false
+        }
+      }
+    },
+    "g": {
+      "$id": {
+        ".read": true,
+        ".write": "(!data.exists() && newData.exists() && newData.hasChild('j/a') && !newData.hasChild('j/b') && !newData.hasChild('j/c') && !newData.hasChild('j/d') && !newData.hasChild('h') && !newData.hasChild('g') && !newData.hasChild('p') && !newData.hasChild('f') && !newData.hasChild('x')) || (data.exists() && !newData.exists() && (!data.hasChild('g') || data.child('t').val() < now - 7200000 || ((!data.hasChild('j/a') || data.hasChild('f/a') || data.hasChild('x/a')) && (!data.hasChild('j/b') || data.hasChild('f/b') || data.hasChild('x/b')) && (!data.hasChild('j/c') || data.hasChild('f/c') || data.hasChild('x/c')) && (!data.hasChild('j/d') || data.hasChild('f/d') || data.hasChild('x/d')))))",
+        ".validate": "$id.matches(/^[a-z]{10}$/) && newData.hasChildren(['s', 't', 'j'])",
+        "s": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{5}$/)"
+        },
+        "t": {
+          ".validate": "newData.val() == now"
+        },
+        "j": {
+          "$k": {
+            ".write": "$k != 'a' && root.child('g').child($id).hasChild('t') && !root.child('g').child($id).hasChild('g') && data.exists() != newData.exists()",
+            ".validate": "($k == 'a' || $k == 'b' || $k == 'c' || $k == 'd') && newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+          }
+        },
+        "h": {
+          "$k": {
+            ".write": "root.child('g').child($id).hasChild('j/' + $k)",
+            ".validate": "($k == 'a' || $k == 'b' || $k == 'c' || $k == 'd') && newData.val() == now"
+          }
+        },
+        "g": {
+          ".write": "!data.exists() && (data.parent().hasChild('j/b') || data.parent().hasChild('j/c') || data.parent().hasChild('j/d'))",
+          ".validate": "newData.val() == now"
+        },
+        "x": {
+          "$k": {
+            ".write": "root.child('g').child($id).hasChild('g') && root.child('g').child($id).hasChild('j/' + $k)",
+            ".validate": "($k == 'a' || $k == 'b' || $k == 'c' || $k == 'd') && newData.val() == true"
+          }
+        },
+        "p": {
+          "$k": {
+            ".validate": "($k == 'a' || $k == 'b' || $k == 'c' || $k == 'd')",
+            "$i": {
+              ".write": "!data.exists() && root.child('g').child($id).hasChild('g') && root.child('g').child($id).hasChild('j/' + $k)",
+              ".validate": "$i.matches(/^q[0-9]$/) && newData.isNumber() && newData.val() >= 0 && newData.val() < 302 && newData.val() % 1 == 0"
+            }
+          }
+        },
+        "f": {
+          "$k": {
+            ".write": "root.child('g').child($id).hasChild('g') && root.child('g').child($id).hasChild('j/' + $k)",
+            ".validate": "($k == 'a' || $k == 'b' || $k == 'c' || $k == 'd') && newData.val() == true"
+          }
+        },
+        "$otro": {
+          ".validate": false
+        }
       }
     }
   }
