@@ -331,7 +331,7 @@ function tell(q){const g=(n,t)=>GL[n+'>'+norm(t)]||GL[norm(t)],o={b:[],lead:''},
   if(e){for(const t of e.inv?[e.x,e.a]:[e.a,e.x]){const w=g(e.n,t);if(w)o.b.push([cap(String(e.n==='Ríos'?e.a:t)),w])}
     if(e.fact&&e.n!=='Palabras sin traducción'&&!said(e.fact,o.b))o.b.push([cap(e.x),e.fact]);o.foto=PH[norm(e.x)];if(o.foto&&!o.b.some(b=>b[0]===cap(e.x)))o.b.unshift([cap(e.x),'']);o.lead=q.say.replace(' '+e.fact,'')}
   else if(q.v){o.b.push([q.v,q.say]);const w=GL['País>'+norm(q.v)];if(w)o.b.push([q.v,w])}
-  else if(q.n){const w=g(q.n,q.ok);if(q.say.length-q.ok.length>18)o.b.push([q.ok,/^[,:] /.test(q.say.slice(q.ok.length))&&q.say.startsWith(q.ok)?cap(q.say.slice(q.ok.length+2)):q.say]);if(w)o.b.push([q.ok,w])}
+  else if(q.n){const p=GL['?'+norm(q.q)],w=p||g(q.n,q.ok);if(!p&&q.say.length-q.ok.length>18)o.b.push([q.ok,/^[,:] /.test(q.say.slice(q.ok.length))&&q.say.startsWith(q.ok)?cap(q.say.slice(q.ok.length+2)):q.say]);if(w)o.b.push([q.ok,w])}
   if(!o.b.some(b=>b[1])&&/^geografia|Informática/.test(q.k))for(const t of e?[e.a,e.x]:[q.ok]){const w=GL['País>'+norm(t)];if(w){o.b.push([cap(String(t)),w]);break}}
   return o.b.length?(o.t=o.b[0][0],o):null}
 $('why').onclick=()=>{const o=tell(cur),d=$('tell'),el=(t,x,c)=>{const n=document.createElement(t);n.textContent=x;if(c)n.className=c;d.append(n);return n};if(!o)return;d.replaceChildren();$('t7').textContent=o.t;
