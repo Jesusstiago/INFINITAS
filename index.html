@@ -248,7 +248,7 @@ const write=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}};
 // off: subtemas quitados · st: {tema|subtema:[hechas, aciertos, consultadas]} · seen: preguntas ya vistas
 const fresh=()=>({v:3,n:0,off:[],st:{},seen:[],again:{},r:{}}),NEVER=9e15; // NEVER: fallada dos veces, de versiones anteriores
 let BANK=[],subs={},S=read('S',null),saved=[read('G',[])].flat().filter(g=>g?.q),cur=null,answered=false,looked=false,lastMute=null,open=null;
-let GL={},PH={},ses=[0,0,0],IMG={},col=null,ready=false,writing=false,dirty=false;
+let GL={},PH={},LB={},ses=[0,0,0],IMG={},col=null,ready=false,writing=false,dirty=false;
 const key=s=>s.g+'|'+s.n;
 
 // Cada subtema trae preguntas sueltas (f) y tablas (r) que se preguntan del derecho y del revés
@@ -766,10 +766,12 @@ $('bSaved').onclick=()=>{$('dSaved').showModal();$('dSaved').scrollTop=0};
 $('bStats').onclick=$('score').onclick=goStats;
 $('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Toca otra vez para borrarlo';setTimeout(()=>{delete b.dataset.sure;b.textContent='Borrar todo mi progreso'},4000);return}S.st={};S.seen=[];S.again={};S.b=0;S.p='';S.r={};S.off=[];write('C',null);rev=null;rank();ses=[0,0,0];keep();turn();score();stats()};
 const INKS=[['#ffd23f','#17131f'],['#1f3bff','#fff'],['#ff5a3c','#17131f'],['#0b6b4f','#fff'],['#f6b8d1','#17131f'],['#17131f','#ffd23f'],['#8fd3ff','#17131f'],['#7a1f3d','#fff']];
-function books(k,play){const s=subs[k];$('bPlay').hidden=!play;$('bPlay').onclick=()=>{S.off=BANK.map(key).filter(x=>x!==k);duel=rev=null;$('undo').hidden=true;keep();for(const d of ['dBooks','dStats'])$(d).close();show()};$('t3').textContent=s.n;let c=parseInt(hash(s.b[0][1]),36)%INKS.length;
-  $('books').innerHTML=s.b.map(([a,t,why],i)=>{const [bg,fg]=INKS[(c+i*3)%INKS.length];return `<article class="book"><div class="cover" style="background:${bg};color:${fg};--p1:${fg};--p2:${bg}" aria-hidden="true"><b style="font-size:${t.length>44?12:t.length>26?14:17}px">${esc(t)}</b>${svg(by[s.g])}<small>${esc(a)}</small></div><div><h3>${esc(t)}</h3><p>${esc(a)}</p><p class="dim">${esc(why)}.</p><a target="_blank" rel="noopener" href="${esc(goo('libro '+t+' '+a))}">Ver el libro</a></div></article>`}).join('');
+// libros.json: l, los libros; q, los de cada pregunta; p, los de cada parte o subtema
+const leer=(s,q)=>{const e=q?.e,p=q?(q.i>=0?s.p[q.i].n:e?.n):'',i=q&&LB.q?.[hash(e?e.x+'|'+e.a:q.q)]||LB.p?.[s.n+'>'+p]||LB.p?.[s.n];return i?i.map(n=>LB.l[n]):s.b};
+function books(k,play,q){const s=subs[k],B=leer(s,q);$('bPlay').hidden=!play;$('bPlay').onclick=()=>{S.off=BANK.map(key).filter(x=>x!==k);duel=rev=null;$('undo').hidden=true;keep();for(const d of ['dBooks','dStats'])$(d).close();show()};$('t3').textContent=q?'Para leer más':s.n;let c=parseInt(hash(B[0][1]),36)%INKS.length;
+  $('books').innerHTML=B.map(([a,t,why],i)=>{const [bg,fg]=INKS[(c+i*3)%INKS.length];return `<article class="book"><div class="cover" style="background:${bg};color:${fg};--p1:${fg};--p2:${bg}" aria-hidden="true"><b style="font-size:${t.length>44?12:t.length>26?14:17}px">${esc(t)}</b>${svg(by[s.g])}<small>${esc(a)}</small></div><div><h3>${esc(t)}</h3><p>${esc(a)}</p><p class="dim">${esc(why)}.</p><a target="_blank" rel="noopener" href="${esc(goo('libro '+t+' '+a))}">Ver el libro</a></div></article>`}).join('');
   $('dBooks').showModal();$('dBooks').scrollTop=0}
-$('bBooks').onclick=()=>books(cur.k);
+$('bBooks').onclick=()=>books(cur.k,false,cur);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());$('okWhy').onclick=()=>{const t=$('dWhy').matches('.todos');if(t&&sala)sala.pide=false;$('dWhy').close();if(t)entendido()};
 // Contador anónimo, solo en la web publicada: sin cookies ni identificadores. Los avisos van a un formulario privado de Google
 const CONTADOR='https://docs.google.com/forms/d/e/1FAIpQLSevo2JMx86GfUM77Fo2D9keyyga2kWu_eMxurQHcxRg0gsqxg/formResponse';let porMateria={};
@@ -789,7 +791,7 @@ $('go').onclick=()=>{enter();fit();calm=Date.now()+450};
 addEventListener('keydown',e=>{if(!$('hall').hidden||document.querySelector('dialog[open]')||!cur||answered)return;$('opts').children[+e.key-1]?.click()});
 
 const ciudades=window.INFINITAS_WEB?fetch('ciudades.json').then(r=>r.json()).then(j=>{CIU=j}).catch(()=>{}):0;
-Promise.all([Promise.all(['banco','duelos'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw 0;return r.text()}))).then(([t,x])=>{VER=AZ[mix('4'+t.trim()+x.trim())%22];EX=JSON.parse(x);return JSON.parse(t)}),ciudades,...['glosario','fotos'].map(f=>fetch(f+'.json').then(r=>r.json()).catch(()=>({})))]).then(([j,,gl,ph])=>{GL=gl;PH=Object.fromEntries(Object.entries(ph).map(([k,v])=>[norm(k),v]));
+Promise.all([Promise.all(['banco','duelos'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw 0;return r.text()}))).then(([t,x])=>{VER=AZ[mix('4'+t.trim()+x.trim())%22];EX=JSON.parse(x);return JSON.parse(t)}),ciudades,...['glosario','fotos','libros'].map(f=>fetch(f+'.json').then(r=>r.json()).catch(()=>({})))]).then(([j,,gl,ph,lb])=>{GL=gl;LB=lb;PH=Object.fromEntries(Object.entries(ph).map(([k,v])=>[norm(k),v]));
   BANK=j;for(const s of BANK){s.qs=s.p.flatMap((p,i)=>expand(p,key(s)).map(q=>({...q,i})));subs[key(s)]=s}
   imgs=fetch('imagenes.json').then(r=>r.json()).then(a=>{IMG=Object.fromEntries(a)}).catch(()=>{});
   fetch('niveles.json').then(r=>r.json()).then(j=>{LV=j;rank()}).catch(()=>{});
